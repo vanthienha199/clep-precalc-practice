@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CLEP Trig Lesson</title>
+<meta name="description" content="Multiple-choice practice for the trig identities test: simplify, verify, sum and difference, quadrant problems, double angle and solving trig equations, each with a worked Watch me example.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+
+:root{
+  --paper:#f3f6fb; --card:#ffffff; --ink:#14213d; --muted:#5b6782; --line:#d9e0ec; --grid:#e6ecf5;
+  --force:#2f5bd3; --disp:#c98a00; --pos:#1f8a5b; --neg:#c8372d; --zero:#7a849a;
+  --ke:#e07a1f; --pe:#2f8f5b; --th:#c8372d; --soft:#eaf0fb;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1626; --card:#172035; --ink:#e7ecf7; --muted:#9aa6c2; --line:#2a3653; --grid:#1f2a43;
+    --force:#7aa0ff; --disp:#f0b93a; --pos:#4cc58c; --neg:#ff6b5e; --zero:#8f9ab3;
+    --ke:#ff9d4d; --pe:#4cc58c; --th:#ff6b5e; --soft:#1d2945;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1626; --card:#172035; --ink:#e7ecf7; --muted:#9aa6c2; --line:#2a3653; --grid:#1f2a43;
+  --force:#7aa0ff; --disp:#f0b93a; --pos:#4cc58c; --neg:#ff6b5e; --zero:#8f9ab3;
+  --ke:#ff9d4d; --pe:#4cc58c; --th:#ff6b5e; --soft:#1d2945;
+  color-scheme: dark;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:16.5px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+a{color:var(--force)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--force);outline-offset:2px;border-radius:6px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top nav{max-width:1100px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.top nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+.top nav a:hover{background:var(--soft);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:0 16px 80px}
+.hero{padding:44px 0 18px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 0 10px;max-width:56ch}
+.formula-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:600;font-size:15px}
+section{padding:34px 0 10px;border-top:1px solid var(--line);margin-top:26px}
+.sec-head{display:flex;gap:14px;align-items:baseline}
+.sec-num{font-weight:800;color:var(--force);font-size:15px;min-width:28px}
+h2{font-size:clamp(23px,3.4vw,31px);line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h3{font-size:18.5px;margin:22px 0 6px}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 14px}
+.prose{max-width:70ch}
+.prose p{margin:8px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.lab{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.lab h4{margin:0 0 4px;font-size:16px}
+.lab .hint{color:var(--muted);font-size:14px;margin:0 0 10px}
+.lab svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
+.ctrl{display:grid;grid-template-columns:118px 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
+.ctrl input[type=range]{width:100%;accent-color:var(--force)}
+.ctrl output{font-weight:700;text-align:right}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--force)}
+.btn.on{background:var(--force);color:#fff;border-color:var(--force)}
+.readout{background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:15px}
+.readout b{font-weight:800}
+.big{font-size:22px;font-weight:800}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.zero{color:var(--zero)}
+.note{border-left:4px solid var(--force);background:var(--card);padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+.trap{border-left-color:var(--neg)}
+.key{border-left-color:var(--pos)}
+.note p{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+.tblwrap{overflow-x:auto}
+.vocab{display:inline-block;font-size:13px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:6px;padding:0 6px;margin-left:4px}
+.bars{display:flex;gap:14px;align-items:flex-end;height:150px;padding:6px 4px 0;border-bottom:2px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bar i{display:block;width:70%;border-radius:8px 8px 0 0;transition:height .08s linear}
+.barlab{display:flex;gap:14px;font-size:13px;color:var(--muted);text-align:center}
+.barlab span{flex:1}
+/* quiz */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);font-size:11.5px;display:grid;place-items:center;cursor:pointer;background:var(--paper);font-weight:700}
+.dot.cur{border-color:var(--force);border-width:2px}
+.dot.ok{background:var(--pos);color:#fff;border-color:var(--pos)}
+.dot.bad{background:var(--neg);color:#fff;border-color:var(--neg)}
+.qtext{font-weight:600;margin:14px 0 10px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt:hover{border-color:var(--force)}
+.opt.right{border-color:var(--pos);background:color-mix(in srgb,var(--pos) 14%,var(--card))}
+.opt.wrong{border-color:var(--neg);background:color-mix(in srgb,var(--neg) 12%,var(--card))}
+.explain{margin-top:12px;display:none}
+.explain.show{display:block}
+.score{font-weight:700}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 0}
+@media (max-width:800px){
+  .hero,.cols{grid-template-columns:1fr}
+  .ctrl{grid-template-columns:96px 1fr 60px}
+}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px 80px}
+.head{padding:28px 0 4px}
+.head h1{font-size:clamp(28px,4.6vw,44px);line-height:1.1;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+.head p{color:var(--muted);margin:0 0 8px;max-width:78ch}
+.secnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.qtop{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.dots{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.dot{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);font-size:12px;font-weight:700;cursor:pointer;padding:0}
+.dot.cur{border-color:var(--force);border-width:2.5px}
+.dot.ok{background:var(--pos);color:#fff;border-color:var(--pos)}
+.dot.bad{background:var(--neg);color:#fff;border-color:var(--neg)}
+.gap{width:8px}
+.score{font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:14px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.col{border-radius:16px;padding:16px}
+.wm{background:color-mix(in oklab,var(--pos) 9%,var(--card));border:1.5px solid color-mix(in oklab,var(--pos) 35%,var(--card))}
+.yt{border:1.5px dashed var(--line);background:var(--card)}
+.lbl{font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:2px}
+.lbl.g{color:var(--pos)}.lbl.b{color:var(--force)}
+.sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.qnum{font-weight:800;color:var(--force);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.qtag{display:inline-block;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:6px;padding:1px 8px;margin-left:6px;letter-spacing:0;text-transform:none}
+.prob{font-size:17.5px;font-weight:600;margin:8px 0 10px;line-height:1.55}
+.key{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 13px;line-height:1.8;font-size:15px;margin-bottom:10px}
+.key b.t{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.easy{font-size:15px;margin:0 0 10px;line-height:1.6}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.word{border:1.5px dashed var(--force);background:var(--card);color:var(--force);border-radius:999px;padding:3px 11px;font-weight:700;cursor:pointer;font-size:13.5px}
+.word.on{background:var(--force);color:#fff;border-style:solid}
+.wdef{display:none;background:var(--card);border-radius:10px;padding:8px 12px;margin-bottom:10px;line-height:1.6;font-size:14.5px}
+.wdef.show{display:block}
+.wprob{font-weight:700;font-size:16.5px;margin:12px 0 6px;padding-top:10px;border-top:1px solid color-mix(in oklab,var(--pos) 30%,var(--card))}
+.step{display:flex;gap:10px;margin:9px 0;align-items:flex-start}
+.step.hide{display:none}
+.sn{flex:0 0 24px;height:24px;border-radius:50%;background:var(--pos);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.step>div{min-width:0;overflow-x:auto}
+.wans{font-weight:800;color:var(--pos);margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:14.5px;transition:border-color .15s ease-out,transform .15s ease-out}
+.btn:hover{border-color:var(--force)}.btn:active{transform:scale(.97)}
+.btn.main{background:var(--force);color:#fff;border-color:var(--force)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;margin:8px 0;cursor:pointer;font-size:16.5px;transition:border-color .15s ease-out,background .15s ease-out}
+.opt:hover{border-color:var(--force)}
+.opt .lt{flex:0 0 28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.opt>span:last-child{min-width:0;overflow-x:auto}
+.opt.sel{border-color:var(--force);background:color-mix(in oklab,var(--force) 10%,var(--card))}
+.opt.sel .lt{background:var(--force);color:#fff;border-color:var(--force)}
+.opt.right{border-color:var(--pos);background:color-mix(in oklab,var(--pos) 14%,var(--card))}
+.opt.right .lt{background:var(--pos);color:#fff;border-color:var(--pos)}
+.opt.wrong{border-color:var(--neg);background:color-mix(in oklab,var(--neg) 14%,var(--card))}
+.opt.wrong .lt{background:var(--neg);color:#fff;border-color:var(--neg)}
+.opt.locked{cursor:default}
+.tip{font-size:13.5px;color:var(--muted)}
+.opt .katex{font-size:1.12em}
+.hint{display:none;border-left:4px solid var(--disp);background:var(--soft);padding:9px 13px;border-radius:0 12px 12px 0;margin-top:8px}
+.exp{border-left:4px solid var(--pos);background:var(--soft);padding:10px 14px;border-radius:0 12px 12px 0;margin-top:12px}
+.exp.bad{border-left-color:var(--neg)}
+.exp .res{font-weight:800;font-size:17px;margin:2px 0 6px}
+.how{border:none;background:none;color:var(--force);font-weight:800;cursor:pointer;padding:0 4px;font-size:13.5px;text-decoration:underline}
+.whybox{display:none;background:color-mix(in oklab,var(--force) 9%,var(--card));border-left:3px solid var(--force);border-radius:0 10px 10px 0;padding:8px 12px;margin-top:6px;font-size:15px;line-height:1.65}
+.whybox.show{display:block}
+.circ{margin:8px 0 4px;background:var(--card);border-radius:12px;padding:6px 6px 8px;border:1px solid var(--line)}
+.circ svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.reftitle{font-weight:800;font-size:14px;margin:4px 0 0;color:var(--ink)}
+.ckey{font-size:14px;line-height:1.6;padding:2px 8px}
+.ckey b{font-weight:800}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.results{display:none}
+.results.show{display:block}
+.rtab{border-collapse:collapse;width:100%;font-size:15px}
+.rtab th,.rtab td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.rtab td.r{font-weight:800}
+.foot{margin-top:28px;color:var(--muted);font-size:13.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.linkbtn{border:none;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13.5px;padding:0}
+.combo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:22px;font-weight:700;margin:10px 0}
+.cn{width:86px;font-size:22px;padding:8px 10px;border:2px solid var(--force);border-radius:10px;background:var(--paper);color:var(--ink);font-weight:800;text-align:center}
+#cop{font-size:22px;padding:6px 10px;border-radius:10px;border:2px solid var(--force);background:var(--paper);color:var(--ink);font-weight:800}
+.cn[disabled],#cop[disabled]{opacity:.85;border-color:var(--line)}
+@media (prefers-reduced-motion: reduce){.btn,.opt{transition:none}}
+@media (max-width:600px){.card{padding:12px}.col{padding:12px}.circ{padding:2px 0 6px}.wrap{padding:0 12px 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>CLEP Trig: Waves and Equations</h1>
+    <p>15 questions on trig: the unit circle, wave parts (amplitude, period, midline, max and min), reading waves, solving trig equations, and Ferris wheel models. For every question: <b>first read the Watch me example on the left</b> (press <b>Next step</b>, and <b>How?</b> on any step), <b>then answer Your turn on the right</b>.</p>
+    <p><b>You get ONE choice per question</b>, like the real test. Tap an answer, then press <b>Lock in my answer</b>. Your choices are saved on this device.</p>
+    <div class="secnav" id="secnav"></div>
+  </div>
+  <div class="card">
+    <div class="qtop"><div class="dots" id="dots"></div><span class="score" id="score"></span></div>
+    <div class="grid">
+      <div class="col wm" id="wm"></div>
+      <div class="col yt">
+        <div class="lbl b">Your turn</div>
+        <div class="qnum" id="qnum"></div>
+        <div class="prob" id="qtext"></div>
+        <div id="ref"></div>
+        <div id="opts"></div>
+        <div class="btns" id="actions"><button class="btn main" id="lock" disabled>Lock in my answer</button><button class="btn" id="hintBtn">Show a hint</button></div>
+        <div class="tip" id="locknote">Pick one answer first. After you lock it, it cannot be changed.</div>
+        <div class="hint" id="hint"></div>
+        <div id="exp"></div>
+      </div>
+    </div>
+    <div class="navrow"><button class="btn" id="prev">&larr; Previous</button><button class="btn" id="wrongOnly">Next one I got wrong</button><button class="btn" id="next">Next &rarr;</button></div>
+  </div>
+  <div class="card results" id="results"></div>
+  <div class="foot"><button class="btn" id="showRes">My results</button><button class="linkbtn" id="reset">Teacher: clear all saved answers</button></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+const $=id=>document.getElementById(id);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const NS='http://www.w3.org/2000/svg';
+function S(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function el(tag,cls,html,p){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(p)p.appendChild(e);return e;}
+function math(node){if(window.renderMathInElement)renderMathInElement(node,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});}
+const Q=[{"n": 1, "sec": "Unit circle", "tag": "Unit circle", "q": "What is \\(\\sin\\dfrac{\\pi}{6}\\)?", "o": ["\\(\\dfrac{\\sqrt3}{2}\\)", "\\(\\dfrac{\\sqrt2}{2}\\)", "\\(\\dfrac12\\)", "\\(1\\)"], "a": 2, "h": "\\(\\frac{\\pi}{6}\\) is 30°. sin is the second number of the point.", "watch": {"prob": "What is \\(\\cos\\dfrac{\\pi}{3}\\)?", "steps": [{"t": "\\(\\frac{\\pi}{3}\\) = 60°", "why": "\\(\\pi\\) = 180°, so \\(\\frac{\\pi}{3}\\) = 180 ÷ 3 = 60°."}, {"t": "60° is at \\(\\left(\\frac12,\\ \\frac{\\sqrt3}{2}\\right)\\)", "why": "Read it from the circle."}, {"t": "cos is the FIRST number: \\(\\frac12\\)", "why": "(cos, sin): first is cos."}], "ans": "\\(\\frac12\\)", "circle": {"rad": true, "hi": [[60, "A"]], "target": null}}, "steps": [{"t": "\\(\\frac{\\pi}{6}\\) = 30° is at \\(\\left(\\frac{\\sqrt3}{2},\\ \\frac12\\right)\\)", "why": "180 ÷ 6 = 30."}, {"t": "sin is the SECOND number: \\(\\frac12\\)", "why": "(cos, sin)."}], "key": "Every point on the unit circle is \\((\\cos,\\ \\sin)\\). First number = cos, second number = sin.", "easy": "Find the angle on the circle, read the point, pick the right number.", "words": [{"w": "radian", "d": "another way to measure angles. \\(\\pi\\) radians = 180°, so \\(\\frac{\\pi}{6}\\) = 30°."}], "circle": {"rad": true, "hi": [[30, "A"]], "target": null}, "wave": null, "ref": {"rad": true}}, {"n": 2, "sec": "Unit circle", "tag": "Unit circle", "q": "What is \\(\\cos\\dfrac{5\\pi}{6}\\)?", "o": ["\\(-\\dfrac{\\sqrt3}{2}\\)", "\\(\\dfrac{\\sqrt3}{2}\\)", "\\(-\\dfrac12\\)", "\\(\\dfrac12\\)"], "a": 0, "h": "\\(\\frac{5\\pi}{6}\\) is 150°, in Quadrant II. Is cos (the x) positive or negative there?", "watch": {"prob": "What is \\(\\sin\\dfrac{7\\pi}{6}\\)?", "steps": [{"t": "\\(\\frac{7\\pi}{6}\\) = 210°, Quadrant III", "why": "7 × 30 = 210."}, {"t": "210° is at \\(\\left(-\\frac{\\sqrt3}{2},\\ -\\frac12\\right)\\)", "why": "Bottom left: both numbers negative."}, {"t": "sin is the second number: \\(-\\frac12\\)", "why": "(cos, sin)."}], "ans": "\\(-\\frac12\\)", "circle": {"rad": true, "hi": [[210, "A"]], "target": null}}, "steps": [{"t": "\\(\\frac{5\\pi}{6}\\) = 150° is at \\(\\left(-\\frac{\\sqrt3}{2},\\ \\frac12\\right)\\)", "why": "5 × 30 = 150. Left side: x negative."}, {"t": "cos is the first number: \\(-\\frac{\\sqrt3}{2}\\)", "why": "(cos, sin)."}], "key": "Every point on the unit circle is \\((\\cos,\\ \\sin)\\). First number = cos, second number = sin.", "easy": "Find the angle on the circle, read the point, pick the right number.", "words": [{"w": "radian", "d": "another way to measure angles. \\(\\pi\\) radians = 180°, so \\(\\frac{\\pi}{6}\\) = 30°."}], "circle": {"rad": true, "hi": [[150, "A"]], "target": null}, "wave": null, "ref": {"rad": true}}, {"n": 3, "sec": "Wave parts", "tag": "Wave parts", "q": "What is the amplitude of \\(y=4\\sin x\\)?", "o": ["\\(2\\pi\\)", "\\(8\\)", "\\(\\dfrac14\\)", "\\(4\\)"], "a": 3, "h": "Amplitude is the number in front of sin.", "watch": {"prob": "What is the amplitude of \\(y=3\\cos x\\)?", "steps": [{"t": "The number in front is 3", "why": "It stretches the wave up and down."}, {"t": "So the wave goes from −3 to 3. Amplitude = 3", "why": "Amplitude = distance from the middle to the top."}], "ans": "\\(3\\)", "wave": {"f": "cos", "A": 3, "B": 1, "D": 0, "xmax": 6.283185307179586, "ptext": "2π", "xnum": false, "xstep": null}}, "steps": [{"t": "The number in front is 4", "why": "A = 4."}, {"t": "The wave goes from −4 to 4. Amplitude = 4", "why": "8 is the full height top to bottom, not the amplitude."}], "key": "\\(y=A\\sin(Bx)+D\\) or \\(y=A\\cos(Bx)+D\\): <b>amplitude<\/b> = |A|, <b>period<\/b> = \\(\\frac{2\\pi}{B}\\), <b>midline<\/b> y = D, <b>max<\/b> = D + |A|, <b>min<\/b> = D − |A|.", "easy": "A sine wave is like a swing: the midline is where it rests, the amplitude is how high it swings, the period is how long one full swing takes.", "words": [{"w": "amplitude", "d": "how far the wave goes up from the middle line. Always positive."}, {"w": "period", "d": "the length of ONE full wave before it repeats."}, {"w": "midline", "d": "the middle line of the wave, halfway between the top and the bottom."}], "circle": null, "wave": {"f": "sin", "A": 4, "B": 1, "D": 0, "xmax": 6.283185307179586, "ptext": "2π", "xnum": false, "xstep": null}, "ref": null}, {"n": 4, "sec": "Wave parts", "tag": "Wave parts", "q": "What is the period of \\(y=\\sin(4x)\\)?", "o": ["\\(4\\pi\\)", "\\(\\dfrac{\\pi}{2}\\)", "\\(\\dfrac{\\pi}{4}\\)", "\\(4\\)"], "a": 1, "h": "Period = 2π divided by the number next to x.", "watch": {"prob": "What is the period of \\(y=\\cos(2x)\\)?", "steps": [{"t": "Normal period is \\(2\\pi\\)", "why": "One full wave of plain cos x takes 2π."}, {"t": "The 2 makes it 2 times faster: \\(\\frac{2\\pi}{2}=\\pi\\)", "why": "Twice as fast means half the time for one wave."}], "ans": "\\(\\pi\\)", "wave": {"f": "cos", "A": 1, "B": 2, "D": 0, "xmax": 6.283185307179586, "ptext": "π", "xnum": false, "xstep": null}}, "steps": [{"t": "\\(\\frac{2\\pi}{4}=\\frac{\\pi}{2}\\)", "why": "Divide 2π by B = 4."}, {"t": "So 4 full waves fit in \\(2\\pi\\)", "why": "Fast wave, short period."}], "key": "\\(y=A\\sin(Bx)+D\\) or \\(y=A\\cos(Bx)+D\\): <b>amplitude<\/b> = |A|, <b>period<\/b> = \\(\\frac{2\\pi}{B}\\), <b>midline<\/b> y = D, <b>max<\/b> = D + |A|, <b>min<\/b> = D − |A|.", "easy": "A sine wave is like a swing: the midline is where it rests, the amplitude is how high it swings, the period is how long one full swing takes.", "words": [{"w": "amplitude", "d": "how far the wave goes up from the middle line. Always positive."}, {"w": "period", "d": "the length of ONE full wave before it repeats."}, {"w": "midline", "d": "the middle line of the wave, halfway between the top and the bottom."}], "circle": null, "wave": {"f": "sin", "A": 1, "B": 4, "D": 0, "xmax": 6.283185307179586, "ptext": "π/2", "xnum": false, "xstep": null}, "ref": null}, {"n": 5, "sec": "Wave parts", "tag": "Wave parts", "q": "What is the midline of \\(y=2\\sin x+3\\)?", "o": ["\\(y=2\\)", "\\(y=3\\)", "\\(y=5\\)", "\\(y=0\\)"], "a": 1, "h": "The number added at the end moves the whole wave up or down.", "watch": {"prob": "What is the midline of \\(y=5\\cos x-2\\)?", "steps": [{"t": "The number at the end is −2", "why": "That is D. It moves the wave down 2."}, {"t": "Midline: \\(y=-2\\)", "why": "The wave swings 5 above and 5 below this line."}], "ans": "\\(y=-2\\)", "wave": {"f": "cos", "A": 5, "B": 1, "D": -2, "xmax": 6.283185307179586, "ptext": "2π", "xnum": false, "xstep": null}}, "steps": [{"t": "The number at the end is +3", "why": "D = 3."}, {"t": "Midline: \\(y=3\\)", "why": "The 2 is the amplitude, not the midline."}], "key": "\\(y=A\\sin(Bx)+D\\) or \\(y=A\\cos(Bx)+D\\): <b>amplitude<\/b> = |A|, <b>period<\/b> = \\(\\frac{2\\pi}{B}\\), <b>midline<\/b> y = D, <b>max<\/b> = D + |A|, <b>min<\/b> = D − |A|.", "easy": "A sine wave is like a swing: the midline is where it rests, the amplitude is how high it swings, the period is how long one full swing takes.", "words": [{"w": "amplitude", "d": "how far the wave goes up from the middle line. Always positive."}, {"w": "period", "d": "the length of ONE full wave before it repeats."}, {"w": "midline", "d": "the middle line of the wave, halfway between the top and the bottom."}], "circle": null, "wave": {"f": "sin", "A": 2, "B": 1, "D": 3, "xmax": 6.283185307179586, "ptext": "2π", "xnum": false, "xstep": null}, "ref": null}, {"n": 6, "sec": "Wave parts", "tag": "Wave parts", "q": "What are the maximum and minimum of \\(y=3\\sin(2x)+5\\)?", "o": ["max 3, min −3", "max 5, min −5", "max 8, min −2", "max 8, min 2"], "a": 3, "h": "Midline 5, amplitude 3. Go 3 up and 3 down.", "watch": {"prob": "Max and min of \\(y=4\\sin x-1\\)", "steps": [{"t": "Midline y = −1, amplitude 4", "why": "D = −1, A = 4."}, {"t": "Max = −1 + 4 = 3. Min = −1 − 4 = −5", "why": "Up the amplitude from the midline, then down the amplitude."}], "ans": "max 3, min −5", "wave": {"f": "sin", "A": 4, "B": 1, "D": -1, "xmax": 6.283185307179586, "ptext": "2π", "xnum": false, "xstep": null}}, "steps": [{"t": "Midline 5, amplitude 3", "why": "The 2 inside only changes the speed."}, {"t": "Max 5 + 3 = 8. Min 5 − 3 = 2", "why": "Middle plus and minus the amplitude."}], "key": "\\(y=A\\sin(Bx)+D\\) or \\(y=A\\cos(Bx)+D\\): <b>amplitude<\/b> = |A|, <b>period<\/b> = \\(\\frac{2\\pi}{B}\\), <b>midline<\/b> y = D, <b>max<\/b> = D + |A|, <b>min<\/b> = D − |A|.", "easy": "A sine wave is like a swing: the midline is where it rests, the amplitude is how high it swings, the period is how long one full swing takes.", "words": [{"w": "amplitude", "d": "how far the wave goes up from the middle line. Always positive."}, {"w": "period", "d": "the length of ONE full wave before it repeats."}, {"w": "midline", "d": "the middle line of the wave, halfway between the top and the bottom."}], "circle": null, "wave": {"f": "sin", "A": 3, "B": 2, "D": 5, "xmax": 6.283185307179586, "ptext": "π", "xnum": false, "xstep": null}, "ref": null}, {"n": 7, "sec": "Wave parts", "tag": "Wave parts", "q": "Amplitude and period of \\(y=2\\cos(3x)\\)?", "o": ["amplitude 2, period \\(\\dfrac{2\\pi}{3}\\)", "amplitude 3, period \\(\\pi\\)", "amplitude 2, period \\(6\\pi\\)", "amplitude 3, period \\(\\dfrac{2\\pi}{3}\\)"], "a": 0, "h": "Number in front = amplitude. 2π ÷ number next to x = period.", "watch": {"prob": "Amplitude and period of \\(y=5\\sin(4x)\\)", "steps": [{"t": "Amplitude = 5", "why": "Number in front."}, {"t": "Period = \\(\\frac{2\\pi}{4}=\\frac{\\pi}{2}\\)", "why": "2π divided by 4."}], "ans": "amplitude 5, period \\(\\frac{\\pi}{2}\\)", "wave": {"f": "sin", "A": 5, "B": 4, "D": 0, "xmax": 6.283185307179586, "ptext": "π/2", "xnum": false, "xstep": null}}, "steps": [{"t": "Amplitude = 2", "why": "Front number."}, {"t": "Period = \\(\\frac{2\\pi}{3}\\)", "why": "2π ÷ 3."}], "key": "\\(y=A\\sin(Bx)+D\\) or \\(y=A\\cos(Bx)+D\\): <b>amplitude<\/b> = |A|, <b>period<\/b> = \\(\\frac{2\\pi}{B}\\), <b>midline<\/b> y = D, <b>max<\/b> = D + |A|, <b>min<\/b> = D − |A|.", "easy": "A sine wave is like a swing: the midline is where it rests, the amplitude is how high it swings, the period is how long one full swing takes.", "words": [{"w": "amplitude", "d": "how far the wave goes up from the middle line. Always positive."}, {"w": "period", "d": "the length of ONE full wave before it repeats."}, {"w": "midline", "d": "the middle line of the wave, halfway between the top and the bottom."}], "circle": null, "wave": {"f": "cos", "A": 2, "B": 3, "D": 0, "xmax": 6.283185307179586, "ptext": "2π/3", "xnum": false, "xstep": null}, "ref": null}, {"n": 8, "sec": "Reading waves", "tag": "Reading waves", "q": "A sine wave has a maximum of 7 and a minimum of 1. What are its amplitude and midline?", "o": ["amplitude 6, midline \\(y=4\\)", "amplitude 3, midline \\(y=3\\)", "amplitude 3, midline \\(y=4\\)", "amplitude 7, midline \\(y=1\\)"], "a": 2, "h": "Midline is halfway between max and min. Amplitude is half the distance.", "watch": {"prob": "A wave has max 10 and min 2. Amplitude and midline?", "steps": [{"t": "Midline = \\(\\frac{10+2}{2}=6\\)", "why": "The middle of 2 and 10."}, {"t": "Amplitude = \\(\\frac{10-2}{2}=4\\)", "why": "Half of the full height 8."}], "ans": "amplitude 4, midline \\(y=6\\)", "wave": {"f": "sin", "A": 4, "B": 1, "D": 6, "xmax": 6.283185307179586, "ptext": "2π", "xnum": false, "xstep": null}}, "steps": [{"t": "Midline = \\(\\frac{7+1}{2}=4\\)", "why": "Average of max and min."}, {"t": "Amplitude = \\(\\frac{7-1}{2}=3\\)", "why": "Half of 6."}], "key": "\\(y=A\\sin(Bx)+D\\) or \\(y=A\\cos(Bx)+D\\): <b>amplitude<\/b> = |A|, <b>period<\/b> = \\(\\frac{2\\pi}{B}\\), <b>midline<\/b> y = D, <b>max<\/b> = D + |A|, <b>min<\/b> = D − |A|.", "easy": "A sine wave is like a swing: the midline is where it rests, the amplitude is how high it swings, the period is how long one full swing takes.", "words": [{"w": "amplitude", "d": "how far the wave goes up from the middle line. Always positive."}, {"w": "period", "d": "the length of ONE full wave before it repeats."}, {"w": "midline", "d": "the middle line of the wave, halfway between the top and the bottom."}], "circle": null, "wave": {"f": "sin", "A": 3, "B": 1, "D": 4, "xmax": 6.283185307179586, "ptext": "2π", "xnum": false, "xstep": null}, "ref": null}, {"n": 9, "sec": "Reading waves", "tag": "Reading waves", "q": "Which function has amplitude 2 and period \\(\\pi\\)?", "o": ["\\(y=2\\sin(\\pi x)\\)", "\\(y=\\pi\\sin(2x)\\)", "\\(y=\\sin(2x)+2\\)", "\\(y=2\\sin(2x)\\)"], "a": 3, "h": "Period π means 2π ÷ B = π. What is B?", "watch": {"prob": "Which function has amplitude 3 and period \\(4\\pi\\)?", "steps": [{"t": "Amplitude 3: the number in front is 3", "why": "A = 3."}, {"t": "\\(\\frac{2\\pi}{B}=4\\pi\\), so \\(B=\\frac12\\)", "why": "2π ÷ ½ = 4π."}, {"t": "\\(y=3\\sin\\left(\\frac12x\\right)\\)", "why": "Put A and B in."}], "ans": "\\(y=3\\sin\\left(\\frac{x}{2}\\right)\\)"}, "steps": [{"t": "Amplitude 2: A = 2", "why": "Number in front."}, {"t": "\\(\\frac{2\\pi}{B}=\\pi\\), so B = 2: \\(y=2\\sin(2x)\\)", "why": "2π ÷ 2 = π. In the \"+2\" choice, the 2 is the midline, not the amplitude."}], "key": "\\(y=A\\sin(Bx)+D\\) or \\(y=A\\cos(Bx)+D\\): <b>amplitude<\/b> = |A|, <b>period<\/b> = \\(\\frac{2\\pi}{B}\\), <b>midline<\/b> y = D, <b>max<\/b> = D + |A|, <b>min<\/b> = D − |A|.", "easy": "A sine wave is like a swing: the midline is where it rests, the amplitude is how high it swings, the period is how long one full swing takes.", "words": [{"w": "amplitude", "d": "how far the wave goes up from the middle line. Always positive."}, {"w": "period", "d": "the length of ONE full wave before it repeats."}, {"w": "midline", "d": "the middle line of the wave, halfway between the top and the bottom."}], "circle": null, "wave": {"f": "sin", "A": 2, "B": 2, "D": 0, "xmax": 6.283185307179586, "ptext": "π", "xnum": false, "xstep": null}, "ref": null}, {"n": 10, "sec": "Reading waves", "tag": "Reading waves", "q": "For \\(x \\gt 0\\), where is the first maximum of \\(y=\\sin(2x)\\)?", "o": ["\\(x=\\dfrac{\\pi}{2}\\)", "\\(x=\\dfrac{\\pi}{4}\\)", "\\(x=\\dfrac{\\pi}{8}\\)", "\\(x=\\pi\\)"], "a": 1, "h": "sin is biggest (1) when the inside is π/2.", "watch": {"prob": "First maximum of \\(y=\\sin(3x)\\) for x > 0", "steps": [{"t": "sin reaches 1 first when its inside is \\(\\frac{\\pi}{2}\\)", "why": "Top of the unit circle: 90°."}, {"t": "\\(3x=\\frac{\\pi}{2}\\), so \\(x=\\frac{\\pi}{6}\\)", "why": "Divide by 3."}], "ans": "\\(x=\\frac{\\pi}{6}\\)", "wave": {"f": "sin", "A": 1, "B": 3, "D": 0, "xmax": 3.141592653589793, "ptext": "2π/3", "xnum": false, "xstep": null}}, "steps": [{"t": "Set the inside to \\(\\frac{\\pi}{2}\\): \\(2x=\\frac{\\pi}{2}\\)", "why": "That is where sin = 1."}, {"t": "\\(x=\\frac{\\pi}{4}\\)", "why": "Divide by 2."}], "key": "\\(y=A\\sin(Bx)+D\\) or \\(y=A\\cos(Bx)+D\\): <b>amplitude<\/b> = |A|, <b>period<\/b> = \\(\\frac{2\\pi}{B}\\), <b>midline<\/b> y = D, <b>max<\/b> = D + |A|, <b>min<\/b> = D − |A|.", "easy": "A sine wave is like a swing: the midline is where it rests, the amplitude is how high it swings, the period is how long one full swing takes.", "words": [{"w": "amplitude", "d": "how far the wave goes up from the middle line. Always positive."}, {"w": "period", "d": "the length of ONE full wave before it repeats."}, {"w": "midline", "d": "the middle line of the wave, halfway between the top and the bottom."}], "circle": null, "wave": {"f": "sin", "A": 1, "B": 2, "D": 0, "xmax": 3.141592653589793, "ptext": "π", "xnum": false, "xstep": null}, "ref": null}, {"n": 11, "sec": "Trig equations", "tag": "Trig equations", "q": "Solve \\(2\\sin x=1\\) for \\(0\\le x \\lt 2\\pi\\).", "o": ["\\(\\dfrac{\\pi}{6},\\ \\dfrac{5\\pi}{6}\\)", "\\(\\dfrac{\\pi}{6},\\ \\dfrac{11\\pi}{6}\\)", "\\(\\dfrac{\\pi}{3},\\ \\dfrac{2\\pi}{3}\\)", "\\(\\dfrac{\\pi}{6}\\) only"], "a": 0, "h": "sin = 1/2. sin is the y. Where is y = 1/2? Two places.", "watch": {"prob": "Solve \\(2\\cos x=\\sqrt3\\) for \\(0\\le x \\lt 2\\pi\\)", "steps": [{"t": "\\(\\cos x=\\frac{\\sqrt3}{2}\\)", "why": "Divide by 2."}, {"t": "cos = x positive: RIGHT half. Reference \\(\\frac{\\pi}{6}\\)", "why": "\\(\\cos\\frac{\\pi}{6}=\\frac{\\sqrt3}{2}\\)."}, {"t": "\\(\\frac{\\pi}{6}\\) and \\(2\\pi-\\frac{\\pi}{6}=\\frac{11\\pi}{6}\\)", "why": "Quadrants I and IV."}], "ans": "\\(\\frac{\\pi}{6},\\ \\frac{11\\pi}{6}\\)", "circle": {"rad": true, "sols": [30, 330], "lines": [{"d": "v", "k": 0.8660254037844386, "t": "cos = √3/2"}]}}, "steps": [{"t": "\\(\\sin x=\\frac12\\)", "why": "Divide by 2."}, {"t": "Top half: \\(\\frac{\\pi}{6}\\) and \\(\\pi-\\frac{\\pi}{6}=\\frac{5\\pi}{6}\\)", "why": "Quadrants I and II, where y is positive."}], "key": "Get sin or cos alone. Find the reference angle. sin = y is positive in the TOP half, cos = x is positive on the RIGHT half. One full turn usually gives 2 answers.", "easy": "Ask the unit circle: where is the y (for sin) or the x (for cos) equal to this number?", "words": [{"w": "[0, 2π)", "d": "one full turn: start at 0, go all the way around, stop just before 2π."}], "circle": {"rad": true, "sols": [30, 150], "lines": [{"d": "h", "k": 0.5, "t": "sin = 1/2"}]}, "wave": null, "ref": {"rad": true}}, {"n": 12, "sec": "Trig equations", "tag": "Trig equations", "q": "Solve \\(\\cos x=-\\dfrac12\\) for \\(0\\le x \\lt 2\\pi\\).", "o": ["\\(\\dfrac{\\pi}{3},\\ \\dfrac{5\\pi}{3}\\)", "\\(\\dfrac{2\\pi}{3},\\ \\dfrac{5\\pi}{3}\\)", "\\(\\dfrac{2\\pi}{3},\\ \\dfrac{4\\pi}{3}\\)", "\\(\\dfrac{\\pi}{3},\\ \\dfrac{2\\pi}{3}\\)"], "a": 2, "h": "cos is the x. Negative x is the LEFT half.", "watch": {"prob": "Solve \\(\\sin x=-\\dfrac{\\sqrt2}{2}\\) for \\(0\\le x \\lt 2\\pi\\)", "steps": [{"t": "sin = y negative: BOTTOM half. Reference \\(\\frac{\\pi}{4}\\)", "why": "\\(\\sin\\frac{\\pi}{4}=\\frac{\\sqrt2}{2}\\)."}, {"t": "\\(\\pi+\\frac{\\pi}{4}=\\frac{5\\pi}{4}\\) and \\(2\\pi-\\frac{\\pi}{4}=\\frac{7\\pi}{4}\\)", "why": "Quadrants III and IV."}], "ans": "\\(\\frac{5\\pi}{4},\\ \\frac{7\\pi}{4}\\)", "circle": {"rad": true, "sols": [225, 315], "lines": [{"d": "h", "k": -0.7071067811865476, "t": "sin = −√2/2"}]}}, "steps": [{"t": "Left half, reference \\(\\frac{\\pi}{3}\\)", "why": "\\(\\cos\\frac{\\pi}{3}=\\frac12\\)."}, {"t": "\\(\\pi-\\frac{\\pi}{3}=\\frac{2\\pi}{3}\\) and \\(\\pi+\\frac{\\pi}{3}=\\frac{4\\pi}{3}\\)", "why": "Quadrants II and III."}], "key": "Get sin or cos alone. Find the reference angle. sin = y is positive in the TOP half, cos = x is positive on the RIGHT half. One full turn usually gives 2 answers.", "easy": "Ask the unit circle: where is the y (for sin) or the x (for cos) equal to this number?", "words": [{"w": "[0, 2π)", "d": "one full turn: start at 0, go all the way around, stop just before 2π."}], "circle": {"rad": true, "sols": [120, 240], "lines": [{"d": "v", "k": -0.5, "t": "cos = −1/2"}]}, "wave": null, "ref": {"rad": true}}, {"n": 13, "sec": "Trig equations", "tag": "Trig equations", "q": "Which \\(\\theta\\) in \\([\\pi,\\ 2\\pi]\\) has \\(\\cos\\theta=\\cos 1\\)?", "o": ["\\(\\pi-1\\)", "\\(2\\pi-1\\)", "\\(\\pi+1\\)", "\\(1\\)"], "a": 1, "h": "cos is the x. The angle −1 (or 2π − 1) has the same x as the angle 1.", "watch": {"prob": "Which \\(\\theta\\) in \\(\\left[\\dfrac{\\pi}{2},\\ \\pi\\right]\\) has \\(\\sin\\theta=\\sin0.5\\)?", "steps": [{"t": "sin is the y. Two angles share the same y: \\(0.5\\) and \\(\\pi-0.5\\)", "why": "Mirror across the y-axis: same height."}, {"t": "\\(0.5\\) is not in the interval, \\(\\pi-0.5\\approx2.64\\) is", "why": "π/2 ≈ 1.57 and π ≈ 3.14."}], "ans": "\\(\\pi-0.5\\)"}, "steps": [{"t": "cos is the x. Same x as angle 1: the mirror across the x-axis, \\(-1\\), which is \\(2\\pi-1\\)", "why": "Going 1 radian down gives the same x as going 1 radian up."}, {"t": "\\(2\\pi-1\\approx5.28\\) is between π ≈ 3.14 and 2π ≈ 6.28 ✓", "why": "π − 1 ≈ 2.14 is too small, and π + 1 has the opposite x."}], "key": "Get sin or cos alone. Find the reference angle. sin = y is positive in the TOP half, cos = x is positive on the RIGHT half. One full turn usually gives 2 answers.", "easy": "Ask the unit circle: where is the y (for sin) or the x (for cos) equal to this number?", "words": [{"w": "[0, 2π)", "d": "one full turn: start at 0, go all the way around, stop just before 2π."}], "circle": null, "wave": null, "ref": null}, {"n": 14, "sec": "Wave models", "tag": "Wave models", "q": "A Ferris wheel seat has height \\(h(t)=50-40\\cos\\left(\\dfrac{\\pi t}{5}\\right)\\) feet after t minutes. What is the highest point?", "o": ["\\(50\\) feet", "\\(40\\) feet", "\\(130\\) feet", "\\(90\\) feet"], "a": 3, "h": "Midline 50, amplitude 40.", "watch": {"prob": "A wheel: \\(h(t)=30-25\\cos\\left(\\dfrac{\\pi t}{6}\\right)\\). Highest and lowest point?", "steps": [{"t": "Midline 30, amplitude 25", "why": "The minus sign only means it STARTS at the bottom."}, {"t": "Highest 30 + 25 = 55 ft, lowest 30 − 25 = 5 ft", "why": "Middle plus and minus the amplitude."}], "ans": "55 ft and 5 ft", "wave": {"f": "cos", "A": -25, "B": 0.5235987755982988, "D": 30, "xmax": 24, "ptext": "12 min", "xnum": true, "xstep": 6}}, "steps": [{"t": "Midline 50, amplitude 40", "why": "D = 50, |A| = 40."}, {"t": "Highest = 50 + 40 = 90 feet", "why": "The lowest is 50 − 40 = 10 feet."}], "key": "\\(y=A\\sin(Bx)+D\\) or \\(y=A\\cos(Bx)+D\\): <b>amplitude<\/b> = |A|, <b>period<\/b> = \\(\\frac{2\\pi}{B}\\), <b>midline<\/b> y = D, <b>max<\/b> = D + |A|, <b>min<\/b> = D − |A|.", "easy": "A Ferris wheel is a real sine wave: the seat goes up and down again and again.", "words": [{"w": "amplitude", "d": "how far the wave goes up from the middle line. Always positive."}, {"w": "period", "d": "the length of ONE full wave before it repeats."}, {"w": "midline", "d": "the middle line of the wave, halfway between the top and the bottom."}], "circle": null, "wave": {"f": "cos", "A": -40, "B": 0.6283185307179586, "D": 50, "xmax": 20, "ptext": "10 min", "xnum": true, "xstep": 5}, "ref": null}, {"n": 15, "sec": "Wave models", "tag": "Wave models", "q": "For the same wheel \\(h(t)=50-40\\cos\\left(\\dfrac{\\pi t}{5}\\right)\\), how long is one full turn?", "o": ["\\(10\\) minutes", "\\(5\\) minutes", "\\(\\dfrac{\\pi}{5}\\) minutes", "\\(2\\pi\\) minutes"], "a": 0, "h": "Period = 2π ÷ (the number next to t).", "watch": {"prob": "How long is one turn for \\(h(t)=30-25\\cos\\left(\\dfrac{\\pi t}{6}\\right)\\)?", "steps": [{"t": "B is \\(\\frac{\\pi}{6}\\)", "why": "The number multiplied by t."}, {"t": "\\(\\frac{2\\pi}{\\pi/6}=2\\pi\\cdot\\frac{6}{\\pi}=12\\) minutes", "why": "Dividing by a fraction = multiply by its flip. The π cancels."}], "ans": "12 minutes", "wave": {"f": "cos", "A": -25, "B": 0.5235987755982988, "D": 30, "xmax": 24, "ptext": "12 min", "xnum": true, "xstep": 6}}, "steps": [{"t": "B is \\(\\frac{\\pi}{5}\\)", "why": "Next to t."}, {"t": "\\(\\frac{2\\pi}{\\pi/5}=10\\) minutes", "why": "2π × 5/π = 10."}], "key": "\\(y=A\\sin(Bx)+D\\) or \\(y=A\\cos(Bx)+D\\): <b>amplitude<\/b> = |A|, <b>period<\/b> = \\(\\frac{2\\pi}{B}\\), <b>midline<\/b> y = D, <b>max<\/b> = D + |A|, <b>min<\/b> = D − |A|.", "easy": "One full turn of the wheel = one period of the wave.", "words": [{"w": "amplitude", "d": "how far the wave goes up from the middle line. Always positive."}, {"w": "period", "d": "the length of ONE full wave before it repeats."}, {"w": "midline", "d": "the middle line of the wave, halfway between the top and the bottom."}], "circle": null, "wave": {"f": "cos", "A": -40, "B": 0.6283185307179586, "D": 50, "xmax": 20, "ptext": "10 min", "xnum": true, "xstep": 5}, "ref": null}];
+const SPEC=[30,45,60,90,120,135,150,180,210,225,240,270,300,315,330];
+function tot(v){return v.op==='+'?(+v.x)+(+v.y):(+v.x)-(+v.y);}
+function isOk(q,v){if(v==null)return null;if(q.type==='combo')return SPEC.includes(+v.x)&&SPEC.includes(+v.y)&&tot(v)===q.target;return v===q.a;}
+function showAns(q,v){if(v==null)return 'not yet';if(q.type==='combo')return v.x+'° '+(v.op==='+'?'+':'−')+' '+v.y+'°';return 'ABCD'[v];}
+function corrText(q){return q.type==='combo'?q.sample:'ABCD'[q.a];}
+function whyWrong(q,v){const bad=[v.x,v.y].filter(n=>!SPEC.includes(+n));const m=[];if(bad.length)m.push(bad.join(' and ')+(bad.length>1?' are not special angles':' is not a special angle'));if(tot(v)!==q.target)m.push(v.x+(v.op==='+'?' + ':' − ')+v.y+' = '+tot(v)+', not '+q.target);return m.join('. ');}
+const RADL={0:'0',30:'π/6',45:'π/4',60:'π/3',90:'π/2',120:'2π/3',135:'3π/4',150:'5π/6',180:'π',210:'7π/6',225:'5π/4',240:'4π/3',270:'3π/2',300:'5π/3',315:'7π/4',330:'11π/6'};
+const CO={0:['1','0'],30:['√3/2','1/2'],45:['√2/2','√2/2'],60:['1/2','√3/2'],90:['0','1'],120:['−1/2','√3/2'],135:['−√2/2','√2/2'],150:['−√3/2','1/2'],180:['−1','0'],210:['−√3/2','−1/2'],225:['−√2/2','−√2/2'],240:['−1/2','−√3/2'],270:['0','−1'],300:['1/2','−√3/2'],315:['√2/2','−√2/2'],330:['√3/2','−1/2']};
+const COL={A:'--force',B:'--ke',T:'--neg',S:'--pos'};
+function spread(a,gap){const idx=a.map((v,i)=>i).sort((i,j)=>a[i]-a[j]);const s=idx.map(i=>a[i]);for(let it=0;it<40;it++){let mv=false;for(let j=1;j<s.length;j++){if(s[j]-s[j-1]<gap){const p=(gap-(s[j]-s[j-1]))/2;s[j]+=p;s[j-1]-=p;mv=true;}}if(!mv)break;}const out=[];idx.forEach((i,k)=>out[i]=s[k]);return out;}
+function circ(box,C){
+  if(!C.tri){return fullCirc(box,C);}
+  const W=380,H=300,cx=190,cy=150,r=100,R=d=>d*Math.PI/180;
+  const P=(d,k=1)=>[cx+k*r*Math.cos(R(d)),cy-k*r*Math.sin(R(d))];
+  const wrap=el('div','circ','',box);const s=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'triangle on the unit circle'},wrap);
+  const ink=css('--ink'),mut=css('--muted'),line=css('--line');
+  S('line',{x1:cx-r-22,y1:cy,x2:cx+r+22,y2:cy,stroke:mut,'stroke-width':1.2},s);S('line',{x1:cx,y1:cy-r-22,x2:cx,y2:cy+r+22,stroke:mut,'stroke-width':1.2},s);
+  S('circle',{cx,cy,r,fill:'none',stroke:ink,'stroke-width':2},s);
+  [['I',1,-1],['II',-1,-1],['III',-1,1],['IV',1,1]].forEach(([t,dx,dy])=>{const e=S('text',{x:cx+dx*r*.5,y:cy+dy*r*.5+4,'font-size':12,'font-weight':700,fill:line,'text-anchor':'middle'},s);e.textContent=t;});
+  const halo={stroke:css('--card'),'stroke-width':4,'paint-order':'stroke'};
+  C.tri.forEach(([x,y,rr,k])=>{const c=css(COL[k]);const px=cx+x/rr*r,py=cy-y/rr*r;S('polygon',{points:`${cx},${cy} ${px},${cy} ${px},${py}`,fill:c,'fill-opacity':.16,stroke:c,'stroke-width':2.4},s);S('circle',{cx:px,cy:py,r:4.5,fill:c},s);
+    const t1=S('text',{x:(cx+px)/2,y:cy+(y>0?16:-8),'font-size':13,'font-weight':800,fill:c,'text-anchor':'middle',...halo},s);t1.textContent='x = '+(x<0?'−':'')+Math.abs(x);
+    const t2=S('text',{x:px+(x>0?7:-7),y:(cy+py)/2+4,'font-size':13,'font-weight':800,fill:c,'text-anchor':x>0?'start':'end',...halo},s);t2.textContent='y = '+(y<0?'−':'')+Math.abs(y);
+    const hx=cx+x/rr*r*1.2,hy=cy-y/rr*r*1.2+(y>0?-2:10);const t3=S('text',{x:hx,y:hy,'font-size':13,'font-weight':800,fill:c,'text-anchor':x>0?'start':'end',...halo},s);t3.textContent='r = '+rr;});
+  const k=el('div','ckey',C.note||'',wrap);
+}
+function fullCirc(box,C){
+  const wrap=el('div','circ','',box);
+  let rad=!!C.rad;
+  const draw=()=>{
+    wrap.innerHTML='';
+    const nar=matchMedia('(max-width:600px)').matches;const W=nar?380:460,H=nar?300:330,cx=W/2,cy=H/2,r=nar?100:122,R=d=>d*Math.PI/180;const fi=nar?14.5:13.5,fo=nar?14:13;
+    const P=(d,k=1)=>[cx+k*r*Math.cos(R(d)),cy-k*r*Math.sin(R(d))];
+    const s=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'unit circle with every special angle and its (cos, sin) point'},wrap);
+    const ink=css('--ink'),mut=css('--muted'),line=css('--line'),card=css('--card');
+    const halo={stroke:card,'stroke-width':4,'paint-order':'stroke'};
+    S('line',{x1:cx-r-8,y1:cy,x2:cx+r+8,y2:cy,stroke:mut,'stroke-width':1.2},s);S('line',{x1:cx,y1:cy-r-8,x2:cx,y2:cy+r+8,stroke:mut,'stroke-width':1.2},s);
+    S('circle',{cx,cy,r,fill:'none',stroke:ink,'stroke-width':2},s);
+    [['I','(+, +)',1,-1],['II','(−, +)',-1,-1],['III','(−, −)',-1,1],['IV','(+, −)',1,1]].forEach(([t,sg,dx,dy])=>{const x=cx+dx*r*.3,y=cy+dy*r*.3;const a=S('text',{x,y:y-2,'font-size':13,'font-weight':800,fill:line,'text-anchor':'middle'},s);a.textContent=t;const b=S('text',{x,y:y+12,'font-size':11,'font-weight':700,fill:line,'text-anchor':'middle'},s);b.textContent=sg;});
+    (C.lines||[]).forEach(L=>{const c=css('--disp');if(L.d==='h'){const y=cy-L.k*r;S('line',{x1:cx-r-6,y1:y,x2:cx+r+6,y2:y,stroke:c,'stroke-width':2,'stroke-dasharray':'6 4'},s);}else{const x=cx+L.k*r;S('line',{x1:x,y1:cy-r-6,x2:x,y2:cy+r+6,stroke:c,'stroke-width':2,'stroke-dasharray':'6 4'},s);}});
+    const mark={};(C.hi||[]).forEach(([d,k])=>mark[d]=css(COL[k]));(C.sols||[]).forEach(d=>mark[d]=css('--pos'));
+    if(C.target){const [d,t]=C.target;const [x,y]=P(d);S('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:css('--neg'),'stroke-width':2.5,'stroke-dasharray':'5 4'},s);S('circle',{cx:x,cy:y,r:5.5,fill:css('--neg')},s);
+      if(t){const [lx,ly]=P(d,.52);const e=S('text',{x:lx,y:ly+5,'font-size':14,'font-weight':800,fill:css('--neg'),'text-anchor':'middle',...halo},s);e.textContent=t;}}
+    (C.hi||[]).forEach(([d,k])=>{const c=css(COL[k]);const [x,y]=P(d);S('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:c,'stroke-width':2.5},s);});
+    Object.keys(CO).forEach(ds=>{const d=+ds;const [x,y]=P(d);const c=mark[d];
+      if(c){S('circle',{cx:x,cy:y,r:11,fill:'none',stroke:c,'stroke-width':2.8},s);S('circle',{cx:x,cy:y,r:4.5,fill:c},s);}else S('circle',{cx:x,cy:y,r:3.6,fill:mut},s);
+      const [ix,iy]=P(d,.78);const a=S('text',{x:ix,y:iy+5,'font-size':c?fi+1.5:fi,'font-weight':c?800:700,fill:c||css('--force'),'text-anchor':'middle',...halo},s);a.textContent=rad?RADL[d]:d+'°';
+      const cs=Math.cos(R(d));const [ox,oy]=P(d,1.1);const b=S('text',{x:ox,y:oy+5,'font-size':c?fo+1:fo,'font-weight':c?800:500,fill:c||ink,'text-anchor':cs>.2?'start':cs<-.2?'end':'middle',...halo},s);b.textContent='('+CO[d][0]+', '+CO[d][1]+')';});
+    const rows=[];
+    if(C.hi&&C.hi.length){const two=C.hi.length>1;rows.push('<span class="tip">Circled point = (cos, sin). First number is cos, second is sin.</span>');C.hi.forEach(([d,kk])=>{const xy=CO[d];rows.push(`<span style="color:var(${COL[kk]})"><b>${two?kk+' = ':''}${rad?RADL[d]:d+'°'}</b> → (${xy[0]}, ${xy[1]})</span>`);});}
+    if(C.target&&C.target[1])rows.push(`<span style="color:var(--neg)"><b>want ${C.target[1]}</b> (dashed line)</span>`);
+    (C.lines||[]).forEach(L=>rows.push(`<span style="color:var(--disp)"><b>Dashed line:</b> ${L.t}</span>`));
+    if(C.sols)rows.push(`<span style="color:var(--pos)"><b>Answers on the circle:</b> ${C.sols.map(d=>rad?RADL[d]:d+'°').join(', ')}</span>`);
+    if(C.ref)rows.push('<span class="tip">Every point is <b>(cos, sin)</b>: first number is cos, second is sin. Signs in each quadrant are in grey.</span>');
+    if(C.note)rows.push(C.note);
+    const k=el('div','ckey',rows.join('<br>'),wrap);
+    const bb=el('div','btns','',wrap);bb.style.cssText='margin:4px 8px 2px;justify-content:center';const tg=el('button','btn',rad?'Show degrees':'Show radians',bb);tg.onclick=()=>{rad=!rad;draw();};
+  };
+  draw();
+}
+
+function wave(box,G){
+  const wrap=el('div','circ','',box);const W=480,H=280,L=46,Rr=14,T=38,Bm=34;
+  const fn=G.f==='cos'?Math.cos:Math.sin;const amp=Math.abs(G.A),mx=G.D+amp,mn=G.D-amp;
+  let y0=Math.min(mn,0),y1=Math.max(mx,0);const pad=(y1-y0)*0.18||1;y0-=pad;y1+=pad*1.4;
+  const X=x=>L+x/G.xmax*(W-L-Rr),Y=y=>T+(y1-y)/(y1-y0)*(H-T-Bm);
+  const s=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'graph of the wave'},wrap);
+  const ink=css('--ink'),mut=css('--muted'),line=css('--line'),halo={stroke:css('--card'),'stroke-width':4,'paint-order':'stroke'};
+  S('line',{x1:L,y1:Y(0),x2:W-Rr,y2:Y(0),stroke:mut,'stroke-width':1.2},s);S('line',{x1:L,y1:T-6,x2:L,y2:H-Bm+4,stroke:mut,'stroke-width':1.2},s);
+  const step=G.xnum?(G.xstep||1):Math.PI/2;for(let k=1;k*step<=G.xmax+1e-9;k++){const x=k*step;S('line',{x1:X(x),y1:Y(0)-4,x2:X(x),y2:Y(0)+4,stroke:mut},s);const t=S('text',{x:X(x),y:Math.min(H-8,Y(0)+18),'font-size':12,fill:mut,'text-anchor':'middle'},s);
+    if(G.xnum)t.textContent=String(x);else{const lab=['','π/2','π','3π/2','2π','5π/2','3π','7π/2','4π'];t.textContent=lab[k]||k+'·π/2';}}
+  const hl=(y,c,txt,dash)=>{S('line',{x1:L,y1:Y(y),x2:W-Rr,y2:Y(y),stroke:c,'stroke-width':1.8,'stroke-dasharray':dash},s);const t=S('text',{x:W-Rr-4,y:Y(y)-5,'font-size':12.5,'font-weight':800,fill:c,'text-anchor':'end',...halo},s);t.textContent=txt;};
+  hl(mx,css('--pos'),'max = '+(Math.round(mx*100)/100),'3 4');hl(mn,css('--neg'),'min = '+(Math.round(mn*100)/100),'3 4');if(G.D!==0)hl(G.D,css('--disp'),'midline y = '+G.D,'7 5');
+  let d='';for(let i=0;i<=400;i++){const x=G.xmax*i/400,y=G.D+G.A*fn(G.B*x);d+=(i?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1)+' ';}
+  S('path',{d,fill:'none',stroke:css('--force'),'stroke-width':3},s);
+  const P=2*Math.PI/G.B;if(P<=G.xmax+1e-9){const yb=T-14;S('line',{x1:X(0),y1:yb,x2:X(P),y2:yb,stroke:ink,'stroke-width':1.6},s);[0,P].forEach(x=>S('line',{x1:X(x),y1:yb-5,x2:X(x),y2:yb+5,stroke:ink,'stroke-width':1.6},s));const t=S('text',{x:(X(0)+X(P))/2,y:yb-4,'font-size':12.5,'font-weight':800,fill:ink,'text-anchor':'middle',...halo},s);t.textContent='1 period = '+G.ptext;}
+  el('div','ckey',`<span class="tip">Blue = the wave. Green line = max, red line = min${G.D!==0?', orange = midline':''}. The bracket on top shows one period.</span>`,wrap);
+}
+function stepHTML(t,i,hide){return `<div class="step${hide?' hide':''}"><span class="sn">${i+1}</span><div>${t.t}${t.why?' <button class="how">How?</button><div class="whybox">'+t.why+'</div>':''}</div></div>`;}
+function wireHow(root){root.querySelectorAll('.how').forEach(b=>{b.onclick=e=>{e.stopPropagation();const w=b.nextElementSibling;w.classList.toggle('show');b.textContent=w.classList.contains('show')?'Hide':'How?';};});}
+const KEY='clep-trig-lesson-v1';let st={cur:0,ans:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x.cur==='number'&&x.ans)st=x;}catch(e){}
+if(!(st.cur>=0&&st.cur<Q.length))st.cur=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+let pick=null,hintOn=false,last=-1,refFor=-1;
+const secs=[...new Set(Q.map(q=>q.sec))];
+secs.forEach(sc=>{const b=el('button','btn',sc,$('secnav'));b.onclick=()=>{st.cur=Q.findIndex(q=>q.sec===sc);save();render();};});
+function watch(q){const W=q.watch,box=$('wm');box.innerHTML='';
+  el('div','lbl g','Watch me',box);el('div','sub','A similar problem, solved step by step. Read this first.',box);
+  const k=el('div','key','<b class="t">Formula to remember</b>'+q.key,box);
+  el('div','easy','<b>The easy way:</b> '+q.easy,box);
+  if(q.words&&q.words.length){const ws=el('div','words','',box);const def=el('div','wdef','',box);q.words.forEach(w=>{const b=el('button','word',w.w,ws);b.onclick=()=>{const on=b.classList.contains('on');ws.querySelectorAll('.word').forEach(x=>x.classList.remove('on'));if(on){def.classList.remove('show');return;}b.classList.add('on');def.innerHTML='<b>'+w.w+':</b> '+w.d;def.classList.add('show');math(def);};});}
+  el('div','wprob',W.prob,box);
+  if(W.circle)circ(box,W.circle);if(W.wave)wave(box,W.wave);
+  const sw=el('div','','',box);sw.innerHTML=W.steps.map((t,i)=>stepHTML(t,i,i>0)).join('');
+  const an=el('div','wans','Answer: '+W.ans,box);an.style.display='none';
+  const bb=el('div','btns','',box);const nb=el('button','btn main','Next step',bb),ab=el('button','btn','Show all steps',bb);
+  let n=1;const rows=[...sw.querySelectorAll('.step')];const up=()=>{rows.forEach((r,i)=>r.classList.toggle('hide',i>=n));an.style.display=n>=rows.length?'':'none';nb.style.display=ab.style.display=n>=rows.length?'none':'';};
+  nb.onclick=()=>{n++;up();};ab.onclick=()=>{n=rows.length;up();};up();math(box);wireHow(box);}
+function render(){const q=Q[st.cur],i=st.cur,v=st.ans[i];const done=v!=null;
+  const d=$('dots');d.innerHTML='';Q.forEach((qq,j)=>{if(j>0&&qq.sec!==Q[j-1].sec)el('span','gap','',d);const a=st.ans[j];const b=el('button','dot'+(j===i?' cur':'')+(a!=null?(isOk(qq,a)?' ok':' bad'):''),String(qq.n),d);b.title=qq.n+'. '+qq.sec;b.setAttribute('aria-label','Question '+qq.n);b.onclick=()=>{st.cur=j;save();render();};});
+  const answered=Object.keys(st.ans).length,right=Q.filter((qq,j)=>isOk(qq,st.ans[j])===true).length;$('score').textContent=`${right} right out of ${answered} answered (${Q.length} questions)`;
+  if(i!==last){last=i;pick=null;hintOn=false;watch(q);}
+  $('qnum').innerHTML=`Question ${q.n} of ${Q.length}<span class="qtag">${q.sec}</span>`;
+  const qt=$('qtext');qt.innerHTML=q.q;math(qt);if(i!==refFor){refFor=i;const rf=$('ref');rf.innerHTML='';if(q.ref){const h=el('div','reftitle','The unit circle: find your special angles and their (cos, sin) here',rf);circ(rf,{ref:true,rad:q.ref.rad});}}
+  const O=$('opts');O.innerHTML='';if(q.type==='combo'){const box=el('div','combo','',O);const cur=done?v:pick;box.innerHTML=`<span class="ct">${q.tshow} =</span><input class="cn" id="cx" inputmode="numeric" placeholder="?" aria-label="first special angle" ${done?'disabled':''} value="${cur?cur.x:''}"><span>°</span><select id="cop" aria-label="plus or minus" ${done?'disabled':''}><option value="+">+</option><option value="-">−</option></select><input class="cn" id="cy" inputmode="numeric" placeholder="?" aria-label="second special angle" ${done?'disabled':''} value="${cur?cur.y:''}"><span>°</span>`;math(box);const cop=$('cop');cop.value=cur?cur.op:'-';if(!done){const upd=()=>{const x=$('cx').value.trim(),y=$('cy').value.trim();pick=(x!==''&&y!==''&&!isNaN(+x)&&!isNaN(+y))?{x:+x,op:cop.value,y:+y}:null;$('lock').disabled=pick==null;$('locknote').textContent=pick==null?'Type both angles and pick + or −. After you lock it, it cannot be changed.':'Your answer: '+showAns(q,pick)+'. Press Lock in my answer when you are sure.';};['cx','cy'].forEach(id=>$(id).addEventListener('input',upd));cop.addEventListener('change',upd);}}else{q.o.forEach((t,j)=>{const cls=done?(j===q.a?' right':j===v?' wrong':'')+' locked':(pick===j?' sel':'');const b=el('button','opt'+cls,`<span class="lt">${'ABCD'[j]}</span><span>${t}</span>`,O);b.setAttribute('aria-pressed',pick===j||v===j?'true':'false');b.onclick=()=>{if(st.ans[i]!=null)return;pick=j;render();};});math(O);}
+  $('actions').style.display=done?'none':'';$('locknote').style.display=done?'none':'';$('lock').disabled=pick==null;
+  $('locknote').textContent=pick==null?(q.type==='combo'?'Type both angles and pick + or −. After you lock it, it cannot be changed.':'Pick one answer first. After you lock it, it cannot be changed.'):(q.type==='combo'?'Your answer: '+showAns(q,pick):'You picked '+'ABCD'[pick])+'. Press Lock in my answer when you are sure.';
+  const h=$('hint');h.innerHTML='<b>Hint.</b> '+q.h;math(h);h.style.display=hintOn&&!done?'block':'none';$('hintBtn').textContent=hintOn?'Hide the hint':'Show a hint';
+  const ex=$('exp');ex.innerHTML='';if(done){const ok=isOk(q,v);const box=el('div','exp'+(ok?'':' bad'),'',ex);el('div','res',q.type==='combo'?(ok?'Correct! '+showAns(q,v)+' = '+q.target+'°, and both angles are special.':'Not quite: '+whyWrong(q,v)+'. One right answer is '+q.sample+'.'):(ok?'Correct! You picked '+'ABCD'[v]+'.':'Not quite. You picked '+'ABCD'[v]+', the answer is '+'ABCD'[q.a]+'.'),box);el('div','tip','Here is how to solve YOUR question. Press How? on any step.',box);
+    if(q.circle)circ(box,q.circle);if(q.wave)wave(box,q.wave);const sw=el('div','',q.steps.map((t,k)=>stepHTML(t,k,false)).join(''),box);math(box);wireHow(box);}
+  if(!$('results').classList.contains('show'))return;results();}
+function results(){const R=$('results');R.innerHTML='';const right=Q.filter((q,j)=>isOk(q,st.ans[j])===true).length,answered=Object.keys(st.ans).length;
+  el('h2','',`My results: ${right} right out of ${answered} answered`,R).style.cssText='margin:0 0 10px;font-size:22px';
+  const bb=el('div','btns','',R);const cp=el('button','btn','Copy my results',bb);
+  const t=el('table','rtab','<tr><th>#</th><th>Topic</th><th>My answer</th><th>Correct</th><th></th></tr>',R);
+  Q.forEach((q,j)=>{const a=st.ans[j];const tr=el('tr','',`<td>${q.n}</td><td>${q.sec}</td><td>${showAns(q,a)}</td><td>${a!=null?corrText(q):''}</td><td class="r" style="color:var(${a==null?'--muted':isOk(q,a)?'--pos':'--neg'})">${a==null?'':isOk(q,a)?'right':'wrong'}</td>`,t);tr.style.cursor='pointer';tr.onclick=()=>{st.cur=j;save();render();window.scrollTo({top:0});};});
+  cp.onclick=()=>{const wrong=Q.filter((q,j)=>isOk(q,st.ans[j])===false).map(q=>q.n),skip=Q.filter((q,j)=>st.ans[j]==null).map(q=>q.n);const txt=`Trig test practice: ${right} right out of ${answered} answered. Wrong: ${wrong.join(', ')||'none'}. Not answered: ${skip.join(', ')||'none'}. Choices: `+Q.map((q,j)=>q.n+(st.ans[j]!=null?'='+showAns(q,st.ans[j]).replace(/ /g,''):'-')).join(' ');const done=()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy my results',1500);};try{navigator.clipboard.writeText(txt).then(done,()=>{prompt('Copy this:',txt);});}catch(e){prompt('Copy this:',txt);}};}
+$('lock').onclick=()=>{if(pick==null||st.ans[st.cur]!=null)return;st.ans[st.cur]=pick;st.t=st.t||{};st.t[st.cur]=Date.now();pick=null;save();render();};
+$('hintBtn').onclick=()=>{hintOn=!hintOn;render();};
+const go=k=>{st.cur=(st.cur+k+Q.length)%Q.length;save();render();window.scrollTo({top:$('dots').getBoundingClientRect().top+scrollY-20});};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('wrongOnly').onclick=()=>{for(let k=1;k<=Q.length;k++){const j=(st.cur+k)%Q.length;if(isOk(Q[j],st.ans[j])===false){st.cur=j;save();render();return;}}alert('No wrong answers right now.');};
+$('showRes').onclick=()=>{const R=$('results');R.classList.toggle('show');$('showRes').textContent=R.classList.contains('show')?'Hide my results':'My results';if(R.classList.contains('show')){results();R.scrollIntoView({behavior:'smooth'});}};
+$('reset').onclick=()=>{const t=prompt('This clears every saved answer on this device. Type RESET to continue.');if(t==='RESET'){st={cur:0,ans:{}};save();last=-1;refFor=-1;render();}};
+render();
+});
+</script>
+</body>
+</html>
