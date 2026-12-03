@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CLEP Graphs Lesson</title>
+<meta name="description" content="Multiple-choice practice for the trig identities test: simplify, verify, sum and difference, quadrant problems, double angle and solving trig equations, each with a worked Watch me example.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+
+:root{
+  --paper:#f3f6fb; --card:#ffffff; --ink:#14213d; --muted:#5b6782; --line:#d9e0ec; --grid:#e6ecf5;
+  --force:#2f5bd3; --disp:#c98a00; --pos:#1f8a5b; --neg:#c8372d; --zero:#7a849a;
+  --ke:#e07a1f; --pe:#2f8f5b; --th:#c8372d; --soft:#eaf0fb;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1626; --card:#172035; --ink:#e7ecf7; --muted:#9aa6c2; --line:#2a3653; --grid:#1f2a43;
+    --force:#7aa0ff; --disp:#f0b93a; --pos:#4cc58c; --neg:#ff6b5e; --zero:#8f9ab3;
+    --ke:#ff9d4d; --pe:#4cc58c; --th:#ff6b5e; --soft:#1d2945;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1626; --card:#172035; --ink:#e7ecf7; --muted:#9aa6c2; --line:#2a3653; --grid:#1f2a43;
+  --force:#7aa0ff; --disp:#f0b93a; --pos:#4cc58c; --neg:#ff6b5e; --zero:#8f9ab3;
+  --ke:#ff9d4d; --pe:#4cc58c; --th:#ff6b5e; --soft:#1d2945;
+  color-scheme: dark;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:16.5px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+a{color:var(--force)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--force);outline-offset:2px;border-radius:6px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top nav{max-width:1100px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.top nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+.top nav a:hover{background:var(--soft);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:0 16px 80px}
+.hero{padding:44px 0 18px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 0 10px;max-width:56ch}
+.formula-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:600;font-size:15px}
+section{padding:34px 0 10px;border-top:1px solid var(--line);margin-top:26px}
+.sec-head{display:flex;gap:14px;align-items:baseline}
+.sec-num{font-weight:800;color:var(--force);font-size:15px;min-width:28px}
+h2{font-size:clamp(23px,3.4vw,31px);line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h3{font-size:18.5px;margin:22px 0 6px}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 14px}
+.prose{max-width:70ch}
+.prose p{margin:8px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.lab{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.lab h4{margin:0 0 4px;font-size:16px}
+.lab .hint{color:var(--muted);font-size:14px;margin:0 0 10px}
+.lab svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
+.ctrl{display:grid;grid-template-columns:118px 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
+.ctrl input[type=range]{width:100%;accent-color:var(--force)}
+.ctrl output{font-weight:700;text-align:right}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--force)}
+.btn.on{background:var(--force);color:#fff;border-color:var(--force)}
+.readout{background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:15px}
+.readout b{font-weight:800}
+.big{font-size:22px;font-weight:800}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.zero{color:var(--zero)}
+.note{border-left:4px solid var(--force);background:var(--card);padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+.trap{border-left-color:var(--neg)}
+.key{border-left-color:var(--pos)}
+.note p{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+.tblwrap{overflow-x:auto}
+.vocab{display:inline-block;font-size:13px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:6px;padding:0 6px;margin-left:4px}
+.bars{display:flex;gap:14px;align-items:flex-end;height:150px;padding:6px 4px 0;border-bottom:2px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bar i{display:block;width:70%;border-radius:8px 8px 0 0;transition:height .08s linear}
+.barlab{display:flex;gap:14px;font-size:13px;color:var(--muted);text-align:center}
+.barlab span{flex:1}
+/* quiz */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);font-size:11.5px;display:grid;place-items:center;cursor:pointer;background:var(--paper);font-weight:700}
+.dot.cur{border-color:var(--force);border-width:2px}
+.dot.ok{background:var(--pos);color:#fff;border-color:var(--pos)}
+.dot.bad{background:var(--neg);color:#fff;border-color:var(--neg)}
+.qtext{font-weight:600;margin:14px 0 10px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt:hover{border-color:var(--force)}
+.opt.right{border-color:var(--pos);background:color-mix(in srgb,var(--pos) 14%,var(--card))}
+.opt.wrong{border-color:var(--neg);background:color-mix(in srgb,var(--neg) 12%,var(--card))}
+.explain{margin-top:12px;display:none}
+.explain.show{display:block}
+.score{font-weight:700}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 0}
+@media (max-width:800px){
+  .hero,.cols{grid-template-columns:1fr}
+  .ctrl{grid-template-columns:96px 1fr 60px}
+}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px 80px}
+.head{padding:28px 0 4px}
+.head h1{font-size:clamp(28px,4.6vw,44px);line-height:1.1;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+.head p{color:var(--muted);margin:0 0 8px;max-width:78ch}
+.secnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.qtop{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.dots{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.dot{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);font-size:12px;font-weight:700;cursor:pointer;padding:0}
+.dot.cur{border-color:var(--force);border-width:2.5px}
+.dot.ok{background:var(--pos);color:#fff;border-color:var(--pos)}
+.dot.bad{background:var(--neg);color:#fff;border-color:var(--neg)}
+.gap{width:8px}
+.score{font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:14px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.col{border-radius:16px;padding:16px}
+.wm{background:color-mix(in oklab,var(--pos) 9%,var(--card));border:1.5px solid color-mix(in oklab,var(--pos) 35%,var(--card))}
+.yt{border:1.5px dashed var(--line);background:var(--card)}
+.lbl{font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:2px}
+.lbl.g{color:var(--pos)}.lbl.b{color:var(--force)}
+.sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.qnum{font-weight:800;color:var(--force);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.qtag{display:inline-block;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:6px;padding:1px 8px;margin-left:6px;letter-spacing:0;text-transform:none}
+.prob{font-size:17.5px;font-weight:600;margin:8px 0 10px;line-height:1.55}
+.key{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 13px;line-height:1.8;font-size:15px;margin-bottom:10px}
+.key b.t{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.easy{font-size:15px;margin:0 0 10px;line-height:1.6}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.word{border:1.5px dashed var(--force);background:var(--card);color:var(--force);border-radius:999px;padding:3px 11px;font-weight:700;cursor:pointer;font-size:13.5px}
+.word.on{background:var(--force);color:#fff;border-style:solid}
+.wdef{display:none;background:var(--card);border-radius:10px;padding:8px 12px;margin-bottom:10px;line-height:1.6;font-size:14.5px}
+.wdef.show{display:block}
+.wprob{font-weight:700;font-size:16.5px;margin:12px 0 6px;padding-top:10px;border-top:1px solid color-mix(in oklab,var(--pos) 30%,var(--card))}
+.step{display:flex;gap:10px;margin:9px 0;align-items:flex-start}
+.step.hide{display:none}
+.sn{flex:0 0 24px;height:24px;border-radius:50%;background:var(--pos);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.step>div{min-width:0;overflow-x:auto}
+.wans{font-weight:800;color:var(--pos);margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:14.5px;transition:border-color .15s ease-out,transform .15s ease-out}
+.btn:hover{border-color:var(--force)}.btn:active{transform:scale(.97)}
+.btn.main{background:var(--force);color:#fff;border-color:var(--force)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;margin:8px 0;cursor:pointer;font-size:16.5px;transition:border-color .15s ease-out,background .15s ease-out}
+.opt:hover{border-color:var(--force)}
+.opt .lt{flex:0 0 28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.opt>span:last-child{min-width:0;overflow-x:auto}
+.opt.sel{border-color:var(--force);background:color-mix(in oklab,var(--force) 10%,var(--card))}
+.opt.sel .lt{background:var(--force);color:#fff;border-color:var(--force)}
+.opt.right{border-color:var(--pos);background:color-mix(in oklab,var(--pos) 14%,var(--card))}
+.opt.right .lt{background:var(--pos);color:#fff;border-color:var(--pos)}
+.opt.wrong{border-color:var(--neg);background:color-mix(in oklab,var(--neg) 14%,var(--card))}
+.opt.wrong .lt{background:var(--neg);color:#fff;border-color:var(--neg)}
+.opt.locked{cursor:default}
+.tip{font-size:13.5px;color:var(--muted)}
+.opt .katex{font-size:1.12em}
+.hint{display:none;border-left:4px solid var(--disp);background:var(--soft);padding:9px 13px;border-radius:0 12px 12px 0;margin-top:8px}
+.exp{border-left:4px solid var(--pos);background:var(--soft);padding:10px 14px;border-radius:0 12px 12px 0;margin-top:12px}
+.exp.bad{border-left-color:var(--neg)}
+.exp .res{font-weight:800;font-size:17px;margin:2px 0 6px}
+.how{border:none;background:none;color:var(--force);font-weight:800;cursor:pointer;padding:0 4px;font-size:13.5px;text-decoration:underline}
+.whybox{display:none;background:color-mix(in oklab,var(--force) 9%,var(--card));border-left:3px solid var(--force);border-radius:0 10px 10px 0;padding:8px 12px;margin-top:6px;font-size:15px;line-height:1.65}
+.whybox.show{display:block}
+.circ{margin:8px 0 4px;background:var(--card);border-radius:12px;padding:6px 6px 8px;border:1px solid var(--line)}
+.circ svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.reftitle{font-weight:800;font-size:14px;margin:4px 0 0;color:var(--ink)}
+.ckey{font-size:14px;line-height:1.6;padding:2px 8px}
+.ckey b{font-weight:800}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.results{display:none}
+.results.show{display:block}
+.rtab{border-collapse:collapse;width:100%;font-size:15px}
+.rtab th,.rtab td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.rtab td.r{font-weight:800}
+.foot{margin-top:28px;color:var(--muted);font-size:13.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.linkbtn{border:none;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13.5px;padding:0}
+.combo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:22px;font-weight:700;margin:10px 0}
+.cn{width:86px;font-size:22px;padding:8px 10px;border:2px solid var(--force);border-radius:10px;background:var(--paper);color:var(--ink);font-weight:800;text-align:center}
+#cop{font-size:22px;padding:6px 10px;border-radius:10px;border:2px solid var(--force);background:var(--paper);color:var(--ink);font-weight:800}
+.cn[disabled],#cop[disabled]{opacity:.85;border-color:var(--line)}
+@media (prefers-reduced-motion: reduce){.btn,.opt{transition:none}}
+@media (max-width:600px){.card{padding:12px}.col{padding:12px}.circ{padding:2px 0 6px}.wrap{padding:0 12px 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>CLEP: Holes, Asymptotes and Parabolas</h1>
+    <p>15 questions on graphs: holes and vertical asymptotes (walls), horizontal asymptotes (floors), intercepts, and parabolas (axis, vertex, max and min, vertex form). For every question: <b>first read the Watch me example on the left</b> (press <b>Next step</b>, and <b>How?</b> on any step), <b>then answer Your turn on the right</b>.</p>
+    <p><b>You get ONE choice per question</b>, like the real test. Tap an answer, then press <b>Lock in my answer</b>. Your choices are saved on this device.</p>
+    <div class="secnav" id="secnav"></div>
+  </div>
+  <div class="card">
+    <div class="qtop"><div class="dots" id="dots"></div><span class="score" id="score"></span></div>
+    <div class="grid">
+      <div class="col wm" id="wm"></div>
+      <div class="col yt">
+        <div class="lbl b">Your turn</div>
+        <div class="qnum" id="qnum"></div>
+        <div class="prob" id="qtext"></div>
+        <div id="ref"></div>
+        <div id="opts"></div>
+        <div class="btns" id="actions"><button class="btn main" id="lock" disabled>Lock in my answer</button><button class="btn" id="hintBtn">Show a hint</button></div>
+        <div class="tip" id="locknote">Pick one answer first. After you lock it, it cannot be changed.</div>
+        <div class="hint" id="hint"></div>
+        <div id="exp"></div>
+      </div>
+    </div>
+    <div class="navrow"><button class="btn" id="prev">&larr; Previous</button><button class="btn" id="wrongOnly">Next one I got wrong</button><button class="btn" id="next">Next &rarr;</button></div>
+  </div>
+  <div class="card results" id="results"></div>
+  <div class="foot"><button class="btn" id="showRes">My results</button><button class="linkbtn" id="reset">Teacher: clear all saved answers</button></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+const $=id=>document.getElementById(id);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const NS='http://www.w3.org/2000/svg';
+function S(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function el(tag,cls,html,p){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(p)p.appendChild(e);return e;}
+function math(node){if(window.renderMathInElement)renderMathInElement(node,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});}
+const Q=[{"n": 1, "sec": "Holes and walls", "tag": "Holes and walls", "q": "For \\(f(x)=\\dfrac{x^2-1}{x-1}\\), what happens at \\(x=1\\)?", "o": ["a vertical asymptote \\(x=1\\)", "an x-intercept at \\(x=1\\)", "a hole at \\((1,\\ 2)\\)", "nothing special"], "a": 2, "h": "Factor the top. Does (x − 1) cancel?", "watch": {"prob": "For \\(f(x)=\\dfrac{x^2-25}{x-5}\\), what happens at \\(x=5\\)?", "steps": [{"t": "Factor: \\(x^2-25=(x-5)(x+5)\\)", "why": "Difference of squares: 25 is 5 squared."}, {"t": "(x − 5) cancels, so \\(f(x)=x+5\\) with a hole", "why": "Same thing on top and bottom cancels."}, {"t": "Hole height: \\(5+5=10\\), so the hole is at \\((5,\\ 10)\\)", "why": "Plug x = 5 into the simplified function."}], "ans": "a hole at \\((5,\\ 10)\\)", "plot": {"f": "x+5", "x": [-2, 8], "y": [0, 14], "vl": [], "hl": [], "holes": [[5, 10, "hole (5, 10)"]], "pts": [], "xs": 1, "ys": 2, "note": "A straight line with one missing dot. No wall."}}, "steps": [{"t": "\\(\\frac{(x-1)(x+1)}{x-1}=x+1\\)", "why": "Factor and cancel."}, {"t": "Hole at x = 1, height 1 + 1 = 2: \\((1,\\ 2)\\)", "why": "Cancel = hole."}], "key": "<b>Step 1:<\/b> factor the top and the bottom.<br><b>Step 2:<\/b> a factor that CANCELS makes a <b>hole<\/b> (one missing point).<br><b>Step 3:<\/b> a factor left on the bottom makes a <b>wall<\/b> (vertical asymptote).", "easy": "The bottom can never be 0. If the bad factor cancels, the graph just has a tiny missing dot. If it does not cancel, the graph shoots up or down next to a wall.", "words": [{"w": "hole", "d": "one single missing point on the graph. Drawn as an empty circle."}, {"w": "wall", "d": "vertical asymptote: a line x = a that the graph runs along but never touches."}, {"w": "floor", "d": "horizontal asymptote: the height the graph levels off at far to the left or right."}], "plot": {"f": "x+1", "x": [-3, 4], "y": [-2, 5], "vl": [], "hl": [], "holes": [[1, 2, "hole (1, 2)"]], "pts": [], "xs": 1, "ys": 1, "note": "The line y = x + 1 with an empty circle at x = 1."}}, {"n": 2, "sec": "Holes and walls", "tag": "Holes and walls", "q": "For \\(f(x)=\\dfrac{x+2}{(x+2)(x-3)}\\), what is true?", "o": ["hole at \\(x=-2\\), wall at \\(x=3\\)", "walls at \\(x=-2\\) and \\(x=3\\)", "hole at \\(x=3\\), wall at \\(x=-2\\)", "holes at \\(x=-2\\) and \\(x=3\\)"], "a": 0, "h": "Which factor cancels? Which one stays on the bottom?", "watch": {"prob": "For \\(f(x)=\\dfrac{x-1}{(x-1)(x+4)}\\)", "steps": [{"t": "(x − 1) is on top AND bottom: it cancels, so hole at \\(x=1\\)", "why": "Cancel = hole."}, {"t": "(x + 4) stays on the bottom: wall at \\(x=-4\\)", "why": "Stays = wall."}], "ans": "hole x = 1, wall x = −4", "plot": {"f": "1/(x+4)", "x": [-9, 4], "y": [-4, 4], "vl": [[-4, "wall x = -4", "--neg"]], "hl": [], "holes": [[1, 0.2, "hole"]], "pts": [], "xs": 1, "ys": 1, "note": "Wall at x = −4, empty circle at x = 1."}}, "steps": [{"t": "(x + 2) cancels: hole at \\(x=-2\\)", "why": "Top and bottom both have it."}, {"t": "(x − 3) stays: wall at \\(x=3\\)", "why": "Only on the bottom."}], "key": "<b>Step 1:<\/b> factor the top and the bottom.<br><b>Step 2:<\/b> a factor that CANCELS makes a <b>hole<\/b> (one missing point).<br><b>Step 3:<\/b> a factor left on the bottom makes a <b>wall<\/b> (vertical asymptote).", "easy": "The bottom can never be 0. If the bad factor cancels, the graph just has a tiny missing dot. If it does not cancel, the graph shoots up or down next to a wall.", "words": [{"w": "hole", "d": "one single missing point on the graph. Drawn as an empty circle."}, {"w": "wall", "d": "vertical asymptote: a line x = a that the graph runs along but never touches."}, {"w": "floor", "d": "horizontal asymptote: the height the graph levels off at far to the left or right."}], "plot": {"f": "1/(x-3)", "x": [-5, 8], "y": [-4, 4], "vl": [[3, "wall x = 3", "--neg"]], "hl": [], "holes": [[-2, -0.2, "hole"]], "pts": [], "xs": 1, "ys": 1, "note": "Wall at x = 3, empty circle at x = −2."}}, {"n": 3, "sec": "Holes and walls", "tag": "Holes and walls", "q": "Where is the hole of \\(f(x)=\\dfrac{x^2+3x}{x}\\)?", "o": ["\\((0,\\ 0)\\)", "\\((-3,\\ 0)\\)", "there is a wall at \\(x=0\\), not a hole", "\\((0,\\ 3)\\)"], "a": 3, "h": "Factor out x on top.", "watch": {"prob": "Where is the hole of \\(f(x)=\\dfrac{x^2-2x}{x}\\)?", "steps": [{"t": "Factor: \\(\\frac{x(x-2)}{x}=x-2\\)", "why": "Take out the x that both parts share."}, {"t": "x cancels: hole at x = 0, height 0 − 2 = −2: \\((0,\\ -2)\\)", "why": "Plug 0 into x − 2."}], "ans": "\\((0,\\ -2)\\)"}, "steps": [{"t": "\\(\\frac{x(x+3)}{x}=x+3\\)", "why": "Factor, cancel."}, {"t": "Hole at x = 0, height 0 + 3 = 3: \\((0,\\ 3)\\)", "why": "Plug 0 into x + 3."}], "key": "<b>Step 1:<\/b> factor the top and the bottom.<br><b>Step 2:<\/b> a factor that CANCELS makes a <b>hole<\/b> (one missing point).<br><b>Step 3:<\/b> a factor left on the bottom makes a <b>wall<\/b> (vertical asymptote).", "easy": "The bottom can never be 0. If the bad factor cancels, the graph just has a tiny missing dot. If it does not cancel, the graph shoots up or down next to a wall.", "words": [{"w": "hole", "d": "one single missing point on the graph. Drawn as an empty circle."}, {"w": "wall", "d": "vertical asymptote: a line x = a that the graph runs along but never touches."}, {"w": "floor", "d": "horizontal asymptote: the height the graph levels off at far to the left or right."}], "plot": {"f": "x+3", "x": [-5, 3], "y": [-2, 6], "vl": [], "hl": [], "holes": [[0, 3, "hole (0, 3)"]], "pts": [], "xs": 1, "ys": 1, "note": "Line y = x + 3 with the point at x = 0 missing."}}, {"n": 4, "sec": "Holes and walls", "tag": "Holes and walls", "q": "\\(f(x)=\\dfrac{x}{x^2-c}\\) has NO vertical asymptotes. What must be true about c?", "o": ["\\(c=0\\)", "\\(c \\lt 0\\)", "\\(c \\gt 0\\)", "\\(c=1\\)"], "a": 1, "h": "A wall happens where the bottom is 0. When can x² − c never be 0?", "watch": {"prob": "When does \\(g(x)=\\dfrac{1}{x^2+k}\\) have no vertical asymptotes?", "steps": [{"t": "Walls come from bottom = 0: \\(x^2+k=0\\), \\(x^2=-k\\)", "why": "Set the bottom to 0."}, {"t": "\\(x^2\\) is never negative. If \\(k \\gt 0\\), then \\(-k\\) is negative and there is no solution", "why": "A square can not be negative."}, {"t": "So no walls when \\(k \\gt 0\\)", "why": "Check k = 1: x² + 1 is never 0 ✓"}], "ans": "\\(k \\gt 0\\)", "plot": {"f": "1/(x*x+1)", "x": [-5, 5], "y": [-0.5, 1.5], "vl": [], "hl": [[0, "floor y = 0", "--disp"]], "holes": [], "pts": [], "xs": 1, "ys": 0.5, "note": "k = 1: smooth bump, no walls anywhere."}}, "steps": [{"t": "Bottom = 0: \\(x^2=c\\)", "why": "Walls need this to have a solution."}, {"t": "No solution when c is negative: \\(c \\lt 0\\)", "why": "If c = 0, f = 1/x has a wall at 0. If c > 0 there are walls at \\(\\pm\\sqrt c\\)."}], "key": "<b>Step 1:<\/b> factor the top and the bottom.<br><b>Step 2:<\/b> a factor that CANCELS makes a <b>hole<\/b> (one missing point).<br><b>Step 3:<\/b> a factor left on the bottom makes a <b>wall<\/b> (vertical asymptote).", "easy": "The bottom can never be 0. If the bad factor cancels, the graph just has a tiny missing dot. If it does not cancel, the graph shoots up or down next to a wall.", "words": [{"w": "hole", "d": "one single missing point on the graph. Drawn as an empty circle."}, {"w": "wall", "d": "vertical asymptote: a line x = a that the graph runs along but never touches."}, {"w": "floor", "d": "horizontal asymptote: the height the graph levels off at far to the left or right."}], "plot": {"f": "x/(x*x+4)", "x": [-6, 6], "y": [-0.5, 0.5], "vl": [], "hl": [[0, "floor y = 0", "--disp"]], "holes": [], "pts": [], "xs": 1, "ys": 0.25, "note": "c = −4: the bottom is x² + 4, never 0, so no walls."}}, {"n": 5, "sec": "Floors", "tag": "Floors", "q": "What is the horizontal asymptote of \\(f(x)=\\dfrac{5x+1}{x^2+4}\\)?", "o": ["\\(y=5\\)", "\\(y=0\\)", "\\(y=\\dfrac14\\)", "there is none"], "a": 1, "h": "Top power 1, bottom power 2. Which is bigger?", "watch": {"prob": "Horizontal asymptote of \\(f(x)=\\dfrac{3}{x-2}\\)", "steps": [{"t": "Top: no x (power 0). Bottom: power 1. Top is smaller", "why": "Compare the biggest powers."}, {"t": "Top smaller: floor \\(y=0\\)", "why": "Far away, 3 divided by a huge number is almost 0."}], "ans": "\\(y=0\\)", "plot": {"f": "3/(x-2)", "x": [-6, 10], "y": [-4, 4], "vl": [[2, "wall x = 2", "--neg"]], "hl": [[0, "floor y = 0", "--disp"]], "holes": [], "pts": [], "xs": 2, "ys": 1, "note": "Wall x = 2, and the graph flattens onto y = 0 far out."}}, "steps": [{"t": "Top power 1, bottom power 2: top is smaller", "why": "x versus x²."}, {"t": "Floor \\(y=0\\)", "why": "Try x = 1000: about 5000 / 1,000,000, almost 0."}], "key": "Compare the biggest powers of x. <b>Top smaller:<\/b> floor y = 0. <b>Same:<\/b> floor y = (front number on top) ÷ (front number on bottom). <b>Top bigger:<\/b> no horizontal asymptote.", "easy": "Far away (x = 1,000,000) only the biggest powers matter. Everything else is too small to count.", "words": [{"w": "hole", "d": "one single missing point on the graph. Drawn as an empty circle."}, {"w": "wall", "d": "vertical asymptote: a line x = a that the graph runs along but never touches."}, {"w": "floor", "d": "horizontal asymptote: the height the graph levels off at far to the left or right."}], "plot": {"f": "(5*x+1)/(x*x+4)", "x": [-12, 12], "y": [-1.5, 2], "vl": [], "hl": [[0, "floor y = 0", "--disp"]], "holes": [], "pts": [], "xs": 2, "ys": 0.5, "note": "It goes up near the middle, then flattens to y = 0."}}, {"n": 6, "sec": "Floors", "tag": "Floors", "q": "What is the horizontal asymptote of \\(f(x)=\\dfrac{x^3}{x^2+1}\\)?", "o": ["\\(y=1\\)", "\\(y=0\\)", "\\(y=3\\)", "there is no horizontal asymptote"], "a": 3, "h": "Top power 3, bottom power 2.", "watch": {"prob": "Horizontal asymptote of \\(f(x)=\\dfrac{x^2+1}{x-1}\\)", "steps": [{"t": "Top power 2, bottom power 1: top is BIGGER", "why": "Compare the biggest powers."}, {"t": "Top bigger: no horizontal asymptote, the graph keeps going up", "why": "Far away it acts like \\(\\frac{x^2}{x}=x\\), which never levels off."}], "ans": "none"}, "steps": [{"t": "Top power 3 is bigger than bottom power 2", "why": "x³ versus x²."}, {"t": "No horizontal asymptote", "why": "Far away it acts like x: it keeps growing."}], "key": "Compare the biggest powers of x. <b>Top smaller:<\/b> floor y = 0. <b>Same:<\/b> floor y = (front number on top) ÷ (front number on bottom). <b>Top bigger:<\/b> no horizontal asymptote.", "easy": "Far away (x = 1,000,000) only the biggest powers matter. Everything else is too small to count.", "words": [{"w": "hole", "d": "one single missing point on the graph. Drawn as an empty circle."}, {"w": "wall", "d": "vertical asymptote: a line x = a that the graph runs along but never touches."}, {"w": "floor", "d": "horizontal asymptote: the height the graph levels off at far to the left or right."}], "plot": {"f": "x*x*x/(x*x+1)", "x": [-5, 5], "y": [-5, 5], "vl": [], "hl": [], "holes": [], "pts": [], "xs": 1, "ys": 1, "note": "No flat floor: the graph keeps climbing like y = x."}}, {"n": 7, "sec": "Holes and walls", "tag": "Holes and walls", "q": "What are the intercepts of \\(f(x)=\\dfrac{x-4}{x+2}\\)?", "o": ["x-intercept 4, y-intercept −2", "x-intercept −2, y-intercept 4", "x-intercept 4, y-intercept 2", "x-intercept −4, y-intercept −2"], "a": 0, "h": "x-intercept: TOP = 0. y-intercept: plug in x = 0.", "watch": {"prob": "Intercepts of \\(f(x)=\\dfrac{x+6}{x-3}\\)", "steps": [{"t": "x-intercept: top = 0, so \\(x=-6\\)", "why": "A fraction is 0 when its TOP is 0."}, {"t": "y-intercept: \\(f(0)=\\frac{6}{-3}=-2\\)", "why": "Plug in x = 0."}], "ans": "x-int −6, y-int −2", "plot": {"f": "(x+6)/(x-3)", "x": [-10, 10], "y": [-6, 6], "vl": [[3, "wall x = 3", "--neg"]], "hl": [[1, "floor y = 1", "--disp"]], "holes": [], "pts": [[-6, 0, "(−6, 0)"], [0, -2, "(0, −2)"]], "xs": 2, "ys": 2, "note": "Green dots: where the graph crosses the axes."}}, "steps": [{"t": "Top = 0: \\(x=4\\)", "why": "x-intercept."}, {"t": "\\(f(0)=\\frac{-4}{2}=-2\\)", "why": "y-intercept. (x = −2 is the wall, not an intercept.)"}], "key": "<b>Step 1:<\/b> factor the top and the bottom.<br><b>Step 2:<\/b> a factor that CANCELS makes a <b>hole<\/b> (one missing point).<br><b>Step 3:<\/b> a factor left on the bottom makes a <b>wall<\/b> (vertical asymptote).", "easy": "The bottom can never be 0. If the bad factor cancels, the graph just has a tiny missing dot. If it does not cancel, the graph shoots up or down next to a wall.", "words": [{"w": "hole", "d": "one single missing point on the graph. Drawn as an empty circle."}, {"w": "wall", "d": "vertical asymptote: a line x = a that the graph runs along but never touches."}, {"w": "floor", "d": "horizontal asymptote: the height the graph levels off at far to the left or right."}], "plot": {"f": "(x-4)/(x+2)", "x": [-10, 10], "y": [-6, 6], "vl": [[-2, "wall x = -2", "--neg"]], "hl": [[1, "floor y = 1", "--disp"]], "holes": [], "pts": [[4, 0, "(4, 0)"], [0, -2, "(0, −2)"]], "xs": 2, "ys": 2, "note": "Crosses at (4, 0) and (0, −2). Wall x = −2, floor y = 1."}}, {"n": 8, "sec": "Holes and walls", "tag": "Holes and walls", "q": "Which is true for \\(f(x)=\\dfrac{x^2e^x}{x}\\)?", "o": ["it has a vertical asymptote at \\(x=0\\)", "it has a horizontal asymptote \\(y=1\\)", "it has a hole at \\(x=0\\), not a vertical asymptote", "it has no hole and no asymptote"], "a": 2, "h": "Cancel one x first. What is left?", "watch": {"prob": "Which is true for \\(g(x)=\\dfrac{x\\cdot2^x}{x}\\)?", "steps": [{"t": "Cancel x: \\(g(x)=2^x\\), but x = 0 is still not allowed", "why": "The original has x on the bottom."}, {"t": "So there is a hole at \\((0,\\ 2^0)=(0,\\ 1)\\)", "why": "Cancel = hole."}, {"t": "Far to the left \\(2^x\\) gets close to 0: floor \\(y=0\\)", "why": "For example \\(2^{-10}\\approx0.001\\)."}], "ans": "hole at (0, 1), floor y = 0", "plot": {"f": "pow(2,x)", "x": [-6, 3], "y": [-1, 6], "vl": [], "hl": [[0, "floor y = 0", "--disp"]], "holes": [[0, 1, "hole (0, 1)"]], "pts": [], "xs": 1, "ys": 1, "note": "Exponential curve with a missing point at x = 0."}}, "steps": [{"t": "Cancel one x: \\(f(x)=xe^x\\), x = 0 not allowed", "why": "x² ÷ x = x."}, {"t": "Hole at \\((0,\\ 0)\\), no wall", "why": "Because the x cancelled. Far left, \\(xe^x\\) goes to 0: floor y = 0."}], "key": "<b>Step 1:<\/b> factor the top and the bottom.<br><b>Step 2:<\/b> a factor that CANCELS makes a <b>hole<\/b> (one missing point).<br><b>Step 3:<\/b> a factor left on the bottom makes a <b>wall<\/b> (vertical asymptote).", "easy": "The bottom can never be 0. If the bad factor cancels, the graph just has a tiny missing dot. If it does not cancel, the graph shoots up or down next to a wall.", "words": [{"w": "hole", "d": "one single missing point on the graph. Drawn as an empty circle."}, {"w": "wall", "d": "vertical asymptote: a line x = a that the graph runs along but never touches."}, {"w": "floor", "d": "horizontal asymptote: the height the graph levels off at far to the left or right."}], "plot": {"f": "x*exp(x)", "x": [-6, 2], "y": [-1, 3], "vl": [], "hl": [[0, "floor y = 0", "--disp"]], "holes": [[0, 0, "hole (0, 0)"]], "pts": [], "xs": 1, "ys": 1, "note": "Smooth curve with one missing dot at the origin."}}, {"n": 9, "sec": "Holes and walls", "tag": "Holes and walls", "q": "For \\(f(x)=\\dfrac{2x^2-8}{x^2-x-2}\\), what is true?", "o": ["hole \\(x=2\\), wall \\(x=-1\\), floor \\(y=2\\)", "walls \\(x=2\\) and \\(x=-1\\), floor \\(y=2\\)", "hole \\(x=-1\\), wall \\(x=2\\), floor \\(y=0\\)", "wall \\(x=-1\\), floor \\(y=1\\)"], "a": 0, "h": "Factor both: 2(x − 2)(x + 2) over (x − 2)(x + 1).", "watch": {"prob": "Holes, walls and floor of \\(f(x)=\\dfrac{3x^2-3}{x^2+2x-3}\\)", "steps": [{"t": "Factor: \\(\\frac{3(x-1)(x+1)}{(x+3)(x-1)}\\)", "why": "Top: take out 3, then difference of squares. Bottom: multiply to −3, add to 2."}, {"t": "(x − 1) cancels: hole at \\(x=1\\). (x + 3) stays: wall \\(x=-3\\)", "why": "Cancel = hole, stays = wall."}, {"t": "Same power 2 on top and bottom: floor \\(y=\\frac31=3\\)", "why": "Front numbers 3 and 1."}], "ans": "hole x = 1, wall x = −3, floor y = 3", "plot": {"f": "3*(x+1)/(x+3)", "x": [-9, 5], "y": [-4, 9], "vl": [[-3, "wall x = -3", "--neg"]], "hl": [[3, "floor y = 3", "--disp"]], "holes": [[1, 1.5, "hole"]], "pts": [], "xs": 1, "ys": 1, "note": "All three at once: hole, wall and floor."}}, "steps": [{"t": "\\(\\frac{2(x-2)(x+2)}{(x-2)(x+1)}\\)", "why": "Factor."}, {"t": "Hole x = 2, wall x = −1", "why": "Cancel vs stays."}, {"t": "Floor \\(y=\\frac21=2\\)", "why": "Same power, front numbers 2 and 1."}], "key": "<b>Step 1:<\/b> factor the top and the bottom.<br><b>Step 2:<\/b> a factor that CANCELS makes a <b>hole<\/b> (one missing point).<br><b>Step 3:<\/b> a factor left on the bottom makes a <b>wall<\/b> (vertical asymptote).<br>Compare the biggest powers of x. <b>Top smaller:<\/b> floor y = 0. <b>Same:<\/b> floor y = (front number on top) ÷ (front number on bottom). <b>Top bigger:<\/b> no horizontal asymptote.", "easy": "The bottom can never be 0. If the bad factor cancels, the graph just has a tiny missing dot. If it does not cancel, the graph shoots up or down next to a wall.", "words": [{"w": "hole", "d": "one single missing point on the graph. Drawn as an empty circle."}, {"w": "wall", "d": "vertical asymptote: a line x = a that the graph runs along but never touches."}, {"w": "floor", "d": "horizontal asymptote: the height the graph levels off at far to the left or right."}], "plot": {"f": "2*(x+2)/(x+1)", "x": [-7, 6], "y": [-4, 8], "vl": [[-1, "wall x = -1", "--neg"]], "hl": [[2, "floor y = 2", "--disp"]], "holes": [[2, 2.6666666666666665, "hole"]], "pts": [], "xs": 1, "ys": 1, "note": "Wall x = −1, floor y = 2, missing dot at x = 2."}}, {"n": 10, "sec": "Parabolas", "tag": "Parabolas", "q": "What is the axis of symmetry of \\(y=x^2-6x+1\\)?", "o": ["\\(x=-3\\)", "\\(x=6\\)", "\\(x=3\\)", "\\(x=1\\)"], "a": 2, "h": "\\(x=-\\frac{b}{2a}\\) with a = 1, b = −6.", "watch": {"prob": "Axis of symmetry of \\(y=x^2+8x-2\\)", "steps": [{"t": "a = 1, b = 8", "why": "The numbers in front of x² and x."}, {"t": "\\(x=-\\frac{8}{2\\cdot1}=-4\\)", "why": "Careful with the minus sign in front."}], "ans": "\\(x=-4\\)", "plot": {"f": "x*x+8*x-2", "x": [-10, 2], "y": [-20, 10], "vl": [[-4, "axis x = −4", "--disp"]], "hl": [], "holes": [], "pts": [[-4, -18, "vertex (−4, −18)"]], "xs": 1, "ys": 5, "note": "The U is a mirror image on both sides of x = −4."}}, "steps": [{"t": "a = 1, b = −6", "why": "Read the numbers."}, {"t": "\\(x=-\\frac{-6}{2}=3\\)", "why": "Minus a negative is positive."}], "key": "\\(y=ax^2+bx+c\\): axis \\(x=-\\frac{b}{2a}\\), vertex = (that x, plug it in). Vertex form \\(y=a(x-h)^2+k\\) has vertex (h, k). a > 0 opens up (minimum), a < 0 opens down (maximum).", "easy": "A parabola is a U shape. It is the same on both sides of its middle line, the axis.", "words": [{"w": "vertex", "d": "the very bottom (or top) point of the U."}, {"w": "axis of symmetry", "d": "the vertical line through the vertex. The left side is a mirror of the right side."}], "plot": {"f": "x*x-6*x+1", "x": [-2, 8], "y": [-10, 10], "vl": [[3, "axis x = 3", "--disp"]], "hl": [], "holes": [], "pts": [[3, -8, "vertex (3, −8)"]], "xs": 1, "ys": 5, "note": "Left and right of x = 3 are mirror images."}}, {"n": 11, "sec": "Parabolas", "tag": "Parabolas", "q": "What is the vertex of \\(y=x^2-4x+7\\)?", "o": ["\\((-2,\\ 19)\\)", "\\((2,\\ 3)\\)", "\\((2,\\ 7)\\)", "\\((4,\\ 7)\\)"], "a": 1, "h": "First the axis x = −b/2a, then plug that x in.", "watch": {"prob": "Vertex of \\(y=x^2+2x-5\\)", "steps": [{"t": "x = \\(-\\frac{2}{2}=-1\\)", "why": "Axis formula."}, {"t": "y = \\((-1)^2+2(-1)-5=1-2-5=-6\\)", "why": "Plug x = −1 in."}, {"t": "Vertex \\((-1,\\ -6)\\)", "why": "Bottom of the U."}], "ans": "\\((-1,\\ -6)\\)", "plot": {"f": "x*x+2*x-5", "x": [-5, 3], "y": [-8, 6], "vl": [[-1, "axis", "--disp"]], "hl": [], "holes": [], "pts": [[-1, -6, "(−1, −6)"]], "xs": 1, "ys": 2, "note": "The green dot is the bottom of the U."}}, "steps": [{"t": "x = \\(-\\frac{-4}{2}=2\\)", "why": "Axis."}, {"t": "y = \\(4-8+7=3\\), vertex \\((2,\\ 3)\\)", "why": "Plug in 2."}], "key": "\\(y=ax^2+bx+c\\): axis \\(x=-\\frac{b}{2a}\\), vertex = (that x, plug it in). Vertex form \\(y=a(x-h)^2+k\\) has vertex (h, k). a > 0 opens up (minimum), a < 0 opens down (maximum).", "easy": "A parabola is a U shape. It is the same on both sides of its middle line, the axis.", "words": [{"w": "vertex", "d": "the very bottom (or top) point of the U."}, {"w": "axis of symmetry", "d": "the vertical line through the vertex. The left side is a mirror of the right side."}], "plot": {"f": "x*x-4*x+7", "x": [-2, 6], "y": [0, 12], "vl": [[2, "axis", "--disp"]], "hl": [], "holes": [], "pts": [[2, 3, "(2, 3)"]], "xs": 1, "ys": 2, "note": "Bottom of the U at (2, 3)."}}, {"n": 12, "sec": "Parabolas", "tag": "Parabolas", "q": "What is the vertex of \\(y=2(x-3)^2+1\\)?", "o": ["\\((-3,\\ 1)\\)", "\\((3,\\ -1)\\)", "\\((2,\\ 1)\\)", "\\((3,\\ 1)\\)"], "a": 3, "h": "Vertex form a(x − h)² + k: the vertex is (h, k). Watch the sign of h.", "watch": {"prob": "Vertex of \\(y=-(x+4)^2+5\\)", "steps": [{"t": "\\((x+4)\\) is \\((x-(-4))\\), so h = −4", "why": "The sign inside is the OPPOSITE of h."}, {"t": "k = 5. Vertex \\((-4,\\ 5)\\), and the minus in front means it opens DOWN", "why": "a = −1 < 0."}], "ans": "\\((-4,\\ 5)\\)", "plot": {"f": "-(x+4)*(x+4)+5", "x": [-8, 0], "y": [-6, 7], "vl": [], "hl": [], "holes": [], "pts": [[-4, 5, "(−4, 5)"]], "xs": 1, "ys": 2, "note": "Upside-down U with its top at (−4, 5)."}}, "steps": [{"t": "h = 3 (opposite of the −3 inside), k = 1", "why": "Read the form."}, {"t": "Vertex \\((3,\\ 1)\\)", "why": "a = 2 > 0, opens up."}], "key": "\\(y=ax^2+bx+c\\): axis \\(x=-\\frac{b}{2a}\\), vertex = (that x, plug it in). Vertex form \\(y=a(x-h)^2+k\\) has vertex (h, k). a > 0 opens up (minimum), a < 0 opens down (maximum).", "easy": "A parabola is a U shape. It is the same on both sides of its middle line, the axis.", "words": [{"w": "vertex", "d": "the very bottom (or top) point of the U."}, {"w": "axis of symmetry", "d": "the vertical line through the vertex. The left side is a mirror of the right side."}], "plot": {"f": "2*(x-3)*(x-3)+1", "x": [0, 6], "y": [0, 10], "vl": [], "hl": [], "holes": [], "pts": [[3, 1, "(3, 1)"]], "xs": 1, "ys": 2, "note": "Bottom at (3, 1)."}}, {"n": 13, "sec": "Parabolas", "tag": "Parabolas", "q": "For \\(y=-x^2+6x-5\\), what is the maximum or minimum value?", "o": ["minimum 4", "maximum 3", "minimum −5", "maximum 4"], "a": 3, "h": "a = −1 is negative, so the U opens down. Find the vertex.", "watch": {"prob": "Max or min of \\(y=2x^2-8x+3\\)", "steps": [{"t": "a = 2 > 0: opens UP, so it has a minimum", "why": "A U that opens up has a lowest point."}, {"t": "x = \\(-\\frac{-8}{4}=2\\), y = \\(8-16+3=-5\\)", "why": "Vertex."}, {"t": "Minimum value −5", "why": "The value is the y of the vertex."}], "ans": "minimum −5", "plot": {"f": "2*x*x-8*x+3", "x": [-1, 5], "y": [-6, 8], "vl": [], "hl": [], "holes": [], "pts": [[2, -5, "min (2, −5)"]], "xs": 1, "ys": 2, "note": "Opens up: lowest point is the minimum."}}, "steps": [{"t": "a = −1 < 0: opens down, so a maximum", "why": "Upside-down U."}, {"t": "x = \\(-\\frac{6}{-2}=3\\), y = \\(-9+18-5=4\\): maximum 4", "why": "The value is y, not x."}], "key": "\\(y=ax^2+bx+c\\): axis \\(x=-\\frac{b}{2a}\\), vertex = (that x, plug it in). Vertex form \\(y=a(x-h)^2+k\\) has vertex (h, k). a > 0 opens up (minimum), a < 0 opens down (maximum).", "easy": "A parabola is a U shape. It is the same on both sides of its middle line, the axis.", "words": [{"w": "vertex", "d": "the very bottom (or top) point of the U."}, {"w": "axis of symmetry", "d": "the vertical line through the vertex. The left side is a mirror of the right side."}], "plot": {"f": "-x*x+6*x-5", "x": [-1, 7], "y": [-6, 6], "vl": [], "hl": [], "holes": [], "pts": [[3, 4, "max (3, 4)"]], "xs": 1, "ys": 2, "note": "Opens down: highest point is the maximum."}}, {"n": 14, "sec": "Parabolas", "tag": "Parabolas", "q": "\\(y=x^2+bx+c\\) has axis of symmetry \\(x=-1\\) and passes through \\((1,\\ 6)\\). What is c?", "o": ["\\(6\\)", "\\(3\\)", "\\(1\\)", "\\(-3\\)"], "a": 1, "h": "From the axis: −b/2 = −1. Find b, then plug in the point.", "watch": {"prob": "\\(y=x^2+bx+c\\) has axis \\(x=2\\) and passes through \\((3,\\ 2)\\). Find c", "steps": [{"t": "\\(-\\frac{b}{2}=2\\), so \\(b=-4\\)", "why": "Axis formula with a = 1."}, {"t": "Plug in (3, 2): \\(2=9-12+c\\), so \\(c=5\\)", "why": "x = 3, y = 2."}], "ans": "\\(c=5\\)"}, "steps": [{"t": "\\(-\\frac{b}{2}=-1\\), so \\(b=2\\)", "why": "Axis formula."}, {"t": "\\(6=1+2+c\\), \\(c=3\\)", "why": "Plug in x = 1, y = 6."}], "key": "\\(y=ax^2+bx+c\\): axis \\(x=-\\frac{b}{2a}\\), vertex = (that x, plug it in). Vertex form \\(y=a(x-h)^2+k\\) has vertex (h, k). a > 0 opens up (minimum), a < 0 opens down (maximum).", "easy": "A parabola is a U shape. It is the same on both sides of its middle line, the axis.", "words": [{"w": "vertex", "d": "the very bottom (or top) point of the U."}, {"w": "axis of symmetry", "d": "the vertical line through the vertex. The left side is a mirror of the right side."}], "plot": {"f": "x*x+2*x+3", "x": [-4, 2], "y": [0, 10], "vl": [[-1, "axis x = −1", "--disp"]], "hl": [], "holes": [], "pts": [[1, 6, "(1, 6)"]], "xs": 1, "ys": 2, "note": "Axis x = −1 and the point (1, 6) on the U."}}, {"n": 15, "sec": "Parabolas", "tag": "Parabolas", "q": "Which is \\(x^2+6x+4\\) in vertex form?", "o": ["\\((x+3)^2-5\\)", "\\((x+3)^2+4\\)", "\\((x+6)^2-32\\)", "\\((x-3)^2-5\\)"], "a": 0, "h": "Half of 6 is 3. (x + 3)² = x² + 6x + 9. Fix the extra.", "watch": {"prob": "Write \\(x^2-10x+7\\) in vertex form", "steps": [{"t": "Half of −10 is −5: \\((x-5)^2=x^2-10x+25\\)", "why": "Square the half."}, {"t": "We need +7, not +25: \\((x-5)^2+7-25=(x-5)^2-18\\)", "why": "Take away the extra 25, put back the 7."}], "ans": "\\((x-5)^2-18\\)"}, "steps": [{"t": "Half of 6 is 3: \\((x+3)^2=x^2+6x+9\\)", "why": "Square the half."}, {"t": "\\(x^2+6x+4=(x+3)^2-5\\)", "why": "We have 4, not 9, so subtract 5. Vertex (−3, −5)."}], "key": "\\(y=ax^2+bx+c\\): axis \\(x=-\\frac{b}{2a}\\), vertex = (that x, plug it in). Vertex form \\(y=a(x-h)^2+k\\) has vertex (h, k). a > 0 opens up (minimum), a < 0 opens down (maximum).", "easy": "A parabola is a U shape. It is the same on both sides of its middle line, the axis.", "words": [{"w": "vertex", "d": "the very bottom (or top) point of the U."}, {"w": "axis of symmetry", "d": "the vertical line through the vertex. The left side is a mirror of the right side."}], "plot": {"f": "x*x+6*x+4", "x": [-7, 1], "y": [-6, 6], "vl": [], "hl": [], "holes": [], "pts": [[-3, -5, "vertex (−3, −5)"]], "xs": 1, "ys": 2, "note": "The vertex form shows the bottom point right away."}}];
+const SPEC=[30,45,60,90,120,135,150,180,210,225,240,270,300,315,330];
+function tot(v){return v.op==='+'?(+v.x)+(+v.y):(+v.x)-(+v.y);}
+function isOk(q,v){if(v==null)return null;if(q.type==='combo')return SPEC.includes(+v.x)&&SPEC.includes(+v.y)&&tot(v)===q.target;return v===q.a;}
+function showAns(q,v){if(v==null)return 'not yet';if(q.type==='combo')return v.x+'° '+(v.op==='+'?'+':'−')+' '+v.y+'°';return 'ABCD'[v];}
+function corrText(q){return q.type==='combo'?q.sample:'ABCD'[q.a];}
+function whyWrong(q,v){const bad=[v.x,v.y].filter(n=>!SPEC.includes(+n));const m=[];if(bad.length)m.push(bad.join(' and ')+(bad.length>1?' are not special angles':' is not a special angle'));if(tot(v)!==q.target)m.push(v.x+(v.op==='+'?' + ':' − ')+v.y+' = '+tot(v)+', not '+q.target);return m.join('. ');}
+const RADL={0:'0',30:'π/6',45:'π/4',60:'π/3',90:'π/2',120:'2π/3',135:'3π/4',150:'5π/6',180:'π',210:'7π/6',225:'5π/4',240:'4π/3',270:'3π/2',300:'5π/3',315:'7π/4',330:'11π/6'};
+const CO={0:['1','0'],30:['√3/2','1/2'],45:['√2/2','√2/2'],60:['1/2','√3/2'],90:['0','1'],120:['−1/2','√3/2'],135:['−√2/2','√2/2'],150:['−√3/2','1/2'],180:['−1','0'],210:['−√3/2','−1/2'],225:['−√2/2','−√2/2'],240:['−1/2','−√3/2'],270:['0','−1'],300:['1/2','−√3/2'],315:['√2/2','−√2/2'],330:['√3/2','−1/2']};
+const COL={A:'--force',B:'--ke',T:'--neg',S:'--pos'};
+function spread(a,gap){const idx=a.map((v,i)=>i).sort((i,j)=>a[i]-a[j]);const s=idx.map(i=>a[i]);for(let it=0;it<40;it++){let mv=false;for(let j=1;j<s.length;j++){if(s[j]-s[j-1]<gap){const p=(gap-(s[j]-s[j-1]))/2;s[j]+=p;s[j-1]-=p;mv=true;}}if(!mv)break;}const out=[];idx.forEach((i,k)=>out[i]=s[k]);return out;}
+function circ(box,C){
+  if(!C.tri){return fullCirc(box,C);}
+  const W=380,H=300,cx=190,cy=150,r=100,R=d=>d*Math.PI/180;
+  const P=(d,k=1)=>[cx+k*r*Math.cos(R(d)),cy-k*r*Math.sin(R(d))];
+  const wrap=el('div','circ','',box);const s=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'triangle on the unit circle'},wrap);
+  const ink=css('--ink'),mut=css('--muted'),line=css('--line');
+  S('line',{x1:cx-r-22,y1:cy,x2:cx+r+22,y2:cy,stroke:mut,'stroke-width':1.2},s);S('line',{x1:cx,y1:cy-r-22,x2:cx,y2:cy+r+22,stroke:mut,'stroke-width':1.2},s);
+  S('circle',{cx,cy,r,fill:'none',stroke:ink,'stroke-width':2},s);
+  [['I',1,-1],['II',-1,-1],['III',-1,1],['IV',1,1]].forEach(([t,dx,dy])=>{const e=S('text',{x:cx+dx*r*.5,y:cy+dy*r*.5+4,'font-size':12,'font-weight':700,fill:line,'text-anchor':'middle'},s);e.textContent=t;});
+  const halo={stroke:css('--card'),'stroke-width':4,'paint-order':'stroke'};
+  C.tri.forEach(([x,y,rr,k])=>{const c=css(COL[k]);const px=cx+x/rr*r,py=cy-y/rr*r;S('polygon',{points:`${cx},${cy} ${px},${cy} ${px},${py}`,fill:c,'fill-opacity':.16,stroke:c,'stroke-width':2.4},s);S('circle',{cx:px,cy:py,r:4.5,fill:c},s);
+    const t1=S('text',{x:(cx+px)/2,y:cy+(y>0?16:-8),'font-size':13,'font-weight':800,fill:c,'text-anchor':'middle',...halo},s);t1.textContent='x = '+(x<0?'−':'')+Math.abs(x);
+    const t2=S('text',{x:px+(x>0?7:-7),y:(cy+py)/2+4,'font-size':13,'font-weight':800,fill:c,'text-anchor':x>0?'start':'end',...halo},s);t2.textContent='y = '+(y<0?'−':'')+Math.abs(y);
+    const hx=cx+x/rr*r*1.2,hy=cy-y/rr*r*1.2+(y>0?-2:10);const t3=S('text',{x:hx,y:hy,'font-size':13,'font-weight':800,fill:c,'text-anchor':x>0?'start':'end',...halo},s);t3.textContent='r = '+rr;});
+  const k=el('div','ckey',C.note||'',wrap);
+}
+function fullCirc(box,C){
+  const wrap=el('div','circ','',box);
+  let rad=!!C.rad;
+  const draw=()=>{
+    wrap.innerHTML='';
+    const nar=matchMedia('(max-width:600px)').matches;const W=nar?380:460,H=nar?300:330,cx=W/2,cy=H/2,r=nar?100:122,R=d=>d*Math.PI/180;const fi=nar?14.5:13.5,fo=nar?14:13;
+    const P=(d,k=1)=>[cx+k*r*Math.cos(R(d)),cy-k*r*Math.sin(R(d))];
+    const s=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'unit circle with every special angle and its (cos, sin) point'},wrap);
+    const ink=css('--ink'),mut=css('--muted'),line=css('--line'),card=css('--card');
+    const halo={stroke:card,'stroke-width':4,'paint-order':'stroke'};
+    S('line',{x1:cx-r-8,y1:cy,x2:cx+r+8,y2:cy,stroke:mut,'stroke-width':1.2},s);S('line',{x1:cx,y1:cy-r-8,x2:cx,y2:cy+r+8,stroke:mut,'stroke-width':1.2},s);
+    S('circle',{cx,cy,r,fill:'none',stroke:ink,'stroke-width':2},s);
+    [['I','(+, +)',1,-1],['II','(−, +)',-1,-1],['III','(−, −)',-1,1],['IV','(+, −)',1,1]].forEach(([t,sg,dx,dy])=>{const x=cx+dx*r*.3,y=cy+dy*r*.3;const a=S('text',{x,y:y-2,'font-size':13,'font-weight':800,fill:line,'text-anchor':'middle'},s);a.textContent=t;const b=S('text',{x,y:y+12,'font-size':11,'font-weight':700,fill:line,'text-anchor':'middle'},s);b.textContent=sg;});
+    (C.lines||[]).forEach(L=>{const c=css('--disp');if(L.d==='h'){const y=cy-L.k*r;S('line',{x1:cx-r-6,y1:y,x2:cx+r+6,y2:y,stroke:c,'stroke-width':2,'stroke-dasharray':'6 4'},s);}else{const x=cx+L.k*r;S('line',{x1:x,y1:cy-r-6,x2:x,y2:cy+r+6,stroke:c,'stroke-width':2,'stroke-dasharray':'6 4'},s);}});
+    const mark={};(C.hi||[]).forEach(([d,k])=>mark[d]=css(COL[k]));(C.sols||[]).forEach(d=>mark[d]=css('--pos'));
+    if(C.target){const [d,t]=C.target;const [x,y]=P(d);S('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:css('--neg'),'stroke-width':2.5,'stroke-dasharray':'5 4'},s);S('circle',{cx:x,cy:y,r:5.5,fill:css('--neg')},s);
+      if(t){const [lx,ly]=P(d,.52);const e=S('text',{x:lx,y:ly+5,'font-size':14,'font-weight':800,fill:css('--neg'),'text-anchor':'middle',...halo},s);e.textContent=t;}}
+    (C.hi||[]).forEach(([d,k])=>{const c=css(COL[k]);const [x,y]=P(d);S('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:c,'stroke-width':2.5},s);});
+    Object.keys(CO).forEach(ds=>{const d=+ds;const [x,y]=P(d);const c=mark[d];
+      if(c){S('circle',{cx:x,cy:y,r:11,fill:'none',stroke:c,'stroke-width':2.8},s);S('circle',{cx:x,cy:y,r:4.5,fill:c},s);}else S('circle',{cx:x,cy:y,r:3.6,fill:mut},s);
+      const [ix,iy]=P(d,.78);const a=S('text',{x:ix,y:iy+5,'font-size':c?fi+1.5:fi,'font-weight':c?800:700,fill:c||css('--force'),'text-anchor':'middle',...halo},s);a.textContent=rad?RADL[d]:d+'°';
+      const cs=Math.cos(R(d));const [ox,oy]=P(d,1.1);const b=S('text',{x:ox,y:oy+5,'font-size':c?fo+1:fo,'font-weight':c?800:500,fill:c||ink,'text-anchor':cs>.2?'start':cs<-.2?'end':'middle',...halo},s);b.textContent='('+CO[d][0]+', '+CO[d][1]+')';});
+    const rows=[];
+    if(C.hi&&C.hi.length){const two=C.hi.length>1;rows.push('<span class="tip">Circled point = (cos, sin). First number is cos, second is sin.</span>');C.hi.forEach(([d,kk])=>{const xy=CO[d];rows.push(`<span style="color:var(${COL[kk]})"><b>${two?kk+' = ':''}${rad?RADL[d]:d+'°'}</b> → (${xy[0]}, ${xy[1]})</span>`);});}
+    if(C.target&&C.target[1])rows.push(`<span style="color:var(--neg)"><b>want ${C.target[1]}</b> (dashed line)</span>`);
+    (C.lines||[]).forEach(L=>rows.push(`<span style="color:var(--disp)"><b>Dashed line:</b> ${L.t}</span>`));
+    if(C.sols)rows.push(`<span style="color:var(--pos)"><b>Answers on the circle:</b> ${C.sols.map(d=>rad?RADL[d]:d+'°').join(', ')}</span>`);
+    if(C.ref)rows.push('<span class="tip">Every point is <b>(cos, sin)</b>: first number is cos, second is sin. Signs in each quadrant are in grey.</span>');
+    if(C.note)rows.push(C.note);
+    const k=el('div','ckey',rows.join('<br>'),wrap);
+    const bb=el('div','btns','',wrap);bb.style.cssText='margin:4px 8px 2px;justify-content:center';const tg=el('button','btn',rad?'Show degrees':'Show radians',bb);tg.onclick=()=>{rad=!rad;draw();};
+  };
+  draw();
+}
+
+function plot(box,G){
+  const wrap=el('div','circ','',box);const W=480,H=280,L=40,Rr=16,T=16,Bm=30;const [x0,x1]=G.x,[y0,y1]=G.y;
+  const X=x=>L+(x-x0)/(x1-x0)*(W-L-Rr),Y=y=>T+(y1-y)/(y1-y0)*(H-T-Bm);
+  const s=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'graph'},wrap);const mut=css('--muted'),grid=css('--line'),halo={stroke:css('--card'),'stroke-width':4,'paint-order':'stroke'};
+  let fn;try{fn=new Function('x','with(Math){return ('+G.f+');}');}catch(e){fn=()=>NaN;}
+  for(let v=Math.ceil(x0/G.xs)*G.xs;v<=x1+1e-9;v+=G.xs){S('line',{x1:X(v),x2:X(v),y1:T,y2:H-Bm,stroke:grid,'stroke-width':.6},s);if(Math.abs(v)>1e-9){const t=S('text',{x:X(v),y:Math.min(H-Bm+16,Math.max(T+12,Y(0)+16)),'font-size':11,fill:mut,'text-anchor':'middle'},s);t.textContent=Math.round(v*100)/100;}}
+  for(let v=Math.ceil(y0/G.ys)*G.ys;v<=y1+1e-9;v+=G.ys){S('line',{x1:L,x2:W-Rr,y1:Y(v),y2:Y(v),stroke:grid,'stroke-width':.6},s);if(Math.abs(v)>1e-9){const t=S('text',{x:Math.max(L-4,Math.min(W-Rr-4,X(0)-4)),y:Y(v)+4,'font-size':11,fill:mut,'text-anchor':'end'},s);t.textContent=Math.round(v*100)/100;}}
+  if(y0<=0&&y1>=0)S('line',{x1:L,x2:W-Rr,y1:Y(0),y2:Y(0),stroke:mut,'stroke-width':1.4},s);if(x0<=0&&x1>=0)S('line',{x1:X(0),x2:X(0),y1:T,y2:H-Bm,stroke:mut,'stroke-width':1.4},s);
+  (G.hl||[]).forEach(([v,lab,c])=>{const col=css(c||'--disp');S('line',{x1:L,x2:W-Rr,y1:Y(v),y2:Y(v),stroke:col,'stroke-width':2,'stroke-dasharray':'7 5'},s);const t=S('text',{x:L+6,y:Y(v)-6,'font-size':12.5,'font-weight':800,fill:col,...halo},s);t.textContent=lab;});
+  (G.vl||[]).forEach(([v,lab,c])=>{const col=css(c||'--neg');S('line',{x1:X(v),x2:X(v),y1:T,y2:H-Bm,stroke:col,'stroke-width':2,'stroke-dasharray':'6 5'},s);const right=X(v)<W-120;const t=S('text',{x:right?X(v)+5:X(v)-5,y:T+14,'font-size':12.5,'font-weight':800,fill:col,'text-anchor':right?'start':'end',...halo},s);t.textContent=lab;});
+  let d='',pen=false,py=null;for(let i=0;i<=800;i++){const x=x0+(x1-x0)*i/800;let y;try{y=fn(x);}catch(e){y=NaN;}if(!isFinite(y)||y<y0||y>y1||(py!==null&&Math.abs(y-py)>(y1-y0)*.5)){pen=false;py=isFinite(y)?y:null;continue;}d+=(pen?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1)+' ';pen=true;py=y;}
+  S('path',{d,fill:'none',stroke:css('--force'),'stroke-width':3},s);
+  (G.holes||[]).forEach(([hx,hy,t])=>{S('circle',{cx:X(hx),cy:Y(hy),r:6,fill:css('--card'),stroke:css('--force'),'stroke-width':2.5},s);const e=S('text',{x:X(hx)+10,y:Y(hy)+16,'font-size':12.5,'font-weight':800,fill:css('--ink'),...halo},s);e.textContent=t;});
+  (G.pts||[]).forEach(([px,py2,t])=>{S('circle',{cx:X(px),cy:Y(py2),r:5,fill:css('--pos'),stroke:css('--card'),'stroke-width':2},s);const e=S('text',{x:X(px)+8,y:Y(py2)-8,'font-size':12.5,'font-weight':800,fill:css('--pos'),...halo},s);e.textContent=t;});
+  if(G.note)el('div','ckey','<span class="tip">'+G.note+'</span>',wrap);
+}
+function stepHTML(t,i,hide){return `<div class="step${hide?' hide':''}"><span class="sn">${i+1}</span><div>${t.t}${t.why?' <button class="how">How?</button><div class="whybox">'+t.why+'</div>':''}</div></div>`;}
+function wireHow(root){root.querySelectorAll('.how').forEach(b=>{b.onclick=e=>{e.stopPropagation();const w=b.nextElementSibling;w.classList.toggle('show');b.textContent=w.classList.contains('show')?'Hide':'How?';};});}
+const KEY='clep-rational-lesson-v1';let st={cur:0,ans:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x.cur==='number'&&x.ans)st=x;}catch(e){}
+if(!(st.cur>=0&&st.cur<Q.length))st.cur=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+let pick=null,hintOn=false,last=-1,refFor=-1;
+const secs=[...new Set(Q.map(q=>q.sec))];
+secs.forEach(sc=>{const b=el('button','btn',sc,$('secnav'));b.onclick=()=>{st.cur=Q.findIndex(q=>q.sec===sc);save();render();};});
+function watch(q){const W=q.watch,box=$('wm');box.innerHTML='';
+  el('div','lbl g','Watch me',box);el('div','sub','A similar problem, solved step by step. Read this first.',box);
+  const k=el('div','key','<b class="t">Formula to remember</b>'+q.key,box);
+  el('div','easy','<b>The easy way:</b> '+q.easy,box);
+  if(q.words&&q.words.length){const ws=el('div','words','',box);const def=el('div','wdef','',box);q.words.forEach(w=>{const b=el('button','word',w.w,ws);b.onclick=()=>{const on=b.classList.contains('on');ws.querySelectorAll('.word').forEach(x=>x.classList.remove('on'));if(on){def.classList.remove('show');return;}b.classList.add('on');def.innerHTML='<b>'+w.w+':</b> '+w.d;def.classList.add('show');math(def);};});}
+  el('div','wprob',W.prob,box);
+  if(W.circle)circ(box,W.circle);if(W.plot)plot(box,W.plot);
+  const sw=el('div','','',box);sw.innerHTML=W.steps.map((t,i)=>stepHTML(t,i,i>0)).join('');
+  const an=el('div','wans','Answer: '+W.ans,box);an.style.display='none';
+  const bb=el('div','btns','',box);const nb=el('button','btn main','Next step',bb),ab=el('button','btn','Show all steps',bb);
+  let n=1;const rows=[...sw.querySelectorAll('.step')];const up=()=>{rows.forEach((r,i)=>r.classList.toggle('hide',i>=n));an.style.display=n>=rows.length?'':'none';nb.style.display=ab.style.display=n>=rows.length?'none':'';};
+  nb.onclick=()=>{n++;up();};ab.onclick=()=>{n=rows.length;up();};up();math(box);wireHow(box);}
+function render(){const q=Q[st.cur],i=st.cur,v=st.ans[i];const done=v!=null;
+  const d=$('dots');d.innerHTML='';Q.forEach((qq,j)=>{if(j>0&&qq.sec!==Q[j-1].sec)el('span','gap','',d);const a=st.ans[j];const b=el('button','dot'+(j===i?' cur':'')+(a!=null?(isOk(qq,a)?' ok':' bad'):''),String(qq.n),d);b.title=qq.n+'. '+qq.sec;b.setAttribute('aria-label','Question '+qq.n);b.onclick=()=>{st.cur=j;save();render();};});
+  const answered=Object.keys(st.ans).length,right=Q.filter((qq,j)=>isOk(qq,st.ans[j])===true).length;$('score').textContent=`${right} right out of ${answered} answered (${Q.length} questions)`;
+  if(i!==last){last=i;pick=null;hintOn=false;watch(q);}
+  $('qnum').innerHTML=`Question ${q.n} of ${Q.length}<span class="qtag">${q.sec}</span>`;
+  const qt=$('qtext');qt.innerHTML=q.q;math(qt);if(i!==refFor){refFor=i;const rf=$('ref');rf.innerHTML='';if(q.ref){const h=el('div','reftitle','The unit circle: find your special angles and their (cos, sin) here',rf);circ(rf,{ref:true,rad:q.ref.rad});}}
+  const O=$('opts');O.innerHTML='';if(q.type==='combo'){const box=el('div','combo','',O);const cur=done?v:pick;box.innerHTML=`<span class="ct">${q.tshow} =</span><input class="cn" id="cx" inputmode="numeric" placeholder="?" aria-label="first special angle" ${done?'disabled':''} value="${cur?cur.x:''}"><span>°</span><select id="cop" aria-label="plus or minus" ${done?'disabled':''}><option value="+">+</option><option value="-">−</option></select><input class="cn" id="cy" inputmode="numeric" placeholder="?" aria-label="second special angle" ${done?'disabled':''} value="${cur?cur.y:''}"><span>°</span>`;math(box);const cop=$('cop');cop.value=cur?cur.op:'-';if(!done){const upd=()=>{const x=$('cx').value.trim(),y=$('cy').value.trim();pick=(x!==''&&y!==''&&!isNaN(+x)&&!isNaN(+y))?{x:+x,op:cop.value,y:+y}:null;$('lock').disabled=pick==null;$('locknote').textContent=pick==null?'Type both angles and pick + or −. After you lock it, it cannot be changed.':'Your answer: '+showAns(q,pick)+'. Press Lock in my answer when you are sure.';};['cx','cy'].forEach(id=>$(id).addEventListener('input',upd));cop.addEventListener('change',upd);}}else{q.o.forEach((t,j)=>{const cls=done?(j===q.a?' right':j===v?' wrong':'')+' locked':(pick===j?' sel':'');const b=el('button','opt'+cls,`<span class="lt">${'ABCD'[j]}</span><span>${t}</span>`,O);b.setAttribute('aria-pressed',pick===j||v===j?'true':'false');b.onclick=()=>{if(st.ans[i]!=null)return;pick=j;render();};});math(O);}
+  $('actions').style.display=done?'none':'';$('locknote').style.display=done?'none':'';$('lock').disabled=pick==null;
+  $('locknote').textContent=pick==null?(q.type==='combo'?'Type both angles and pick + or −. After you lock it, it cannot be changed.':'Pick one answer first. After you lock it, it cannot be changed.'):(q.type==='combo'?'Your answer: '+showAns(q,pick):'You picked '+'ABCD'[pick])+'. Press Lock in my answer when you are sure.';
+  const h=$('hint');h.innerHTML='<b>Hint.</b> '+q.h;math(h);h.style.display=hintOn&&!done?'block':'none';$('hintBtn').textContent=hintOn?'Hide the hint':'Show a hint';
+  const ex=$('exp');ex.innerHTML='';if(done){const ok=isOk(q,v);const box=el('div','exp'+(ok?'':' bad'),'',ex);el('div','res',q.type==='combo'?(ok?'Correct! '+showAns(q,v)+' = '+q.target+'°, and both angles are special.':'Not quite: '+whyWrong(q,v)+'. One right answer is '+q.sample+'.'):(ok?'Correct! You picked '+'ABCD'[v]+'.':'Not quite. You picked '+'ABCD'[v]+', the answer is '+'ABCD'[q.a]+'.'),box);el('div','tip','Here is how to solve YOUR question. Press How? on any step.',box);
+    if(q.circle)circ(box,q.circle);if(q.plot)plot(box,q.plot);const sw=el('div','',q.steps.map((t,k)=>stepHTML(t,k,false)).join(''),box);math(box);wireHow(box);}
+  if(!$('results').classList.contains('show'))return;results();}
+function results(){const R=$('results');R.innerHTML='';const right=Q.filter((q,j)=>isOk(q,st.ans[j])===true).length,answered=Object.keys(st.ans).length;
+  el('h2','',`My results: ${right} right out of ${answered} answered`,R).style.cssText='margin:0 0 10px;font-size:22px';
+  const bb=el('div','btns','',R);const cp=el('button','btn','Copy my results',bb);
+  const t=el('table','rtab','<tr><th>#</th><th>Topic</th><th>My answer</th><th>Correct</th><th></th></tr>',R);
+  Q.forEach((q,j)=>{const a=st.ans[j];const tr=el('tr','',`<td>${q.n}</td><td>${q.sec}</td><td>${showAns(q,a)}</td><td>${a!=null?corrText(q):''}</td><td class="r" style="color:var(${a==null?'--muted':isOk(q,a)?'--pos':'--neg'})">${a==null?'':isOk(q,a)?'right':'wrong'}</td>`,t);tr.style.cursor='pointer';tr.onclick=()=>{st.cur=j;save();render();window.scrollTo({top:0});};});
+  cp.onclick=()=>{const wrong=Q.filter((q,j)=>isOk(q,st.ans[j])===false).map(q=>q.n),skip=Q.filter((q,j)=>st.ans[j]==null).map(q=>q.n);const txt=`Trig test practice: ${right} right out of ${answered} answered. Wrong: ${wrong.join(', ')||'none'}. Not answered: ${skip.join(', ')||'none'}. Choices: `+Q.map((q,j)=>q.n+(st.ans[j]!=null?'='+showAns(q,st.ans[j]).replace(/ /g,''):'-')).join(' ');const done=()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy my results',1500);};try{navigator.clipboard.writeText(txt).then(done,()=>{prompt('Copy this:',txt);});}catch(e){prompt('Copy this:',txt);}};}
+$('lock').onclick=()=>{if(pick==null||st.ans[st.cur]!=null)return;st.ans[st.cur]=pick;st.t=st.t||{};st.t[st.cur]=Date.now();pick=null;save();render();};
+$('hintBtn').onclick=()=>{hintOn=!hintOn;render();};
+const go=k=>{st.cur=(st.cur+k+Q.length)%Q.length;save();render();window.scrollTo({top:$('dots').getBoundingClientRect().top+scrollY-20});};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('wrongOnly').onclick=()=>{for(let k=1;k<=Q.length;k++){const j=(st.cur+k)%Q.length;if(isOk(Q[j],st.ans[j])===false){st.cur=j;save();render();return;}}alert('No wrong answers right now.');};
+$('showRes').onclick=()=>{const R=$('results');R.classList.toggle('show');$('showRes').textContent=R.classList.contains('show')?'Hide my results':'My results';if(R.classList.contains('show')){results();R.scrollIntoView({behavior:'smooth'});}};
+$('reset').onclick=()=>{const t=prompt('This clears every saved answer on this device. Type RESET to continue.');if(t==='RESET'){st={cur:0,ans:{}};save();last=-1;refFor=-1;render();}};
+render();
+});
+</script>
+</body>
+</html>
