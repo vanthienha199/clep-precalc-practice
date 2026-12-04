@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CLEP Functions, Lines and Triangles</title>
+<meta name="description" content="Multiple-choice practice for the trig identities test: simplify, verify, sum and difference, quadrant problems, double angle and solving trig equations, each with a worked Watch me example.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+
+:root{
+  --paper:#f3f6fb; --card:#ffffff; --ink:#14213d; --muted:#5b6782; --line:#d9e0ec; --grid:#e6ecf5;
+  --force:#2f5bd3; --disp:#c98a00; --pos:#1f8a5b; --neg:#c8372d; --zero:#7a849a;
+  --ke:#e07a1f; --pe:#2f8f5b; --th:#c8372d; --soft:#eaf0fb;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1626; --card:#172035; --ink:#e7ecf7; --muted:#9aa6c2; --line:#2a3653; --grid:#1f2a43;
+    --force:#7aa0ff; --disp:#f0b93a; --pos:#4cc58c; --neg:#ff6b5e; --zero:#8f9ab3;
+    --ke:#ff9d4d; --pe:#4cc58c; --th:#ff6b5e; --soft:#1d2945;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1626; --card:#172035; --ink:#e7ecf7; --muted:#9aa6c2; --line:#2a3653; --grid:#1f2a43;
+  --force:#7aa0ff; --disp:#f0b93a; --pos:#4cc58c; --neg:#ff6b5e; --zero:#8f9ab3;
+  --ke:#ff9d4d; --pe:#4cc58c; --th:#ff6b5e; --soft:#1d2945;
+  color-scheme: dark;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:16.5px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+a{color:var(--force)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--force);outline-offset:2px;border-radius:6px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top nav{max-width:1100px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.top nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+.top nav a:hover{background:var(--soft);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:0 16px 80px}
+.hero{padding:44px 0 18px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 0 10px;max-width:56ch}
+.formula-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:600;font-size:15px}
+section{padding:34px 0 10px;border-top:1px solid var(--line);margin-top:26px}
+.sec-head{display:flex;gap:14px;align-items:baseline}
+.sec-num{font-weight:800;color:var(--force);font-size:15px;min-width:28px}
+h2{font-size:clamp(23px,3.4vw,31px);line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h3{font-size:18.5px;margin:22px 0 6px}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 14px}
+.prose{max-width:70ch}
+.prose p{margin:8px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.lab{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.lab h4{margin:0 0 4px;font-size:16px}
+.lab .hint{color:var(--muted);font-size:14px;margin:0 0 10px}
+.lab svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
+.ctrl{display:grid;grid-template-columns:118px 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
+.ctrl input[type=range]{width:100%;accent-color:var(--force)}
+.ctrl output{font-weight:700;text-align:right}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--force)}
+.btn.on{background:var(--force);color:#fff;border-color:var(--force)}
+.readout{background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:15px}
+.readout b{font-weight:800}
+.big{font-size:22px;font-weight:800}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.zero{color:var(--zero)}
+.note{border-left:4px solid var(--force);background:var(--card);padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+.trap{border-left-color:var(--neg)}
+.key{border-left-color:var(--pos)}
+.note p{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+.tblwrap{overflow-x:auto}
+.vocab{display:inline-block;font-size:13px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:6px;padding:0 6px;margin-left:4px}
+.bars{display:flex;gap:14px;align-items:flex-end;height:150px;padding:6px 4px 0;border-bottom:2px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bar i{display:block;width:70%;border-radius:8px 8px 0 0;transition:height .08s linear}
+.barlab{display:flex;gap:14px;font-size:13px;color:var(--muted);text-align:center}
+.barlab span{flex:1}
+/* quiz */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);font-size:11.5px;display:grid;place-items:center;cursor:pointer;background:var(--paper);font-weight:700}
+.dot.cur{border-color:var(--force);border-width:2px}
+.dot.ok{background:var(--pos);color:#fff;border-color:var(--pos)}
+.dot.bad{background:var(--neg);color:#fff;border-color:var(--neg)}
+.qtext{font-weight:600;margin:14px 0 10px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt:hover{border-color:var(--force)}
+.opt.right{border-color:var(--pos);background:color-mix(in srgb,var(--pos) 14%,var(--card))}
+.opt.wrong{border-color:var(--neg);background:color-mix(in srgb,var(--neg) 12%,var(--card))}
+.explain{margin-top:12px;display:none}
+.explain.show{display:block}
+.score{font-weight:700}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 0}
+@media (max-width:800px){
+  .hero,.cols{grid-template-columns:1fr}
+  .ctrl{grid-template-columns:96px 1fr 60px}
+}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px 80px}
+.head{padding:28px 0 4px}
+.head h1{font-size:clamp(28px,4.6vw,44px);line-height:1.1;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+.head p{color:var(--muted);margin:0 0 8px;max-width:78ch}
+.secnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.qtop{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.dots{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.dot{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);font-size:12px;font-weight:700;cursor:pointer;padding:0}
+.dot.cur{border-color:var(--force);border-width:2.5px}
+.dot.ok{background:var(--pos);color:#fff;border-color:var(--pos)}
+.dot.bad{background:var(--neg);color:#fff;border-color:var(--neg)}
+.gap{width:8px}
+.score{font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:14px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.col{border-radius:16px;padding:16px}
+.wm{background:color-mix(in oklab,var(--pos) 9%,var(--card));border:1.5px solid color-mix(in oklab,var(--pos) 35%,var(--card))}
+.yt{border:1.5px dashed var(--line);background:var(--card)}
+.lbl{font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:2px}
+.lbl.g{color:var(--pos)}.lbl.b{color:var(--force)}
+.sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.qnum{font-weight:800;color:var(--force);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.qtag{display:inline-block;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:6px;padding:1px 8px;margin-left:6px;letter-spacing:0;text-transform:none}
+.prob{font-size:17.5px;font-weight:600;margin:8px 0 10px;line-height:1.55}
+.key{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 13px;line-height:1.8;font-size:15px;margin-bottom:10px}
+.key b.t{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.easy{font-size:15px;margin:0 0 10px;line-height:1.6}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.word{border:1.5px dashed var(--force);background:var(--card);color:var(--force);border-radius:999px;padding:3px 11px;font-weight:700;cursor:pointer;font-size:13.5px}
+.word.on{background:var(--force);color:#fff;border-style:solid}
+.wdef{display:none;background:var(--card);border-radius:10px;padding:8px 12px;margin-bottom:10px;line-height:1.6;font-size:14.5px}
+.wdef.show{display:block}
+.wprob{font-weight:700;font-size:16.5px;margin:12px 0 6px;padding-top:10px;border-top:1px solid color-mix(in oklab,var(--pos) 30%,var(--card))}
+.step{display:flex;gap:10px;margin:9px 0;align-items:flex-start}
+.step.hide{display:none}
+.sn{flex:0 0 24px;height:24px;border-radius:50%;background:var(--pos);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.step>div{min-width:0;overflow-x:auto}
+.wans{font-weight:800;color:var(--pos);margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:14.5px;transition:border-color .15s ease-out,transform .15s ease-out}
+.btn:hover{border-color:var(--force)}.btn:active{transform:scale(.97)}
+.btn.main{background:var(--force);color:#fff;border-color:var(--force)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;margin:8px 0;cursor:pointer;font-size:16.5px;transition:border-color .15s ease-out,background .15s ease-out}
+.opt:hover{border-color:var(--force)}
+.opt .lt{flex:0 0 28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.opt>span:last-child{min-width:0;overflow-x:auto}
+.opt.sel{border-color:var(--force);background:color-mix(in oklab,var(--force) 10%,var(--card))}
+.opt.sel .lt{background:var(--force);color:#fff;border-color:var(--force)}
+.opt.right{border-color:var(--pos);background:color-mix(in oklab,var(--pos) 14%,var(--card))}
+.opt.right .lt{background:var(--pos);color:#fff;border-color:var(--pos)}
+.opt.wrong{border-color:var(--neg);background:color-mix(in oklab,var(--neg) 14%,var(--card))}
+.opt.wrong .lt{background:var(--neg);color:#fff;border-color:var(--neg)}
+.opt.locked{cursor:default}
+.tip{font-size:13.5px;color:var(--muted)}
+.opt .katex{font-size:1.12em}
+.hint{display:none;border-left:4px solid var(--disp);background:var(--soft);padding:9px 13px;border-radius:0 12px 12px 0;margin-top:8px}
+.exp{border-left:4px solid var(--pos);background:var(--soft);padding:10px 14px;border-radius:0 12px 12px 0;margin-top:12px}
+.exp.bad{border-left-color:var(--neg)}
+.exp .res{font-weight:800;font-size:17px;margin:2px 0 6px}
+.how{border:none;background:none;color:var(--force);font-weight:800;cursor:pointer;padding:0 4px;font-size:13.5px;text-decoration:underline}
+.whybox{display:none;background:color-mix(in oklab,var(--force) 9%,var(--card));border-left:3px solid var(--force);border-radius:0 10px 10px 0;padding:8px 12px;margin-top:6px;font-size:15px;line-height:1.65}
+.whybox.show{display:block}
+.circ{margin:8px 0 4px;background:var(--card);border-radius:12px;padding:6px 6px 8px;border:1px solid var(--line)}
+.circ svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.reftitle{font-weight:800;font-size:14px;margin:4px 0 0;color:var(--ink)}
+.ckey{font-size:14px;line-height:1.6;padding:2px 8px}
+.ckey b{font-weight:800}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.results{display:none}
+.results.show{display:block}
+.rtab{border-collapse:collapse;width:100%;font-size:15px}
+.rtab th,.rtab td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.rtab td.r{font-weight:800}
+.foot{margin-top:28px;color:var(--muted);font-size:13.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.linkbtn{border:none;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13.5px;padding:0}
+.combo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:22px;font-weight:700;margin:10px 0}
+.cn{width:86px;font-size:22px;padding:8px 10px;border:2px solid var(--force);border-radius:10px;background:var(--paper);color:var(--ink);font-weight:800;text-align:center}
+#cop{font-size:22px;padding:6px 10px;border-radius:10px;border:2px solid var(--force);background:var(--paper);color:var(--ink);font-weight:800}
+.cn[disabled],#cop[disabled]{opacity:.85;border-color:var(--line)}
+@media (prefers-reduced-motion: reduce){.btn,.opt{transition:none}}
+@media (max-width:600px){.card{padding:12px}.col{padding:12px}.circ{padding:2px 0 6px}.wrap{padding:0 12px 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>CLEP: Functions, Polynomials, Lines and Triangles</h1>
+    <p>20 questions on the CLEP topics not practiced yet: composition and inverse functions, is it a function, polynomials, absolute value, lines and systems, word problems, arc length, Law of Cosines, right triangles, inverse trig and fraction exponents. For every question: <b>first read the Watch me example on the left</b> (press <b>Next step</b>, and <b>How?</b> on any step), <b>then answer Your turn on the right</b>.</p>
+    <p><b>You get ONE choice per question</b>, like the real test. Tap an answer, then press <b>Lock in my answer</b>. Your choices are saved on this device.</p>
+    <div class="secnav" id="secnav"></div>
+  </div>
+  <div class="card">
+    <div class="qtop"><div class="dots" id="dots"></div><span class="score" id="score"></span></div>
+    <div class="grid">
+      <div class="col wm" id="wm"></div>
+      <div class="col yt">
+        <div class="lbl b">Your turn</div>
+        <div class="qnum" id="qnum"></div>
+        <div class="prob" id="qtext"></div>
+        <div id="ref"></div>
+        <div id="opts"></div>
+        <div class="btns" id="actions"><button class="btn main" id="lock" disabled>Lock in my answer</button><button class="btn" id="hintBtn">Show a hint</button></div>
+        <div class="tip" id="locknote">Pick one answer first. After you lock it, it cannot be changed.</div>
+        <div class="hint" id="hint"></div>
+        <div id="exp"></div>
+      </div>
+    </div>
+    <div class="navrow"><button class="btn" id="prev">&larr; Previous</button><button class="btn" id="wrongOnly">Next one I got wrong</button><button class="btn" id="next">Next &rarr;</button></div>
+  </div>
+  <div class="card results" id="results"></div>
+  <div class="foot"><button class="btn" id="showRes">My results</button><button class="linkbtn" id="reset">Teacher: clear all saved answers</button></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+const $=id=>document.getElementById(id);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const NS='http://www.w3.org/2000/svg';
+function S(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function el(tag,cls,html,p){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(p)p.appendChild(e);return e;}
+function math(node){if(window.renderMathInElement)renderMathInElement(node,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});}
+const Q=[{"n": 1, "sec": "Composition", "tag": "Composition", "q": "If \\(f(x)=3x-2\\) and \\(g(x)=x+4\\), then \\(f(g(x))=\\) ?", "o": ["\\(3x+2\\)", "\\(3x^2+10x-8\\)", "\\(3x+10\\)", "\\(4x+2\\)"], "a": 2, "h": "Put the whole (x + 4) in place of x in f.", "watch": {"prob": "If \\(f(x)=2x+1\\) and \\(g(x)=x-3\\), find \\(f(g(x))\\)", "steps": [{"t": "Inside first: \\(g(x)=x-3\\)", "why": "f(g(x)) means g goes inside f."}, {"t": "Put \\((x-3)\\) where x is in f: \\(2(x-3)+1\\)", "why": "Every x in f becomes (x − 3)."}, {"t": "Simplify: \\(2x-6+1=2x-5\\)", "why": "Distribute the 2, then combine."}], "ans": "\\(2x-5\\)"}, "steps": [{"t": "\\(f(x+4)=3(x+4)-2\\)", "why": "Replace x with (x + 4)."}, {"t": "\\(3x+12-2=3x+10\\)", "why": "Distribute and combine. Note: 3x + 2 is g(f(x)), the other order."}], "key": "\\(f(g(x))\\) means: put \\(g(x)\\) INSIDE f. Work from the inside out: do g first, then f.", "easy": "Two machines in a row. The number goes into machine g first. Whatever comes out goes into machine f.", "words": [{"w": "composition", "d": "using the output of one function as the input of another."}], "plot": null, "ref": null}, {"n": 2, "sec": "Composition", "tag": "Composition", "q": "If \\(f(x)=x^2+1\\) and \\(g(x)=2x-3\\), what is \\(g(f(2))\\)?", "o": ["7", "2", "6", "5"], "a": 0, "h": "Find f(2) first. Then put that number into g.", "watch": {"prob": "If \\(f(x)=x+4\\) and \\(g(x)=x^2\\), find \\(g(f(1))\\)", "steps": [{"t": "Inside first: \\(f(1)=1+4=5\\)", "why": "The inside function goes first."}, {"t": "Now \\(g(5)=5^2=25\\)", "why": "The output 5 goes into g."}], "ans": "25"}, "steps": [{"t": "\\(f(2)=2^2+1=5\\)", "why": "Inside first."}, {"t": "\\(g(5)=2(5)-3=7\\)", "why": "Then g. (2 is f(g(2)), the wrong order. 6 is f(2) + g(2).)"}], "key": "\\(f(g(x))\\) means: put \\(g(x)\\) INSIDE f. Work from the inside out: do g first, then f.", "easy": "Two machines in a row. The number goes into machine g first. Whatever comes out goes into machine f.", "words": [{"w": "composition", "d": "using the output of one function as the input of another."}], "plot": null, "ref": null}, {"n": 3, "sec": "Inverse functions", "tag": "Inverse functions", "q": "If \\(f(x)=2x+6\\), what is \\(f^{-1}(x)\\)?", "o": ["\\(\\dfrac{x+6}{2}\\)", "\\(\\dfrac{1}{2x+6}\\)", "\\(\\dfrac{x}{2}+6\\)", "\\(\\dfrac{x-6}{2}\\)"], "a": 3, "h": "Write y = 2x + 6. Swap x and y. Solve for y.", "watch": {"prob": "Find the inverse of \\(f(x)=3x-4\\)", "steps": [{"t": "\\(y=3x-4\\), swap: \\(x=3y-4\\)", "why": "The inverse swaps inputs and outputs."}, {"t": "Add 4: \\(x+4=3y\\)", "why": "Undo the −4 first."}, {"t": "Divide by 3: \\(y=\\frac{x+4}{3}\\)", "why": "Undo the times 3."}], "ans": "\\(f^{-1}(x)=\\frac{x+4}{3}\\)"}, "steps": [{"t": "Swap: \\(x=2y+6\\)", "why": "Swap x and y."}, {"t": "\\(x-6=2y\\), so \\(y=\\frac{x-6}{2}\\)", "why": "Undo +6, then undo ×2. Check: f(1) = 8, and (8 − 6)/2 = 1 ✓"}], "key": "The inverse \\(f^{-1}\\) undoes f. To find it: write y = f(x), <b>swap x and y<\/b>, solve for y. And \\(f^{-1}(a)=b\\) means the same thing as \\(f(b)=a\\).", "easy": "If f turns 4 into 3, the inverse turns 3 back into 4. It is the \"undo\" button.", "words": [{"w": "inverse", "d": "the function that undoes f. Its inputs and outputs are swapped."}], "plot": null, "ref": null}, {"n": 4, "sec": "Inverse functions", "tag": "Inverse functions", "q": "Let \\(f(x)=\\sqrt{x+5}\\). If \\(f^{-1}(a)=4\\), what is a?", "o": ["11", "3", "4", "9"], "a": 1, "h": "f⁻¹(a) = 4 means f(4) = a.", "watch": {"prob": "Let \\(f(x)=2x+1\\). If \\(f^{-1}(b)=3\\), find b", "steps": [{"t": "\\(f^{-1}(b)=3\\) means \\(f(3)=b\\)", "why": "The inverse just reads f backwards."}, {"t": "\\(f(3)=2(3)+1=7\\), so \\(b=7\\)", "why": "No need to find the whole inverse!"}], "ans": "\\(b=7\\)"}, "steps": [{"t": "\\(f^{-1}(a)=4\\) means \\(f(4)=a\\)", "why": "Read it backwards."}, {"t": "\\(f(4)=\\sqrt{4+5}=\\sqrt9=3\\)", "why": "So a = 3. (11 is f⁻¹(4), the wrong direction.)"}], "key": "The inverse \\(f^{-1}\\) undoes f. To find it: write y = f(x), <b>swap x and y<\/b>, solve for y. And \\(f^{-1}(a)=b\\) means the same thing as \\(f(b)=a\\).", "easy": "If f turns 4 into 3, the inverse turns 3 back into 4. It is the \"undo\" button.", "words": [{"w": "inverse", "d": "the function that undoes f. Its inputs and outputs are swapped."}], "plot": {"f": "sqrt(x+5)", "x": [-6, 8], "y": [-1, 5], "vl": [], "hl": [], "holes": [], "pts": [[4, 3, "(4, 3)"]], "xs": 2, "ys": 1, "note": "f takes 4 to 3, so the inverse takes 3 back to 4."}, "ref": null}, {"n": 5, "sec": "Is it a function?", "tag": "Is it a function?", "q": "Which of these defines y as a function of x?", "o": ["\\(x^2+y^2=9\\)", "\\(y=x^2-4\\)", "\\(x=y^2\\)", "the points \\((1,2),\\ (1,5),\\ (3,4)\\)"], "a": 1, "h": "For each one, can a single x give two different y values?", "watch": {"prob": "Is \\(y=|x|\\) a function? Is \\(x=|y|\\)?", "steps": [{"t": "\\(y=|x|\\): x = 2 gives only y = 2", "why": "One x, one y: function."}, {"t": "\\(x=|y|\\): x = 2 gives y = 2 AND y = −2", "why": "One x, two y values: NOT a function."}], "ans": "\\(y=|x|\\) only", "plot": {"f": "abs(x)", "x": [-4, 4], "y": [-1, 4], "vl": [[2, "x = 2 hits once", "--pos"]], "hl": [], "holes": [], "pts": [], "xs": 1, "ys": 1, "note": "The vertical line hits y = |x| only once."}}, "steps": [{"t": "Circle \\(x^2+y^2=9\\): x = 0 gives y = 3 and −3", "why": "Not a function."}, {"t": "\\(x=y^2\\): x = 4 gives y = 2 and −2. The points use x = 1 twice", "why": "Not functions."}, {"t": "\\(y=x^2-4\\): each x gives one y", "why": "Function ✓"}], "key": "A function gives every x exactly ONE y. Vertical line test: if any up-and-down line hits the graph twice, it is NOT a function.", "easy": "Think of a vending machine: press one button (x), get one snack (y). One button giving two snacks is broken, not a function.", "words": [{"w": "function", "d": "a rule where each input x has exactly one output y."}, {"w": "relation", "d": "any set of (x, y) pairs, function or not."}], "plot": null, "ref": null}, {"n": 6, "sec": "Polynomials", "tag": "Polynomials", "q": "The graph below crosses the x-axis at −2, 1 and 3. It starts low on the left and ends high on the right. Which could be the function?", "o": ["\\(y=-(x+2)(x-1)(x-3)\\)", "\\(y=(x-2)(x+1)(x+3)\\)", "\\(y=(x+2)^2(x-1)(x-3)\\)", "\\(y=(x+2)(x-1)(x-3)\\)"], "a": 3, "h": "Zero at −2 means the factor (x + 2). Then check the ends.", "watch": {"prob": "A parabola crosses the x-axis at −1 and 3 and opens up. Which equation?", "steps": [{"t": "Zero at −1 gives factor \\((x+1)\\); zero at 3 gives \\((x-3)\\)", "why": "Zero at a means factor (x − a). The sign flips!"}, {"t": "Opens up: positive in front: \\(y=(x+1)(x-3)\\)", "why": "A minus in front would flip it upside down."}], "ans": "\\(y=(x+1)(x-3)\\)", "plot": {"f": "(x+1)*(x-3)", "x": [-3, 5], "y": [-5, 6], "vl": [], "hl": [], "holes": [], "pts": [[-1, 0, "−1"], [3, 0, "3"]], "xs": 1, "ys": 1, "note": "Crosses at −1 and 3, opens up."}}, "steps": [{"t": "Zeros −2, 1, 3 give \\((x+2)(x-1)(x-3)\\)", "why": "Zero at a means (x − a)."}, {"t": "Power 3 with + in front: low on the left, high on the right ✓", "why": "The minus version would start high. The squared version touches at −2 instead of crossing and has both ends up."}], "key": "<b>Zeros:<\/b> set each factor = 0. <b>Ends:<\/b> look at the biggest power and its sign. <b>Degree:<\/b> at least the number of times the graph crosses the x-axis, and at least (number of turns) + 1.", "easy": "Each factor (x − a) makes the graph cross the x-axis at a. A positive odd power starts low on the left and ends high on the right.", "words": [{"w": "zero", "d": "an x that makes the function 0. It is where the graph meets the x-axis."}, {"w": "degree", "d": "the biggest power of x in the polynomial."}, {"w": "end behavior", "d": "what the graph does far to the left and far to the right."}], "plot": null, "ref": null, "qplot": {"f": "(x+2)*(x-1)*(x-3)", "x": [-3, 4], "y": [-10, 14], "vl": [], "hl": [], "holes": [], "pts": [[-2, 0, "−2"], [1, 0, "1"], [3, 0, "3"]], "xs": 1, "ys": 4, "note": "Low on the left, high on the right, crosses three times."}}, {"n": 7, "sec": "Polynomials", "tag": "Polynomials", "q": "The graph of a polynomial f is shown. It crosses the x-axis 4 times. What is the least possible degree of f?", "o": ["4", "3", "5", "2"], "a": 0, "h": "Each crossing is a zero. How many zeros does it have?", "watch": {"prob": "A polynomial graph crosses the x-axis 3 times and turns 2 times. Least degree?", "steps": [{"t": "3 crossings means 3 zeros, so degree at least 3", "why": "Each zero needs its own factor."}, {"t": "2 turns means degree at least 2 + 1 = 3", "why": "Degree is at least turns + 1."}, {"t": "Both rules say 3", "why": "Take the bigger of the two numbers."}], "ans": "3", "plot": {"f": "x*(x-2)*(x+2)/2", "x": [-3, 3], "y": [-4, 4], "vl": [], "hl": [], "holes": [], "pts": [[-2, 0, ""], [0, 0, ""], [2, 0, ""]], "xs": 1, "ys": 1, "note": "Three crossings, two turns."}}, "steps": [{"t": "4 crossings: 4 zeros, so degree at least 4", "why": "One factor per zero."}, {"t": "3 turns: degree at least 3 + 1 = 4", "why": "Both rules agree: 4."}], "key": "<b>Zeros:<\/b> set each factor = 0. <b>Ends:<\/b> look at the biggest power and its sign. <b>Degree:<\/b> at least the number of times the graph crosses the x-axis, and at least (number of turns) + 1.", "easy": "Each factor (x − a) makes the graph cross the x-axis at a. A positive odd power starts low on the left and ends high on the right.", "words": [{"w": "zero", "d": "an x that makes the function 0. It is where the graph meets the x-axis."}, {"w": "degree", "d": "the biggest power of x in the polynomial."}, {"w": "end behavior", "d": "what the graph does far to the left and far to the right."}], "plot": null, "ref": null, "qplot": {"f": "(x+3)*(x+1)*(x-1)*(x-2.5)/4", "x": [-4, 3.5], "y": [-6, 6], "vl": [], "hl": [], "holes": [], "pts": [[-3, 0, ""], [-1, 0, ""], [1, 0, ""], [2.5, 0, ""]], "xs": 1, "ys": 2, "note": "Count the dots on the x-axis: 4."}}, {"n": 8, "sec": "Polynomials", "tag": "Polynomials", "q": "How many times does the graph of \\(y=x(x^2-9)(x^2+4)\\) meet the x-axis?", "o": ["5", "2", "3", "1"], "a": 2, "h": "Set each factor to 0. Can x² + 4 ever be 0?", "watch": {"prob": "How many x-intercepts does \\(y=(x-1)(x^2+1)\\) have?", "steps": [{"t": "\\(x-1=0\\) gives \\(x=1\\)", "why": "A real zero."}, {"t": "\\(x^2+1=0\\) means \\(x^2=-1\\): impossible", "why": "A square is never negative."}, {"t": "Only one x-intercept", "why": "Count only the real zeros."}], "ans": "1"}, "steps": [{"t": "\\(x=0\\), and \\(x^2=9\\) gives \\(x=\\pm3\\)", "why": "Three real zeros."}, {"t": "\\(x^2+4=0\\) has no real answer", "why": "So 3, not 5. The degree is 5 but only 3 zeros are real."}], "key": "<b>Zeros:<\/b> set each factor = 0. <b>Ends:<\/b> look at the biggest power and its sign. <b>Degree:<\/b> at least the number of times the graph crosses the x-axis, and at least (number of turns) + 1.", "easy": "Each factor (x − a) makes the graph cross the x-axis at a. A positive odd power starts low on the left and ends high on the right.", "words": [{"w": "zero", "d": "an x that makes the function 0. It is where the graph meets the x-axis."}, {"w": "degree", "d": "the biggest power of x in the polynomial."}, {"w": "end behavior", "d": "what the graph does far to the left and far to the right."}], "plot": null, "ref": null}, {"n": 9, "sec": "Absolute value", "tag": "Absolute value", "q": "Solve \\(10-2|x-3|=4\\).", "o": ["\\(x=0\\) or \\(x=6\\)", "\\(x=6\\) only", "\\(x=0\\) or \\(x=-6\\)", "no solution"], "a": 0, "h": "Get |x − 3| alone first. Then make two cases.", "watch": {"prob": "Solve \\(5-|x+1|=2\\)", "steps": [{"t": "Get it alone: \\(-|x+1|=-3\\), so \\(|x+1|=3\\)", "why": "Subtract 5, then divide by −1."}, {"t": "Two cases: \\(x+1=3\\) or \\(x+1=-3\\)", "why": "Distance 3 from 0: +3 or −3."}, {"t": "\\(x=2\\) or \\(x=-4\\)", "why": "Check: 5 − |3| = 2 ✓ and 5 − |−3| = 2 ✓"}], "ans": "\\(x=2\\) or \\(x=-4\\)", "plot": {"f": "5-abs(x+1)", "x": [-6, 4], "y": [-1, 6], "vl": [], "hl": [[2, "y = 2", "--disp"]], "holes": [], "pts": [[2, 2, "x = 2"], [-4, 2, "x = −4"]], "xs": 1, "ys": 1, "note": "The V crosses y = 2 in two places."}}, "steps": [{"t": "\\(-2|x-3|=-6\\), so \\(|x-3|=3\\)", "why": "Subtract 10, divide by −2."}, {"t": "\\(x-3=3\\) or \\(x-3=-3\\): \\(x=6\\) or \\(x=0\\)", "why": "Two cases. \"6 only\" forgot the negative case."}], "key": "\\(|A|=k\\) (k positive) means \\(A=k\\) OR \\(A=-k\\). Always two cases. And \\(|A|\\) is A when A is 0 or more, and \\(-A\\) when A is negative.", "easy": "Absolute value is distance from 0. Both 3 and −3 are 3 steps from 0, so |x| = 3 has two answers.", "words": [{"w": "absolute value", "d": "distance from 0, so it is never negative. |−5| = 5."}, {"w": "range", "d": "all the y values (outputs) a function can give."}], "plot": {"f": "10-2*abs(x-3)", "x": [-2, 8], "y": [-1, 11], "vl": [], "hl": [[4, "y = 4", "--disp"]], "holes": [], "pts": [[0, 4, "x = 0"], [6, 4, "x = 6"]], "xs": 1, "ys": 2, "note": "The upside-down V meets y = 4 twice."}, "ref": null}, {"n": 10, "sec": "Absolute value", "tag": "Absolute value", "q": "The function is \\(f(x)=x+|x-4|\\). Which expression equals \\(f(x)\\) for all \\(x \\lt 4\\)?", "o": ["\\(2x-4\\)", "\\(-4\\)", "4", "\\(2x+4\\)"], "a": 2, "h": "When x < 4, is x − 4 positive or negative?", "watch": {"prob": "Write \\(g(x)=x+|x+2|\\) without bars for \\(x \\lt -2\\)", "steps": [{"t": "For \\(x \\lt -2\\), \\(x+2\\) is negative. Try x = −5: −5 + 2 = −3", "why": "Test a number."}, {"t": "Negative inside means \\(|x+2|=-(x+2)=-x-2\\)", "why": "Bars turn a negative into a positive."}, {"t": "\\(g(x)=x-x-2=-2\\)", "why": "The x parts cancel."}], "ans": "\\(g(x)=-2\\)", "plot": {"f": "x+abs(x+2)", "x": [-6, 2], "y": [-3, 5], "vl": [], "hl": [], "holes": [], "pts": [[-4, -2, "flat at −2"]], "xs": 1, "ys": 1, "note": "Flat line y = −2 left of x = −2."}}, "steps": [{"t": "For \\(x \\lt 4\\), \\(x-4\\) is negative, so \\(|x-4|=4-x\\)", "why": "Example x = 1: |1 − 4| = 3 = 4 − 1 ✓"}, {"t": "\\(f(x)=x+4-x=4\\)", "why": "Flat at 4. (2x − 4 is the formula for x ≥ 4.)"}], "key": "\\(|A|=k\\) (k positive) means \\(A=k\\) OR \\(A=-k\\). Always two cases. And \\(|A|\\) is A when A is 0 or more, and \\(-A\\) when A is negative.", "easy": "Absolute value is distance from 0. Both 3 and −3 are 3 steps from 0, so |x| = 3 has two answers.", "words": [{"w": "absolute value", "d": "distance from 0, so it is never negative. |−5| = 5."}, {"w": "range", "d": "all the y values (outputs) a function can give."}], "plot": {"f": "x+abs(x-4)", "x": [-3, 8], "y": [-1, 13], "vl": [[4, "x = 4", "--neg"]], "hl": [], "holes": [], "pts": [[1, 4, "flat at 4"]], "xs": 1, "ys": 2, "note": "Flat at 4, then it climbs after x = 4."}, "ref": null}, {"n": 11, "sec": "Absolute value", "tag": "Absolute value", "q": "For all \\(x\\neq1\\), \\(f(x)=\\dfrac{|x-1|}{x-1}\\). What is the range of f?", "o": ["all real numbers except 1", "only −1 and 1", "only 1", "all numbers from −1 to 1"], "a": 1, "h": "Try x = 5 and x = −5. What comes out?", "watch": {"prob": "Range of \\(g(x)=\\dfrac{|x|}{x}\\)", "steps": [{"t": "\\(x=3\\): \\(\\frac{3}{3}=1\\)", "why": "Positive x gives 1."}, {"t": "\\(x=-3\\): \\(\\frac{3}{-3}=-1\\)", "why": "Negative x gives −1."}, {"t": "Only two outputs: range \\(\\{-1,\\ 1\\}\\)", "why": "Range = all the outputs."}], "ans": "only −1 and 1"}, "steps": [{"t": "\\(x=5\\): \\(\\frac{4}{4}=1\\); \\(x=-5\\): \\(\\frac{6}{-6}=-1\\)", "why": "Top is always positive, bottom has a sign."}, {"t": "Only 1 and −1 come out", "why": "\"All real numbers except 1\" is the DOMAIN, not the range."}], "key": "\\(|A|=k\\) (k positive) means \\(A=k\\) OR \\(A=-k\\). Always two cases. And \\(|A|\\) is A when A is 0 or more, and \\(-A\\) when A is negative.", "easy": "Absolute value is distance from 0. Both 3 and −3 are 3 steps from 0, so |x| = 3 has two answers.", "words": [{"w": "absolute value", "d": "distance from 0, so it is never negative. |−5| = 5."}, {"w": "range", "d": "all the y values (outputs) a function can give."}], "plot": {"f": "abs(x-1)/(x-1)", "x": [-4, 6], "y": [-2, 2], "vl": [], "hl": [], "holes": [[1, 1, ""], [1, -1, ""]], "pts": [], "xs": 1, "ys": 1, "note": "Two flat pieces: y = −1 and y = 1. Nothing in between."}, "ref": null}, {"n": 12, "sec": "Lines", "tag": "Lines", "q": "Which line passes through \\((2,\\ 5)\\) and is perpendicular to \\(y=2x+1\\)?", "o": ["\\(y=\\dfrac12x+4\\)", "\\(y=-2x+9\\)", "\\(y=2x+1\\)", "\\(y=-\\dfrac12x+6\\)"], "a": 3, "h": "Perpendicular slope: flip 2 to 1/2 and change the sign.", "watch": {"prob": "Line through \\((3,\\ 4)\\) perpendicular to \\(y=3x\\)?", "steps": [{"t": "Slope 3, so perpendicular slope \\(-\\frac13\\)", "why": "Flip and change the sign."}, {"t": "\\(y-4=-\\frac13(x-3)\\)", "why": "Point-slope form with (3, 4)."}, {"t": "\\(y=-\\frac13x+1+4=-\\frac13x+5\\)", "why": "Distribute, then add 4."}], "ans": "\\(y=-\\frac13x+5\\)", "plot": {"f": "-x/3+5", "x": [-1, 8], "y": [0, 8], "vl": [], "hl": [], "holes": [], "pts": [[3, 4, "(3, 4)"]], "xs": 1, "ys": 1, "note": "Goes down gently through (3, 4)."}}, "steps": [{"t": "Perpendicular slope: \\(-\\frac12\\)", "why": "Flip 2/1 to 1/2, change + to −."}, {"t": "\\(y-5=-\\frac12(x-2)\\), so \\(y=-\\frac12x+6\\)", "why": "All four lines pass through (2, 5). Only this one has the right slope."}], "key": "<b>Slope<\/b> = rise ÷ run. <b>Perpendicular<\/b> slope: flip the fraction AND change the sign (2 becomes −1/2). <b>Two equations:<\/b> add them to cancel a letter, or put one into the other.", "easy": "Perpendicular lines make a perfect corner, like a plus sign. Their slopes multiply to −1.", "words": [{"w": "perpendicular", "d": "meeting at a right angle (90°)."}, {"w": "system", "d": "two equations that must both be true at the same time. The answer is where the graphs cross."}], "plot": null, "ref": null}, {"n": 13, "sec": "Systems", "tag": "Systems", "q": "The lines \\(x+y=5\\) and \\(2x-y=4\\) cross at which point?", "o": ["\\((2,\\ 3)\\)", "\\((1,\\ 4)\\)", "\\((3,\\ -2)\\)", "\\((3,\\ 2)\\)"], "a": 3, "h": "Add the two equations. The y cancels.", "watch": {"prob": "Solve \\(x+y=7\\) and \\(x-y=1\\)", "steps": [{"t": "Add them: \\(2x=8\\), so \\(x=4\\)", "why": "+y and −y cancel."}, {"t": "Put back: \\(4+y=7\\), so \\(y=3\\)", "why": "Use either equation."}, {"t": "Point \\((4,\\ 3)\\)", "why": "Check the second: 4 − 3 = 1 ✓"}], "ans": "\\((4,\\ 3)\\)"}, "steps": [{"t": "Add: \\(3x=9\\), \\(x=3\\)", "why": "y cancels."}, {"t": "\\(3+y=5\\), \\(y=2\\)", "why": "Check: 2(3) − 2 = 4 ✓. (1, 4) only works in the first one."}], "key": "<b>Slope<\/b> = rise ÷ run. <b>Perpendicular<\/b> slope: flip the fraction AND change the sign (2 becomes −1/2). <b>Two equations:<\/b> add them to cancel a letter, or put one into the other.", "easy": "Perpendicular lines make a perfect corner, like a plus sign. Their slopes multiply to −1.", "words": [{"w": "perpendicular", "d": "meeting at a right angle (90°)."}, {"w": "system", "d": "two equations that must both be true at the same time. The answer is where the graphs cross."}], "plot": null, "ref": null}, {"n": 14, "sec": "Word problems", "tag": "Word problems", "q": "A notebook and a pen cost $3.30 together. The notebook costs $3.00 more than the pen. How much does the pen cost?", "o": ["$0.30", "$0.15", "$0.10", "$1.65"], "a": 1, "h": "Let the pen be p. Then the notebook is p + 3.00.", "watch": {"prob": "A bat and a ball cost $1.10. The bat costs $1.00 more than the ball. Ball?", "steps": [{"t": "Ball = b, bat = \\(b+1.00\\)", "why": "Turn the words into letters."}, {"t": "\\(b+(b+1.00)=1.10\\), so \\(2b=0.10\\)", "why": "Together they cost 1.10."}, {"t": "\\(b=0.05\\): the ball is 5 cents", "why": "Check: bat 1.05 + ball 0.05 = 1.10 ✓, and 1.05 − 0.05 = 1.00 ✓"}], "ans": "$0.05"}, "steps": [{"t": "\\(p+(p+3.00)=3.30\\), so \\(2p=0.30\\)", "why": "Write one equation."}, {"t": "\\(p=0.15\\), notebook $3.15", "why": "Check: 3.15 − 0.15 = 3.00 ✓. The quick guess $0.30 gives a difference of only $2.70."}], "key": "<b>Slope<\/b> = rise ÷ run. <b>Perpendicular<\/b> slope: flip the fraction AND change the sign (2 becomes −1/2). <b>Two equations:<\/b> add them to cancel a letter, or put one into the other.", "easy": "Perpendicular lines make a perfect corner, like a plus sign. Their slopes multiply to −1.", "words": [{"w": "perpendicular", "d": "meeting at a right angle (90°)."}, {"w": "system", "d": "two equations that must both be true at the same time. The answer is where the graphs cross."}], "plot": null, "ref": null}, {"n": 15, "sec": "Systems", "tag": "Systems", "q": "Which point lies on BOTH \\(x+y=3\\) and \\(x^2+y^2=5\\)?", "o": ["\\((1,\\ 2)\\)", "\\((-1,\\ -2)\\)", "\\((3,\\ 0)\\)", "\\((1.5,\\ 1.5)\\)"], "a": 0, "h": "Put y = 3 − x into the circle, or just test each point in BOTH equations.", "watch": {"prob": "Where do \\(x-y=1\\) and \\(x^2+y^2=13\\) meet?", "steps": [{"t": "\\(y=x-1\\), put it in: \\(x^2+(x-1)^2=13\\)", "why": "Substitute the line into the circle."}, {"t": "\\(2x^2-2x-12=0\\), so \\(x^2-x-6=0\\)", "why": "Expand and divide by 2."}, {"t": "\\((x-3)(x+2)=0\\): points \\((3,\\ 2)\\) and \\((-2,\\ -3)\\)", "why": "y = x − 1 for each x."}], "ans": "\\((3,\\ 2)\\) and \\((-2,\\ -3)\\)"}, "steps": [{"t": "\\(x^2+(3-x)^2=5\\) gives \\(x^2-3x+2=0\\)", "why": "Substitute and simplify."}, {"t": "\\(x=1\\) or \\(2\\): \\((1,\\ 2)\\) and \\((2,\\ 1)\\)", "why": "(−1, −2) is on the circle but not the line. (3, 0) and (1.5, 1.5) are on the line but not the circle."}], "key": "<b>Slope<\/b> = rise ÷ run. <b>Perpendicular<\/b> slope: flip the fraction AND change the sign (2 becomes −1/2). <b>Two equations:<\/b> add them to cancel a letter, or put one into the other.", "easy": "Perpendicular lines make a perfect corner, like a plus sign. Their slopes multiply to −1.", "words": [{"w": "perpendicular", "d": "meeting at a right angle (90°)."}, {"w": "system", "d": "two equations that must both be true at the same time. The answer is where the graphs cross."}], "plot": null, "ref": null}, {"n": 16, "sec": "Arc length", "tag": "Arc length", "q": "A circle has radius 6. A central angle of \\(\\dfrac{\\pi}{3}\\) radians cuts off an arc. How long is the arc?", "o": ["\\(6\\pi\\)", "\\(12\\pi\\)", "\\(2\\pi\\)", "360"], "a": 2, "h": "Arc length s = r × θ, with θ in radians.", "watch": {"prob": "Radius 4, angle \\(\\dfrac{\\pi}{2}\\). Arc length?", "steps": [{"t": "\\(s=r\\theta\\)", "why": "Works when θ is in radians."}, {"t": "\\(s=4\\cdot\\frac{\\pi}{2}=2\\pi\\approx6.28\\)", "why": "Multiply."}, {"t": "Check: \\(\\frac{\\pi}{2}\\) is a quarter turn, and a quarter of the whole \\(8\\pi\\) is \\(2\\pi\\) ✓", "why": "Whole circle = 2πr."}], "ans": "\\(2\\pi\\)"}, "steps": [{"t": "\\(s=6\\cdot\\frac{\\pi}{3}=2\\pi\\)", "why": "r times θ."}, {"t": "6π is the sector AREA (½ · 36 · π/3). 360 comes from using 60 degrees instead of radians", "why": "Arc = length, area = space inside."}], "key": "<b>Arc length<\/b> \\(s=r\\theta\\), <b>sector area<\/b> \\(A=\\frac12 r^2\\theta\\) (θ in radians). <b>Law of Cosines<\/b> \\(c^2=a^2+b^2-2ab\\cos C\\). <b>Right triangle:<\/b> SOH CAH TOA.", "easy": "Arc length: what fraction of the whole circle you walk. Law of Cosines: Pythagoras with a fix for angles that are not 90°.", "words": [{"w": "sector", "d": "a pizza slice of a circle."}, {"w": "angle of elevation", "d": "the angle you look UP from flat ground."}, {"w": "radian", "d": "angle unit: a full circle is 2π radians, the same as 360°."}], "plot": null, "ref": null}, {"n": 17, "sec": "Law of Cosines", "tag": "Law of Cosines", "q": "Two sides of a triangle are 5 and 8, and the angle between them is 60°. How long is the third side?", "o": ["7", "\\(\\sqrt{89}\\approx9.43\\)", "13", "\\(\\sqrt{129}\\approx11.36\\)"], "a": 0, "h": "\\(c^2=a^2+b^2-2ab\\cos C\\), and cos 60° = 1/2.", "watch": {"prob": "Sides 3 and 5 with 120° between them. Third side?", "steps": [{"t": "\\(c^2=9+25-2(3)(5)\\cos120^\\circ\\)", "why": "Law of Cosines."}, {"t": "\\(\\cos120^\\circ=-\\frac12\\), so \\(c^2=34+15=49\\)", "why": "Minus a negative is plus."}, {"t": "\\(c=7\\)", "why": "Square root."}], "ans": "7"}, "steps": [{"t": "\\(c^2=25+64-2(5)(8)\\cdot\\frac12=89-40=49\\)", "why": "Plug in, cos 60° = 1/2."}, {"t": "\\(c=7\\)", "why": "√89 forgot the cos part (that only works for 90°). √129 added instead of subtracting."}], "key": "<b>Arc length<\/b> \\(s=r\\theta\\), <b>sector area<\/b> \\(A=\\frac12 r^2\\theta\\) (θ in radians). <b>Law of Cosines<\/b> \\(c^2=a^2+b^2-2ab\\cos C\\). <b>Right triangle:<\/b> SOH CAH TOA.", "easy": "Arc length: what fraction of the whole circle you walk. Law of Cosines: Pythagoras with a fix for angles that are not 90°.", "words": [{"w": "sector", "d": "a pizza slice of a circle."}, {"w": "angle of elevation", "d": "the angle you look UP from flat ground."}, {"w": "radian", "d": "angle unit: a full circle is 2π radians, the same as 360°."}], "plot": null, "ref": null}, {"n": 18, "sec": "Right triangles", "tag": "Right triangles", "q": "You stand 50 feet from the base of a tree on flat ground. The angle of elevation to the top is 35°. About how tall is the tree? (calculator)", "o": ["28.7 ft", "41.0 ft", "71.4 ft", "35.0 ft"], "a": 3, "h": "You know the side NEXT to the angle (50) and want the side OPPOSITE. Which of SOH CAH TOA uses those?", "watch": {"prob": "100 feet from a building, angle of elevation 20°. Height?", "steps": [{"t": "Opposite = height, adjacent = 100: use TOA", "why": "tan = opposite ÷ adjacent."}, {"t": "\\(\\tan20^\\circ=\\frac{h}{100}\\), so \\(h=100\\tan20^\\circ\\)", "why": "Multiply both sides by 100."}, {"t": "\\(h\\approx36.4\\) feet", "why": "Calculator in DEGREE mode."}], "ans": "about 36.4 ft"}, "steps": [{"t": "\\(\\tan35^\\circ=\\frac{h}{50}\\)", "why": "TOA."}, {"t": "\\(h=50\\tan35^\\circ\\approx35.0\\) ft", "why": "28.7 used sin, 41.0 used cos, 71.4 divided instead of multiplied."}], "key": "<b>Arc length<\/b> \\(s=r\\theta\\), <b>sector area<\/b> \\(A=\\frac12 r^2\\theta\\) (θ in radians). <b>Law of Cosines<\/b> \\(c^2=a^2+b^2-2ab\\cos C\\). <b>Right triangle:<\/b> SOH CAH TOA.", "easy": "Arc length: what fraction of the whole circle you walk. Law of Cosines: Pythagoras with a fix for angles that are not 90°.", "words": [{"w": "sector", "d": "a pizza slice of a circle."}, {"w": "angle of elevation", "d": "the angle you look UP from flat ground."}, {"w": "radian", "d": "angle unit: a full circle is 2π radians, the same as 360°."}], "plot": null, "ref": null}, {"n": 19, "sec": "Inverse trig", "tag": "Inverse trig", "q": "What is \\(\\tan^{-1}\\left(2\\sin\\dfrac{\\pi}{6}\\right)\\)?", "o": ["\\(\\dfrac{\\pi}{3}\\)", "\\(\\dfrac{\\pi}{4}\\)", "\\(\\dfrac{\\pi}{6}\\)", "1"], "a": 1, "h": "Inside first: sin(π/6) = 1/2, so 2 sin(π/6) = 1. Which angle has tan = 1?", "watch": {"prob": "Find \\(\\sin^{-1}\\left(\\cos\\dfrac{\\pi}{3}\\right)\\)", "steps": [{"t": "Inside: \\(\\cos\\frac{\\pi}{3}=\\frac12\\)", "why": "Read the circle: 60° is (1/2, √3/2)."}, {"t": "\\(\\sin^{-1}\\frac12\\): which angle has sin = 1/2?", "why": "Inverse trig gives back an ANGLE."}, {"t": "\\(\\frac{\\pi}{6}\\) (30°)", "why": "30° is (√3/2, 1/2): sin is 1/2 ✓"}], "ans": "\\(\\frac{\\pi}{6}\\)"}, "steps": [{"t": "\\(2\\sin\\frac{\\pi}{6}=2\\cdot\\frac12=1\\)", "why": "Inside first."}, {"t": "\\(\\tan^{-1}(1)=\\frac{\\pi}{4}\\)", "why": "At 45°, sin = cos, so tan = 1. The answer is an angle, not the number 1."}], "key": "<b>Arc length<\/b> \\(s=r\\theta\\), <b>sector area<\/b> \\(A=\\frac12 r^2\\theta\\) (θ in radians). <b>Law of Cosines<\/b> \\(c^2=a^2+b^2-2ab\\cos C\\). <b>Right triangle:<\/b> SOH CAH TOA.", "easy": "Arc length: what fraction of the whole circle you walk. Law of Cosines: Pythagoras with a fix for angles that are not 90°.", "words": [{"w": "sector", "d": "a pizza slice of a circle."}, {"w": "angle of elevation", "d": "the angle you look UP from flat ground."}, {"w": "radian", "d": "angle unit: a full circle is 2π radians, the same as 360°."}], "plot": null, "ref": {"rad": true}}, {"n": 20, "sec": "Fraction exponents", "tag": "Fraction exponents", "q": "What is the x-intercept of \\(y=\\dfrac14x^{3/2}-2\\)?", "o": ["\\(x=64\\)", "\\(x=2\\)", "\\(x=4\\)", "\\(x=16\\)"], "a": 2, "h": "Set y = 0. Get x^(3/2) alone. Then raise to the 2/3 power.", "watch": {"prob": "x-intercept of \\(y=x^{2/3}-9\\)", "steps": [{"t": "Set y = 0: \\(x^{2/3}=9\\)", "why": "x-intercept means y = 0."}, {"t": "Raise to the flipped power \\(\\frac32\\): \\(x=9^{3/2}\\)", "why": "Flipped power undoes it."}, {"t": "\\(9^{3/2}=(\\sqrt9)^3=3^3=27\\)", "why": "Square root first, then cube."}], "ans": "\\(x=27\\)"}, "steps": [{"t": "\\(\\frac14x^{3/2}=2\\), so \\(x^{3/2}=8\\)", "why": "Add 2, multiply by 4."}, {"t": "\\(x=8^{2/3}=(\\sqrt[3]8)^2=2^2=4\\)", "why": "Cube root of 8 is 2, then square. Check: ¼ · 4^(3/2) = ¼ · 8 = 2 ✓"}], "key": "To undo \\(x^{m/n}\\), raise both sides to the flipped power \\(n/m\\). \\(x^{3/2}=8\\) gives \\(x=8^{2/3}=4\\).", "easy": "\\(x^{3/2}\\) means: square root, then cube. Undo it backwards: cube root, then square.", "words": [{"w": "x-intercept", "d": "where the graph crosses the x-axis, so y = 0 there."}], "plot": {"f": "0.25*pow(x,1.5)-2", "x": [-1, 8], "y": [-3, 3], "vl": [], "hl": [], "holes": [], "pts": [[4, 0, "(4, 0)"]], "xs": 1, "ys": 1, "note": "The curve crosses the x-axis at x = 4."}, "ref": null}];
+const SPEC=[30,45,60,90,120,135,150,180,210,225,240,270,300,315,330];
+function tot(v){return v.op==='+'?(+v.x)+(+v.y):(+v.x)-(+v.y);}
+function isOk(q,v){if(v==null)return null;if(q.type==='combo')return SPEC.includes(+v.x)&&SPEC.includes(+v.y)&&tot(v)===q.target;return v===q.a;}
+function showAns(q,v){if(v==null)return 'not yet';if(q.type==='combo')return v.x+'° '+(v.op==='+'?'+':'−')+' '+v.y+'°';return 'ABCD'[v];}
+function corrText(q){return q.type==='combo'?q.sample:'ABCD'[q.a];}
+function whyWrong(q,v){const bad=[v.x,v.y].filter(n=>!SPEC.includes(+n));const m=[];if(bad.length)m.push(bad.join(' and ')+(bad.length>1?' are not special angles':' is not a special angle'));if(tot(v)!==q.target)m.push(v.x+(v.op==='+'?' + ':' − ')+v.y+' = '+tot(v)+', not '+q.target);return m.join('. ');}
+const RADL={0:'0',30:'π/6',45:'π/4',60:'π/3',90:'π/2',120:'2π/3',135:'3π/4',150:'5π/6',180:'π',210:'7π/6',225:'5π/4',240:'4π/3',270:'3π/2',300:'5π/3',315:'7π/4',330:'11π/6'};
+const CO={0:['1','0'],30:['√3/2','1/2'],45:['√2/2','√2/2'],60:['1/2','√3/2'],90:['0','1'],120:['−1/2','√3/2'],135:['−√2/2','√2/2'],150:['−√3/2','1/2'],180:['−1','0'],210:['−√3/2','−1/2'],225:['−√2/2','−√2/2'],240:['−1/2','−√3/2'],270:['0','−1'],300:['1/2','−√3/2'],315:['√2/2','−√2/2'],330:['√3/2','−1/2']};
+const COL={A:'--force',B:'--ke',T:'--neg',S:'--pos'};
+function spread(a,gap){const idx=a.map((v,i)=>i).sort((i,j)=>a[i]-a[j]);const s=idx.map(i=>a[i]);for(let it=0;it<40;it++){let mv=false;for(let j=1;j<s.length;j++){if(s[j]-s[j-1]<gap){const p=(gap-(s[j]-s[j-1]))/2;s[j]+=p;s[j-1]-=p;mv=true;}}if(!mv)break;}const out=[];idx.forEach((i,k)=>out[i]=s[k]);return out;}
+function circ(box,C){
+  if(!C.tri){return fullCirc(box,C);}
+  const W=380,H=300,cx=190,cy=150,r=100,R=d=>d*Math.PI/180;
+  const P=(d,k=1)=>[cx+k*r*Math.cos(R(d)),cy-k*r*Math.sin(R(d))];
+  const wrap=el('div','circ','',box);const s=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'triangle on the unit circle'},wrap);
+  const ink=css('--ink'),mut=css('--muted'),line=css('--line');
+  S('line',{x1:cx-r-22,y1:cy,x2:cx+r+22,y2:cy,stroke:mut,'stroke-width':1.2},s);S('line',{x1:cx,y1:cy-r-22,x2:cx,y2:cy+r+22,stroke:mut,'stroke-width':1.2},s);
+  S('circle',{cx,cy,r,fill:'none',stroke:ink,'stroke-width':2},s);
+  [['I',1,-1],['II',-1,-1],['III',-1,1],['IV',1,1]].forEach(([t,dx,dy])=>{const e=S('text',{x:cx+dx*r*.5,y:cy+dy*r*.5+4,'font-size':12,'font-weight':700,fill:line,'text-anchor':'middle'},s);e.textContent=t;});
+  const halo={stroke:css('--card'),'stroke-width':4,'paint-order':'stroke'};
+  C.tri.forEach(([x,y,rr,k])=>{const c=css(COL[k]);const px=cx+x/rr*r,py=cy-y/rr*r;S('polygon',{points:`${cx},${cy} ${px},${cy} ${px},${py}`,fill:c,'fill-opacity':.16,stroke:c,'stroke-width':2.4},s);S('circle',{cx:px,cy:py,r:4.5,fill:c},s);
+    const t1=S('text',{x:(cx+px)/2,y:cy+(y>0?16:-8),'font-size':13,'font-weight':800,fill:c,'text-anchor':'middle',...halo},s);t1.textContent='x = '+(x<0?'−':'')+Math.abs(x);
+    const t2=S('text',{x:px+(x>0?7:-7),y:(cy+py)/2+4,'font-size':13,'font-weight':800,fill:c,'text-anchor':x>0?'start':'end',...halo},s);t2.textContent='y = '+(y<0?'−':'')+Math.abs(y);
+    const hx=cx+x/rr*r*1.2,hy=cy-y/rr*r*1.2+(y>0?-2:10);const t3=S('text',{x:hx,y:hy,'font-size':13,'font-weight':800,fill:c,'text-anchor':x>0?'start':'end',...halo},s);t3.textContent='r = '+rr;});
+  const k=el('div','ckey',C.note||'',wrap);
+}
+function fullCirc(box,C){
+  const wrap=el('div','circ','',box);
+  let rad=!!C.rad;
+  const draw=()=>{
+    wrap.innerHTML='';
+    const nar=matchMedia('(max-width:600px)').matches;const W=nar?380:460,H=nar?300:330,cx=W/2,cy=H/2,r=nar?100:122,R=d=>d*Math.PI/180;const fi=nar?14.5:13.5,fo=nar?14:13;
+    const P=(d,k=1)=>[cx+k*r*Math.cos(R(d)),cy-k*r*Math.sin(R(d))];
+    const s=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'unit circle with every special angle and its (cos, sin) point'},wrap);
+    const ink=css('--ink'),mut=css('--muted'),line=css('--line'),card=css('--card');
+    const halo={stroke:card,'stroke-width':4,'paint-order':'stroke'};
+    S('line',{x1:cx-r-8,y1:cy,x2:cx+r+8,y2:cy,stroke:mut,'stroke-width':1.2},s);S('line',{x1:cx,y1:cy-r-8,x2:cx,y2:cy+r+8,stroke:mut,'stroke-width':1.2},s);
+    S('circle',{cx,cy,r,fill:'none',stroke:ink,'stroke-width':2},s);
+    [['I','(+, +)',1,-1],['II','(−, +)',-1,-1],['III','(−, −)',-1,1],['IV','(+, −)',1,1]].forEach(([t,sg,dx,dy])=>{const x=cx+dx*r*.3,y=cy+dy*r*.3;const a=S('text',{x,y:y-2,'font-size':13,'font-weight':800,fill:line,'text-anchor':'middle'},s);a.textContent=t;const b=S('text',{x,y:y+12,'font-size':11,'font-weight':700,fill:line,'text-anchor':'middle'},s);b.textContent=sg;});
+    (C.lines||[]).forEach(L=>{const c=css('--disp');if(L.d==='h'){const y=cy-L.k*r;S('line',{x1:cx-r-6,y1:y,x2:cx+r+6,y2:y,stroke:c,'stroke-width':2,'stroke-dasharray':'6 4'},s);}else{const x=cx+L.k*r;S('line',{x1:x,y1:cy-r-6,x2:x,y2:cy+r+6,stroke:c,'stroke-width':2,'stroke-dasharray':'6 4'},s);}});
+    const mark={};(C.hi||[]).forEach(([d,k])=>mark[d]=css(COL[k]));(C.sols||[]).forEach(d=>mark[d]=css('--pos'));
+    if(C.target){const [d,t]=C.target;const [x,y]=P(d);S('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:css('--neg'),'stroke-width':2.5,'stroke-dasharray':'5 4'},s);S('circle',{cx:x,cy:y,r:5.5,fill:css('--neg')},s);
+      if(t){const [lx,ly]=P(d,.52);const e=S('text',{x:lx,y:ly+5,'font-size':14,'font-weight':800,fill:css('--neg'),'text-anchor':'middle',...halo},s);e.textContent=t;}}
+    (C.hi||[]).forEach(([d,k])=>{const c=css(COL[k]);const [x,y]=P(d);S('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:c,'stroke-width':2.5},s);});
+    Object.keys(CO).forEach(ds=>{const d=+ds;const [x,y]=P(d);const c=mark[d];
+      if(c){S('circle',{cx:x,cy:y,r:11,fill:'none',stroke:c,'stroke-width':2.8},s);S('circle',{cx:x,cy:y,r:4.5,fill:c},s);}else S('circle',{cx:x,cy:y,r:3.6,fill:mut},s);
+      const [ix,iy]=P(d,.78);const a=S('text',{x:ix,y:iy+5,'font-size':c?fi+1.5:fi,'font-weight':c?800:700,fill:c||css('--force'),'text-anchor':'middle',...halo},s);a.textContent=rad?RADL[d]:d+'°';
+      const cs=Math.cos(R(d));const [ox,oy]=P(d,1.1);const b=S('text',{x:ox,y:oy+5,'font-size':c?fo+1:fo,'font-weight':c?800:500,fill:c||ink,'text-anchor':cs>.2?'start':cs<-.2?'end':'middle',...halo},s);b.textContent='('+CO[d][0]+', '+CO[d][1]+')';});
+    const rows=[];
+    if(C.hi&&C.hi.length){const two=C.hi.length>1;rows.push('<span class="tip">Circled point = (cos, sin). First number is cos, second is sin.</span>');C.hi.forEach(([d,kk])=>{const xy=CO[d];rows.push(`<span style="color:var(${COL[kk]})"><b>${two?kk+' = ':''}${rad?RADL[d]:d+'°'}</b> → (${xy[0]}, ${xy[1]})</span>`);});}
+    if(C.target&&C.target[1])rows.push(`<span style="color:var(--neg)"><b>want ${C.target[1]}</b> (dashed line)</span>`);
+    (C.lines||[]).forEach(L=>rows.push(`<span style="color:var(--disp)"><b>Dashed line:</b> ${L.t}</span>`));
+    if(C.sols)rows.push(`<span style="color:var(--pos)"><b>Answers on the circle:</b> ${C.sols.map(d=>rad?RADL[d]:d+'°').join(', ')}</span>`);
+    if(C.ref)rows.push('<span class="tip">Every point is <b>(cos, sin)</b>: first number is cos, second is sin. Signs in each quadrant are in grey.</span>');
+    if(C.note)rows.push(C.note);
+    const k=el('div','ckey',rows.join('<br>'),wrap);
+    const bb=el('div','btns','',wrap);bb.style.cssText='margin:4px 8px 2px;justify-content:center';const tg=el('button','btn',rad?'Show degrees':'Show radians',bb);tg.onclick=()=>{rad=!rad;draw();};
+  };
+  draw();
+}
+
+function plot(box,G){
+  const wrap=el('div','circ','',box);const W=480,H=280,L=40,Rr=16,T=16,Bm=30;const [x0,x1]=G.x,[y0,y1]=G.y;
+  const X=x=>L+(x-x0)/(x1-x0)*(W-L-Rr),Y=y=>T+(y1-y)/(y1-y0)*(H-T-Bm);
+  const s=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'graph'},wrap);const mut=css('--muted'),grid=css('--line'),halo={stroke:css('--card'),'stroke-width':4,'paint-order':'stroke'};
+  let fn;try{fn=new Function('x','with(Math){return ('+G.f+');}');}catch(e){fn=()=>NaN;}
+  for(let v=Math.ceil(x0/G.xs)*G.xs;v<=x1+1e-9;v+=G.xs){S('line',{x1:X(v),x2:X(v),y1:T,y2:H-Bm,stroke:grid,'stroke-width':.6},s);if(Math.abs(v)>1e-9){const t=S('text',{x:X(v),y:Math.min(H-Bm+16,Math.max(T+12,Y(0)+16)),'font-size':11,fill:mut,'text-anchor':'middle'},s);t.textContent=Math.round(v*100)/100;}}
+  for(let v=Math.ceil(y0/G.ys)*G.ys;v<=y1+1e-9;v+=G.ys){S('line',{x1:L,x2:W-Rr,y1:Y(v),y2:Y(v),stroke:grid,'stroke-width':.6},s);if(Math.abs(v)>1e-9){const t=S('text',{x:Math.max(L-4,Math.min(W-Rr-4,X(0)-4)),y:Y(v)+4,'font-size':11,fill:mut,'text-anchor':'end'},s);t.textContent=Math.round(v*100)/100;}}
+  if(y0<=0&&y1>=0)S('line',{x1:L,x2:W-Rr,y1:Y(0),y2:Y(0),stroke:mut,'stroke-width':1.4},s);if(x0<=0&&x1>=0)S('line',{x1:X(0),x2:X(0),y1:T,y2:H-Bm,stroke:mut,'stroke-width':1.4},s);
+  (G.hl||[]).forEach(([v,lab,c])=>{const col=css(c||'--disp');S('line',{x1:L,x2:W-Rr,y1:Y(v),y2:Y(v),stroke:col,'stroke-width':2,'stroke-dasharray':'7 5'},s);const t=S('text',{x:L+6,y:Y(v)-6,'font-size':12.5,'font-weight':800,fill:col,...halo},s);t.textContent=lab;});
+  (G.vl||[]).forEach(([v,lab,c])=>{const col=css(c||'--neg');S('line',{x1:X(v),x2:X(v),y1:T,y2:H-Bm,stroke:col,'stroke-width':2,'stroke-dasharray':'6 5'},s);const right=X(v)<W-120;const t=S('text',{x:right?X(v)+5:X(v)-5,y:T+14,'font-size':12.5,'font-weight':800,fill:col,'text-anchor':right?'start':'end',...halo},s);t.textContent=lab;});
+  let d='',pen=false,py=null;for(let i=0;i<=800;i++){const x=x0+(x1-x0)*i/800;let y;try{y=fn(x);}catch(e){y=NaN;}if(!isFinite(y)||y<y0||y>y1||(py!==null&&Math.abs(y-py)>(y1-y0)*.5)){pen=false;py=isFinite(y)?y:null;continue;}d+=(pen?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1)+' ';pen=true;py=y;}
+  S('path',{d,fill:'none',stroke:css('--force'),'stroke-width':3},s);
+  (G.holes||[]).forEach(([hx,hy,t])=>{S('circle',{cx:X(hx),cy:Y(hy),r:6,fill:css('--card'),stroke:css('--force'),'stroke-width':2.5},s);const e=S('text',{x:X(hx)+10,y:Y(hy)+16,'font-size':12.5,'font-weight':800,fill:css('--ink'),...halo},s);e.textContent=t;});
+  (G.pts||[]).forEach(([px,py2,t])=>{S('circle',{cx:X(px),cy:Y(py2),r:5,fill:css('--pos'),stroke:css('--card'),'stroke-width':2},s);const e=S('text',{x:X(px)+8,y:Y(py2)-8,'font-size':12.5,'font-weight':800,fill:css('--pos'),...halo},s);e.textContent=t;});
+  if(G.note)el('div','ckey','<span class="tip">'+G.note+'</span>',wrap);
+}
+function stepHTML(t,i,hide){return `<div class="step${hide?' hide':''}"><span class="sn">${i+1}</span><div>${t.t}${t.why?' <button class="how">How?</button><div class="whybox">'+t.why+'</div>':''}</div></div>`;}
+function wireHow(root){root.querySelectorAll('.how').forEach(b=>{b.onclick=e=>{e.stopPropagation();const w=b.nextElementSibling;w.classList.toggle('show');b.textContent=w.classList.contains('show')?'Hide':'How?';};});}
+const KEY='clep-mixed-lesson-v1';let st={cur:0,ans:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x.cur==='number'&&x.ans)st=x;}catch(e){}
+if(!(st.cur>=0&&st.cur<Q.length))st.cur=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+let pick=null,hintOn=false,last=-1,refFor=-1;
+const secs=[...new Set(Q.map(q=>q.sec))];
+secs.forEach(sc=>{const b=el('button','btn',sc,$('secnav'));b.onclick=()=>{st.cur=Q.findIndex(q=>q.sec===sc);save();render();};});
+function watch(q){const W=q.watch,box=$('wm');box.innerHTML='';
+  el('div','lbl g','Watch me',box);el('div','sub','A similar problem, solved step by step. Read this first.',box);
+  const k=el('div','key','<b class="t">Formula to remember</b>'+q.key,box);
+  el('div','easy','<b>The easy way:</b> '+q.easy,box);
+  if(q.words&&q.words.length){const ws=el('div','words','',box);const def=el('div','wdef','',box);q.words.forEach(w=>{const b=el('button','word',w.w,ws);b.onclick=()=>{const on=b.classList.contains('on');ws.querySelectorAll('.word').forEach(x=>x.classList.remove('on'));if(on){def.classList.remove('show');return;}b.classList.add('on');def.innerHTML='<b>'+w.w+':</b> '+w.d;def.classList.add('show');math(def);};});}
+  el('div','wprob',W.prob,box);
+  if(W.circle)circ(box,W.circle);if(W.plot)plot(box,W.plot);
+  const sw=el('div','','',box);sw.innerHTML=W.steps.map((t,i)=>stepHTML(t,i,i>0)).join('');
+  const an=el('div','wans','Answer: '+W.ans,box);an.style.display='none';
+  const bb=el('div','btns','',box);const nb=el('button','btn main','Next step',bb),ab=el('button','btn','Show all steps',bb);
+  let n=1;const rows=[...sw.querySelectorAll('.step')];const up=()=>{rows.forEach((r,i)=>r.classList.toggle('hide',i>=n));an.style.display=n>=rows.length?'':'none';nb.style.display=ab.style.display=n>=rows.length?'none':'';};
+  nb.onclick=()=>{n++;up();};ab.onclick=()=>{n=rows.length;up();};up();math(box);wireHow(box);}
+function render(){const q=Q[st.cur],i=st.cur,v=st.ans[i];const done=v!=null;
+  const d=$('dots');d.innerHTML='';Q.forEach((qq,j)=>{if(j>0&&qq.sec!==Q[j-1].sec)el('span','gap','',d);const a=st.ans[j];const b=el('button','dot'+(j===i?' cur':'')+(a!=null?(isOk(qq,a)?' ok':' bad'):''),String(qq.n),d);b.title=qq.n+'. '+qq.sec;b.setAttribute('aria-label','Question '+qq.n);b.onclick=()=>{st.cur=j;save();render();};});
+  const answered=Object.keys(st.ans).length,right=Q.filter((qq,j)=>isOk(qq,st.ans[j])===true).length;$('score').textContent=`${right} right out of ${answered} answered (${Q.length} questions)`;
+  if(i!==last){last=i;pick=null;hintOn=false;watch(q);}
+  $('qnum').innerHTML=`Question ${q.n} of ${Q.length}<span class="qtag">${q.sec}</span>`;
+  const qt=$('qtext');qt.innerHTML=q.q;math(qt);if(i!==refFor){refFor=i;const rf=$('ref');rf.innerHTML='';if(q.ref){const h=el('div','reftitle','The unit circle: find your special angles and their (cos, sin) here',rf);circ(rf,{ref:true,rad:q.ref.rad});}if(q.qplot)plot(rf,q.qplot);}
+  const O=$('opts');O.innerHTML='';if(q.type==='combo'){const box=el('div','combo','',O);const cur=done?v:pick;box.innerHTML=`<span class="ct">${q.tshow} =</span><input class="cn" id="cx" inputmode="numeric" placeholder="?" aria-label="first special angle" ${done?'disabled':''} value="${cur?cur.x:''}"><span>°</span><select id="cop" aria-label="plus or minus" ${done?'disabled':''}><option value="+">+</option><option value="-">−</option></select><input class="cn" id="cy" inputmode="numeric" placeholder="?" aria-label="second special angle" ${done?'disabled':''} value="${cur?cur.y:''}"><span>°</span>`;math(box);const cop=$('cop');cop.value=cur?cur.op:'-';if(!done){const upd=()=>{const x=$('cx').value.trim(),y=$('cy').value.trim();pick=(x!==''&&y!==''&&!isNaN(+x)&&!isNaN(+y))?{x:+x,op:cop.value,y:+y}:null;$('lock').disabled=pick==null;$('locknote').textContent=pick==null?'Type both angles and pick + or −. After you lock it, it cannot be changed.':'Your answer: '+showAns(q,pick)+'. Press Lock in my answer when you are sure.';};['cx','cy'].forEach(id=>$(id).addEventListener('input',upd));cop.addEventListener('change',upd);}}else{q.o.forEach((t,j)=>{const cls=done?(j===q.a?' right':j===v?' wrong':'')+' locked':(pick===j?' sel':'');const b=el('button','opt'+cls,`<span class="lt">${'ABCD'[j]}</span><span>${t}</span>`,O);b.setAttribute('aria-pressed',pick===j||v===j?'true':'false');b.onclick=()=>{if(st.ans[i]!=null)return;pick=j;render();};});math(O);}
+  $('actions').style.display=done?'none':'';$('locknote').style.display=done?'none':'';$('lock').disabled=pick==null;
+  $('locknote').textContent=pick==null?(q.type==='combo'?'Type both angles and pick + or −. After you lock it, it cannot be changed.':'Pick one answer first. After you lock it, it cannot be changed.'):(q.type==='combo'?'Your answer: '+showAns(q,pick):'You picked '+'ABCD'[pick])+'. Press Lock in my answer when you are sure.';
+  const h=$('hint');h.innerHTML='<b>Hint.</b> '+q.h;math(h);h.style.display=hintOn&&!done?'block':'none';$('hintBtn').textContent=hintOn?'Hide the hint':'Show a hint';
+  const ex=$('exp');ex.innerHTML='';if(done){const ok=isOk(q,v);const box=el('div','exp'+(ok?'':' bad'),'',ex);el('div','res',q.type==='combo'?(ok?'Correct! '+showAns(q,v)+' = '+q.target+'°, and both angles are special.':'Not quite: '+whyWrong(q,v)+'. One right answer is '+q.sample+'.'):(ok?'Correct! You picked '+'ABCD'[v]+'.':'Not quite. You picked '+'ABCD'[v]+', the answer is '+'ABCD'[q.a]+'.'),box);el('div','tip','Here is how to solve YOUR question. Press How? on any step.',box);
+    if(q.circle)circ(box,q.circle);if(q.plot)plot(box,q.plot);const sw=el('div','',q.steps.map((t,k)=>stepHTML(t,k,false)).join(''),box);math(box);wireHow(box);}
+  if(!$('results').classList.contains('show'))return;results();}
+function results(){const R=$('results');R.innerHTML='';const right=Q.filter((q,j)=>isOk(q,st.ans[j])===true).length,answered=Object.keys(st.ans).length;
+  el('h2','',`My results: ${right} right out of ${answered} answered`,R).style.cssText='margin:0 0 10px;font-size:22px';
+  const bb=el('div','btns','',R);const cp=el('button','btn','Copy my results',bb);
+  const t=el('table','rtab','<tr><th>#</th><th>Topic</th><th>My answer</th><th>Correct</th><th></th></tr>',R);
+  Q.forEach((q,j)=>{const a=st.ans[j];const tr=el('tr','',`<td>${q.n}</td><td>${q.sec}</td><td>${showAns(q,a)}</td><td>${a!=null?corrText(q):''}</td><td class="r" style="color:var(${a==null?'--muted':isOk(q,a)?'--pos':'--neg'})">${a==null?'':isOk(q,a)?'right':'wrong'}</td>`,t);tr.style.cursor='pointer';tr.onclick=()=>{st.cur=j;save();render();window.scrollTo({top:0});};});
+  cp.onclick=()=>{const wrong=Q.filter((q,j)=>isOk(q,st.ans[j])===false).map(q=>q.n),skip=Q.filter((q,j)=>st.ans[j]==null).map(q=>q.n);const txt=`Trig test practice: ${right} right out of ${answered} answered. Wrong: ${wrong.join(', ')||'none'}. Not answered: ${skip.join(', ')||'none'}. Choices: `+Q.map((q,j)=>q.n+(st.ans[j]!=null?'='+showAns(q,st.ans[j]).replace(/ /g,''):'-')).join(' ');const done=()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy my results',1500);};try{navigator.clipboard.writeText(txt).then(done,()=>{prompt('Copy this:',txt);});}catch(e){prompt('Copy this:',txt);}};}
+$('lock').onclick=()=>{if(pick==null||st.ans[st.cur]!=null)return;st.ans[st.cur]=pick;st.t=st.t||{};st.t[st.cur]=Date.now();pick=null;save();render();};
+$('hintBtn').onclick=()=>{hintOn=!hintOn;render();};
+const go=k=>{st.cur=(st.cur+k+Q.length)%Q.length;save();render();window.scrollTo({top:$('dots').getBoundingClientRect().top+scrollY-20});};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('wrongOnly').onclick=()=>{for(let k=1;k<=Q.length;k++){const j=(st.cur+k)%Q.length;if(isOk(Q[j],st.ans[j])===false){st.cur=j;save();render();return;}}alert('No wrong answers right now.');};
+$('showRes').onclick=()=>{const R=$('results');R.classList.toggle('show');$('showRes').textContent=R.classList.contains('show')?'Hide my results':'My results';if(R.classList.contains('show')){results();R.scrollIntoView({behavior:'smooth'});}};
+$('reset').onclick=()=>{const t=prompt('This clears every saved answer on this device. Type RESET to continue.');if(t==='RESET'){st={cur:0,ans:{}};save();last=-1;refFor=-1;render();}};
+render();
+});
+</script>
+</body>
+</html>
