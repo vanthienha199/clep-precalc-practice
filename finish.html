@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CLEP Final Topics</title>
+<meta name="description" content="Multiple-choice practice for the trig identities test: simplify, verify, sum and difference, quadrant problems, double angle and solving trig equations, each with a worked Watch me example.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+
+:root{
+  --paper:#f3f6fb; --card:#ffffff; --ink:#14213d; --muted:#5b6782; --line:#d9e0ec; --grid:#e6ecf5;
+  --force:#2f5bd3; --disp:#c98a00; --pos:#1f8a5b; --neg:#c8372d; --zero:#7a849a;
+  --ke:#e07a1f; --pe:#2f8f5b; --th:#c8372d; --soft:#eaf0fb;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1626; --card:#172035; --ink:#e7ecf7; --muted:#9aa6c2; --line:#2a3653; --grid:#1f2a43;
+    --force:#7aa0ff; --disp:#f0b93a; --pos:#4cc58c; --neg:#ff6b5e; --zero:#8f9ab3;
+    --ke:#ff9d4d; --pe:#4cc58c; --th:#ff6b5e; --soft:#1d2945;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1626; --card:#172035; --ink:#e7ecf7; --muted:#9aa6c2; --line:#2a3653; --grid:#1f2a43;
+  --force:#7aa0ff; --disp:#f0b93a; --pos:#4cc58c; --neg:#ff6b5e; --zero:#8f9ab3;
+  --ke:#ff9d4d; --pe:#4cc58c; --th:#ff6b5e; --soft:#1d2945;
+  color-scheme: dark;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:16.5px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+a{color:var(--force)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--force);outline-offset:2px;border-radius:6px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top nav{max-width:1100px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.top nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+.top nav a:hover{background:var(--soft);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:0 16px 80px}
+.hero{padding:44px 0 18px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 0 10px;max-width:56ch}
+.formula-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:600;font-size:15px}
+section{padding:34px 0 10px;border-top:1px solid var(--line);margin-top:26px}
+.sec-head{display:flex;gap:14px;align-items:baseline}
+.sec-num{font-weight:800;color:var(--force);font-size:15px;min-width:28px}
+h2{font-size:clamp(23px,3.4vw,31px);line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h3{font-size:18.5px;margin:22px 0 6px}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 14px}
+.prose{max-width:70ch}
+.prose p{margin:8px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.lab{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.lab h4{margin:0 0 4px;font-size:16px}
+.lab .hint{color:var(--muted);font-size:14px;margin:0 0 10px}
+.lab svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
+.ctrl{display:grid;grid-template-columns:118px 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
+.ctrl input[type=range]{width:100%;accent-color:var(--force)}
+.ctrl output{font-weight:700;text-align:right}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--force)}
+.btn.on{background:var(--force);color:#fff;border-color:var(--force)}
+.readout{background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:15px}
+.readout b{font-weight:800}
+.big{font-size:22px;font-weight:800}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.zero{color:var(--zero)}
+.note{border-left:4px solid var(--force);background:var(--card);padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+.trap{border-left-color:var(--neg)}
+.key{border-left-color:var(--pos)}
+.note p{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+.tblwrap{overflow-x:auto}
+.vocab{display:inline-block;font-size:13px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:6px;padding:0 6px;margin-left:4px}
+.bars{display:flex;gap:14px;align-items:flex-end;height:150px;padding:6px 4px 0;border-bottom:2px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bar i{display:block;width:70%;border-radius:8px 8px 0 0;transition:height .08s linear}
+.barlab{display:flex;gap:14px;font-size:13px;color:var(--muted);text-align:center}
+.barlab span{flex:1}
+/* quiz */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);font-size:11.5px;display:grid;place-items:center;cursor:pointer;background:var(--paper);font-weight:700}
+.dot.cur{border-color:var(--force);border-width:2px}
+.dot.ok{background:var(--pos);color:#fff;border-color:var(--pos)}
+.dot.bad{background:var(--neg);color:#fff;border-color:var(--neg)}
+.qtext{font-weight:600;margin:14px 0 10px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt:hover{border-color:var(--force)}
+.opt.right{border-color:var(--pos);background:color-mix(in srgb,var(--pos) 14%,var(--card))}
+.opt.wrong{border-color:var(--neg);background:color-mix(in srgb,var(--neg) 12%,var(--card))}
+.explain{margin-top:12px;display:none}
+.explain.show{display:block}
+.score{font-weight:700}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 0}
+@media (max-width:800px){
+  .hero,.cols{grid-template-columns:1fr}
+  .ctrl{grid-template-columns:96px 1fr 60px}
+}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px 80px}
+.head{padding:28px 0 4px}
+.head h1{font-size:clamp(28px,4.6vw,44px);line-height:1.1;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+.head p{color:var(--muted);margin:0 0 8px;max-width:78ch}
+.secnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.qtop{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.dots{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.dot{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);font-size:12px;font-weight:700;cursor:pointer;padding:0}
+.dot.cur{border-color:var(--force);border-width:2.5px}
+.dot.ok{background:var(--pos);color:#fff;border-color:var(--pos)}
+.dot.bad{background:var(--neg);color:#fff;border-color:var(--neg)}
+.gap{width:8px}
+.score{font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:14px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.col{border-radius:16px;padding:16px}
+.wm{background:color-mix(in oklab,var(--pos) 9%,var(--card));border:1.5px solid color-mix(in oklab,var(--pos) 35%,var(--card))}
+.yt{border:1.5px dashed var(--line);background:var(--card)}
+.lbl{font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:2px}
+.lbl.g{color:var(--pos)}.lbl.b{color:var(--force)}
+.sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.qnum{font-weight:800;color:var(--force);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.qtag{display:inline-block;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:6px;padding:1px 8px;margin-left:6px;letter-spacing:0;text-transform:none}
+.prob{font-size:17.5px;font-weight:600;margin:8px 0 10px;line-height:1.55}
+.key{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 13px;line-height:1.8;font-size:15px;margin-bottom:10px}
+.key b.t{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.easy{font-size:15px;margin:0 0 10px;line-height:1.6}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.word{border:1.5px dashed var(--force);background:var(--card);color:var(--force);border-radius:999px;padding:3px 11px;font-weight:700;cursor:pointer;font-size:13.5px}
+.word.on{background:var(--force);color:#fff;border-style:solid}
+.wdef{display:none;background:var(--card);border-radius:10px;padding:8px 12px;margin-bottom:10px;line-height:1.6;font-size:14.5px}
+.wdef.show{display:block}
+.wprob{font-weight:700;font-size:16.5px;margin:12px 0 6px;padding-top:10px;border-top:1px solid color-mix(in oklab,var(--pos) 30%,var(--card))}
+.step{display:flex;gap:10px;margin:9px 0;align-items:flex-start}
+.step.hide{display:none}
+.sn{flex:0 0 24px;height:24px;border-radius:50%;background:var(--pos);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.step>div{min-width:0;overflow-x:auto}
+.wans{font-weight:800;color:var(--pos);margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:14.5px;transition:border-color .15s ease-out,transform .15s ease-out}
+.btn:hover{border-color:var(--force)}.btn:active{transform:scale(.97)}
+.btn.main{background:var(--force);color:#fff;border-color:var(--force)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;margin:8px 0;cursor:pointer;font-size:16.5px;transition:border-color .15s ease-out,background .15s ease-out}
+.opt:hover{border-color:var(--force)}
+.opt .lt{flex:0 0 28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.opt>span:last-child{min-width:0;overflow-x:auto}
+.opt.sel{border-color:var(--force);background:color-mix(in oklab,var(--force) 10%,var(--card))}
+.opt.sel .lt{background:var(--force);color:#fff;border-color:var(--force)}
+.opt.right{border-color:var(--pos);background:color-mix(in oklab,var(--pos) 14%,var(--card))}
+.opt.right .lt{background:var(--pos);color:#fff;border-color:var(--pos)}
+.opt.wrong{border-color:var(--neg);background:color-mix(in oklab,var(--neg) 14%,var(--card))}
+.opt.wrong .lt{background:var(--neg);color:#fff;border-color:var(--neg)}
+.opt.locked{cursor:default}
+.tip{font-size:13.5px;color:var(--muted)}
+.opt .katex{font-size:1.12em}
+.hint{display:none;border-left:4px solid var(--disp);background:var(--soft);padding:9px 13px;border-radius:0 12px 12px 0;margin-top:8px}
+.exp{border-left:4px solid var(--pos);background:var(--soft);padding:10px 14px;border-radius:0 12px 12px 0;margin-top:12px}
+.exp.bad{border-left-color:var(--neg)}
+.exp .res{font-weight:800;font-size:17px;margin:2px 0 6px}
+.how{border:none;background:none;color:var(--force);font-weight:800;cursor:pointer;padding:0 4px;font-size:13.5px;text-decoration:underline}
+.whybox{display:none;background:color-mix(in oklab,var(--force) 9%,var(--card));border-left:3px solid var(--force);border-radius:0 10px 10px 0;padding:8px 12px;margin-top:6px;font-size:15px;line-height:1.65}
+.whybox.show{display:block}
+.circ{margin:8px 0 4px;background:var(--card);border-radius:12px;padding:6px 6px 8px;border:1px solid var(--line)}
+.circ svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.reftitle{font-weight:800;font-size:14px;margin:4px 0 0;color:var(--ink)}
+.ckey{font-size:14px;line-height:1.6;padding:2px 8px}
+.ckey b{font-weight:800}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.results{display:none}
+.results.show{display:block}
+.rtab{border-collapse:collapse;width:100%;font-size:15px}
+.rtab th,.rtab td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.rtab td.r{font-weight:800}
+.foot{margin-top:28px;color:var(--muted);font-size:13.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.linkbtn{border:none;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13.5px;padding:0}
+.combo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:22px;font-weight:700;margin:10px 0}
+.cn{width:86px;font-size:22px;padding:8px 10px;border:2px solid var(--force);border-radius:10px;background:var(--paper);color:var(--ink);font-weight:800;text-align:center}
+#cop{font-size:22px;padding:6px 10px;border-radius:10px;border:2px solid var(--force);background:var(--paper);color:var(--ink);font-weight:800}
+.cn[disabled],#cop[disabled]{opacity:.85;border-color:var(--line)}
+@media (prefers-reduced-motion: reduce){.btn,.opt{transition:none}}
+@media (max-width:600px){.card{padding:12px}.col{padding:12px}.circ{padding:2px 0 6px}.wrap{padding:0 12px 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>CLEP: Identities, Trig Graphs, Exponents and Models</h1>
+    <p>15 questions on the last CLEP topics: trig identities and double angle, graphs of tan and sec, exponent equations that turn into quadratics, estimating logs, linear models, and geometry with letters. For every question: <b>first read the Watch me example on the left</b> (press <b>Next step</b>, and <b>How?</b> on any step), <b>then answer Your turn on the right</b>.</p>
+    <p><b>You get ONE choice per question</b>, like the real test. Tap an answer, then press <b>Lock in my answer</b>. Your choices are saved on this device.</p>
+    <div class="secnav" id="secnav"></div>
+  </div>
+  <div class="card">
+    <div class="qtop"><div class="dots" id="dots"></div><span class="score" id="score"></span></div>
+    <div class="grid">
+      <div class="col wm" id="wm"></div>
+      <div class="col yt">
+        <div class="lbl b">Your turn</div>
+        <div class="qnum" id="qnum"></div>
+        <div class="prob" id="qtext"></div>
+        <div id="ref"></div>
+        <div id="opts"></div>
+        <div class="btns" id="actions"><button class="btn main" id="lock" disabled>Lock in my answer</button><button class="btn" id="hintBtn">Show a hint</button></div>
+        <div class="tip" id="locknote">Pick one answer first. After you lock it, it cannot be changed.</div>
+        <div class="hint" id="hint"></div>
+        <div id="exp"></div>
+      </div>
+    </div>
+    <div class="navrow"><button class="btn" id="prev">&larr; Previous</button><button class="btn" id="wrongOnly">Next one I got wrong</button><button class="btn" id="next">Next &rarr;</button></div>
+  </div>
+  <div class="card results" id="results"></div>
+  <div class="foot"><button class="btn" id="showRes">My results</button><button class="linkbtn" id="reset">Teacher: clear all saved answers</button></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+const $=id=>document.getElementById(id);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const NS='http://www.w3.org/2000/svg';
+function S(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function el(tag,cls,html,p){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(p)p.appendChild(e);return e;}
+function math(node){if(window.renderMathInElement)renderMathInElement(node,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});}
+const Q=[{"n": 1, "sec": "Trig identities", "tag": "Trig identities", "q": "Which is equal to \\(\\tan^2x-\\sin^2x\\)?", "o": ["\\(\\sin^2x\\,\\cos^2x\\)", "1", "\\(\\tan^2x\\,\\sin^2x\\)", "\\(\\cos^2x\\)"], "a": 2, "h": "Write tan²x as sin²x / cos²x. Then take out sin²x.", "watch": {"prob": "Simplify \\(\\dfrac{1-\\cos^2x}{\\cos^2x}\\)", "steps": [{"t": "Top: \\(1-\\cos^2x=\\sin^2x\\)", "why": "From sin²x + cos²x = 1."}, {"t": "\\(\\frac{\\sin^2x}{\\cos^2x}=\\tan^2x\\)", "why": "sin over cos is tan."}], "ans": "\\(\\tan^2x\\)"}, "steps": [{"t": "\\(\\frac{\\sin^2x}{\\cos^2x}-\\sin^2x=\\sin^2x\\left(\\frac{1}{\\cos^2x}-1\\right)\\)", "why": "Take out sin²x."}, {"t": "\\(\\frac{1}{\\cos^2x}-1=\\frac{1-\\cos^2x}{\\cos^2x}=\\frac{\\sin^2x}{\\cos^2x}=\\tan^2x\\)", "why": "Common bottom, then sin² + cos² = 1."}, {"t": "Answer: \\(\\sin^2x\\cdot\\tan^2x\\)", "why": "Check with x = 45°: 1 − ½ = ½, and 1 · ½ = ½ ✓"}], "key": "<b>Pythagorean:<\/b> \\(\\sin^2x+\\cos^2x=1\\). <b>Tangent:<\/b> \\(\\tan x=\\frac{\\sin x}{\\cos x}\\). <b>Double angle:<\/b> \\(\\sin 2x=2\\sin x\\cos x\\).", "easy": "When stuck, rewrite everything with sin and cos. Then look for \\(\\sin^2+\\cos^2=1\\).", "words": [{"w": "identity", "d": "an equation that is true for every x, like sin²x + cos²x = 1."}, {"w": "double angle", "d": "a formula for an angle that is twice as big, like sin 2x."}], "plot": null, "ref": null, "qplot": null}, {"n": 2, "sec": "Trig identities", "tag": "Trig identities", "q": "For \\(0\\lt x\\lt\\dfrac{\\pi}{2}\\), \\(\\dfrac{\\sin 2x}{2\\sin x}\\) is equal to", "o": ["\\(\\cos x\\)", "\\(\\sin x\\)", "1", "\\(\\tan x\\)"], "a": 0, "h": "Replace sin 2x with 2 sin x cos x.", "watch": {"prob": "Simplify \\(\\dfrac{\\sin 2x}{\\cos x}\\)", "steps": [{"t": "\\(\\sin2x=2\\sin x\\cos x\\)", "why": "Double angle formula."}, {"t": "\\(\\frac{2\\sin x\\cos x}{\\cos x}=2\\sin x\\)", "why": "cos x cancels."}], "ans": "\\(2\\sin x\\)"}, "steps": [{"t": "\\(\\frac{2\\sin x\\cos x}{2\\sin x}\\)", "why": "Double angle on top."}, {"t": "The 2 and the sin x cancel: \\(\\cos x\\)", "why": "Check x = 30°: sin 60° ÷ (2 · ½) = 0.866 = cos 30° ✓"}], "key": "<b>Pythagorean:<\/b> \\(\\sin^2x+\\cos^2x=1\\). <b>Tangent:<\/b> \\(\\tan x=\\frac{\\sin x}{\\cos x}\\). <b>Double angle:<\/b> \\(\\sin 2x=2\\sin x\\cos x\\).", "easy": "When stuck, rewrite everything with sin and cos. Then look for \\(\\sin^2+\\cos^2=1\\).", "words": [{"w": "identity", "d": "an equation that is true for every x, like sin²x + cos²x = 1."}, {"w": "double angle", "d": "a formula for an angle that is twice as big, like sin 2x."}], "plot": null, "ref": null, "qplot": null}, {"n": 3, "sec": "Trig identities", "tag": "Trig identities", "q": "What are ALL solutions of \\(\\sin 2x=\\cos x\\) in \\([0,\\ 2\\pi)\\)?", "o": ["\\(\\dfrac{\\pi}{6},\\ \\dfrac{5\\pi}{6}\\) only", "\\(\\dfrac{\\pi}{2},\\ \\dfrac{3\\pi}{2}\\) only", "\\(\\dfrac{\\pi}{6},\\ \\dfrac{\\pi}{2}\\) only", "\\(\\dfrac{\\pi}{6},\\ \\dfrac{\\pi}{2},\\ \\dfrac{5\\pi}{6},\\ \\dfrac{3\\pi}{2}\\)"], "a": 3, "h": "Write 2 sin x cos x = cos x. Move everything to one side and FACTOR. Never divide by cos x.", "watch": {"prob": "Solve \\(\\sin 2x=\\sin x\\) in \\([0,\\ 2\\pi)\\)", "steps": [{"t": "\\(2\\sin x\\cos x-\\sin x=0\\)", "why": "Double angle, then move everything left."}, {"t": "\\(\\sin x\\,(2\\cos x-1)=0\\)", "why": "Factor out sin x. Do NOT divide by it, you would lose answers."}, {"t": "\\(\\sin x=0\\): \\(0,\\ \\pi\\)", "why": "Where y = 0 on the circle."}, {"t": "\\(\\cos x=\\frac12\\): \\(\\frac{\\pi}{3},\\ \\frac{5\\pi}{3}\\)", "why": "Where x = ½ on the circle."}], "ans": "\\(0,\\ \\frac{\\pi}{3},\\ \\pi,\\ \\frac{5\\pi}{3}\\)"}, "steps": [{"t": "\\(2\\sin x\\cos x-\\cos x=0\\), so \\(\\cos x\\,(2\\sin x-1)=0\\)", "why": "Factor out cos x."}, {"t": "\\(\\cos x=0\\): \\(\\frac{\\pi}{2},\\ \\frac{3\\pi}{2}\\)", "why": "Top and bottom of the circle."}, {"t": "\\(\\sin x=\\frac12\\): \\(\\frac{\\pi}{6},\\ \\frac{5\\pi}{6}\\)", "why": "Where y = ½. Dividing by cos x would lose π/2 and 3π/2."}], "key": "<b>Pythagorean:<\/b> \\(\\sin^2x+\\cos^2x=1\\). <b>Tangent:<\/b> \\(\\tan x=\\frac{\\sin x}{\\cos x}\\). <b>Double angle:<\/b> \\(\\sin 2x=2\\sin x\\cos x\\).", "easy": "When stuck, rewrite everything with sin and cos. Then look for \\(\\sin^2+\\cos^2=1\\).", "words": [{"w": "identity", "d": "an equation that is true for every x, like sin²x + cos²x = 1."}, {"w": "double angle", "d": "a formula for an angle that is twice as big, like sin 2x."}], "plot": null, "ref": {"rad": true}, "qplot": null}, {"n": 4, "sec": "Trig graphs", "tag": "Trig graphs", "q": "Which is a vertical asymptote of \\(y=\\sec x\\)?", "o": ["\\(x=0\\)", "\\(x=\\dfrac{\\pi}{2}\\)", "\\(x=\\pi\\)", "\\(y=1\\)"], "a": 1, "h": "sec x = 1 / cos x. Where is cos x = 0?", "watch": {"prob": "Vertical asymptotes of \\(y=\\csc x\\)", "steps": [{"t": "\\(\\csc x=\\frac{1}{\\sin x}\\)", "why": "Rewrite with sin."}, {"t": "Wall where \\(\\sin x=0\\): \\(x=0,\\ \\pi,\\ 2\\pi,\\ \\dots\\)", "why": "Bottom = 0 makes a wall."}], "ans": "\\(x=0,\\ \\pi,\\ 2\\pi,\\ \\dots\\)", "plot": {"f": "1/sin(x)", "x": [-0.6, 6.9], "y": [-4, 4], "vl": [[0, "x = 0", "--neg"], [3.141592653589793, "x = π", "--neg"], [6.283185307179586, "x = 2π", "--neg"]], "hl": [], "holes": [], "pts": [], "xs": 1.5707963267948966, "ys": 1, "note": "Walls where sin x = 0."}}, "steps": [{"t": "\\(\\sec x=\\frac{1}{\\cos x}\\)", "why": "Rewrite with cos."}, {"t": "\\(\\cos\\frac{\\pi}{2}=0\\), so a wall at \\(x=\\frac{\\pi}{2}\\)", "why": "At x = 0 and x = π, cos is 1 and −1, not 0. y = 1 is not a vertical line."}], "key": "\\(\\sec x=\\frac{1}{\\cos x}\\), \\(\\csc x=\\frac{1}{\\sin x}\\), \\(\\tan x=\\frac{\\sin x}{\\cos x}\\). A wall (vertical asymptote) is where the BOTTOM is 0. Period of \\(\\tan(bx)\\) is \\(\\frac{\\pi}{b}\\).", "easy": "Dividing by 0 is impossible, so the graph shoots up or down there. That is the wall.", "words": [{"w": "period", "d": "how long until the graph repeats itself."}, {"w": "vertical asymptote", "d": "a wall x = a that the graph runs along but never touches."}, {"w": "range", "d": "all the y values the graph reaches."}], "plot": {"f": "1/cos(x)", "x": [-4.8, 4.8], "y": [-4, 4], "vl": [[-1.5707963267948966, "x = −π/2", "--neg"], [1.5707963267948966, "x = π/2", "--neg"]], "hl": [], "holes": [], "pts": [], "xs": 1.5707963267948966, "ys": 1, "note": "Walls at x = ±π/2, where cos x = 0."}, "ref": null, "qplot": null}, {"n": 5, "sec": "Trig graphs", "tag": "Trig graphs", "q": "What is the period of \\(y=\\tan(2x)\\)?", "o": ["\\(\\pi\\)", "\\(\\dfrac{\\pi}{2}\\)", "\\(2\\pi\\)", "\\(\\dfrac{\\pi}{4}\\)"], "a": 1, "h": "The period of tan x is π (not 2π). Divide by the number in front of x.", "watch": {"prob": "Period of \\(y=\\tan\\left(\\dfrac{x}{3}\\right)\\)", "steps": [{"t": "tan repeats every \\(\\pi\\)", "why": "Not 2π like sin and cos."}, {"t": "\\(\\pi\\div\\frac13=3\\pi\\)", "why": "Divide by the number in front of x."}], "ans": "\\(3\\pi\\)"}, "steps": [{"t": "tan repeats every \\(\\pi\\)", "why": "tan is the odd one out: π, not 2π."}, {"t": "\\(\\frac{\\pi}{2}\\)", "why": "π ÷ 2. The 2 squeezes the graph, so it repeats faster."}], "key": "\\(\\sec x=\\frac{1}{\\cos x}\\), \\(\\csc x=\\frac{1}{\\sin x}\\), \\(\\tan x=\\frac{\\sin x}{\\cos x}\\). A wall (vertical asymptote) is where the BOTTOM is 0. Period of \\(\\tan(bx)\\) is \\(\\frac{\\pi}{b}\\).", "easy": "Dividing by 0 is impossible, so the graph shoots up or down there. That is the wall.", "words": [{"w": "period", "d": "how long until the graph repeats itself."}, {"w": "vertical asymptote", "d": "a wall x = a that the graph runs along but never touches."}, {"w": "range", "d": "all the y values the graph reaches."}], "plot": {"f": "tan(2*x)", "x": [-1.6, 3.2], "y": [-4, 4], "vl": [[-0.7853981633974483, "", "--neg"], [0.7853981633974483, "", "--neg"], [2.356194490192345, "", "--neg"]], "hl": [], "holes": [], "pts": [], "xs": 0.7853981633974483, "ys": 1, "note": "One full copy between each pair of walls, π/2 wide."}, "ref": null, "qplot": null}, {"n": 6, "sec": "Trig graphs", "tag": "Trig graphs", "q": "What is the range of \\(y=\\sec x\\)?", "o": ["\\(-1\\le y\\le1\\)", "all real numbers", "\\(y\\ge1\\) only", "\\(y\\le-1\\) or \\(y\\ge1\\)"], "a": 3, "h": "cos x is always between −1 and 1. What happens when you flip a number between −1 and 1?", "watch": {"prob": "Range of \\(y=2\\sec x\\)", "steps": [{"t": "\\(\\sec x\\) is never between −1 and 1", "why": "Flip a small number, get a big one."}, {"t": "Times 2: \\(y\\le-2\\) or \\(y\\ge2\\)", "why": "Stretch everything by 2."}], "ans": "\\(y\\le-2\\) or \\(y\\ge2\\)"}, "steps": [{"t": "cos x is between −1 and 1, so \\(\\frac{1}{\\cos x}\\) is 1 or bigger, or −1 or smaller", "why": "1/0.5 = 2, 1/(−0.5) = −2."}, {"t": "The U shapes never enter the band between −1 and 1", "why": "−1 ≤ y ≤ 1 is the range of cos, not sec."}], "key": "\\(\\sec x=\\frac{1}{\\cos x}\\), \\(\\csc x=\\frac{1}{\\sin x}\\), \\(\\tan x=\\frac{\\sin x}{\\cos x}\\). A wall (vertical asymptote) is where the BOTTOM is 0. Period of \\(\\tan(bx)\\) is \\(\\frac{\\pi}{b}\\).", "easy": "Dividing by 0 is impossible, so the graph shoots up or down there. That is the wall.", "words": [{"w": "period", "d": "how long until the graph repeats itself."}, {"w": "vertical asymptote", "d": "a wall x = a that the graph runs along but never touches."}, {"w": "range", "d": "all the y values the graph reaches."}], "plot": {"f": "1/cos(x)", "x": [-4.8, 4.8], "y": [-4, 4], "vl": [[-1.5707963267948966, "", "--neg"], [1.5707963267948966, "", "--neg"]], "hl": [[1, "y = 1", "--disp"], [-1, "y = −1", "--disp"]], "holes": [], "pts": [], "xs": 1.5707963267948966, "ys": 1, "note": "Nothing between y = −1 and y = 1."}, "ref": null, "qplot": null}, {"n": 7, "sec": "Exponent equations", "tag": "Exponent equations", "q": "Solve \\(e^{2x}-e^x-2=0\\).", "o": ["\\(x=\\ln2\\)", "\\(x=2\\) or \\(x=-1\\)", "\\(x=2\\)", "\\(x=\\ln2\\) or \\(x=-1\\)"], "a": 0, "h": "Let u = eˣ. Then e²ˣ = u².", "watch": {"prob": "Solve \\(e^{2x}-5e^x+6=0\\)", "steps": [{"t": "Let \\(u=e^x\\): \\(u^2-5u+6=0\\)", "why": "e^(2x) is (e^x)²."}, {"t": "\\((u-2)(u-3)=0\\), so \\(u=2\\) or \\(u=3\\)", "why": "Normal factoring."}, {"t": "\\(e^x=2\\) or \\(e^x=3\\): \\(x=\\ln2\\) or \\(x=\\ln3\\)", "why": "Undo with ln."}], "ans": "\\(x=\\ln2\\) or \\(x=\\ln3\\)"}, "steps": [{"t": "\\(u^2-u-2=0\\), \\((u-2)(u+1)=0\\)", "why": "Rename and factor."}, {"t": "\\(e^x=2\\) gives \\(x=\\ln2\\). \\(e^x=-1\\) is impossible", "why": "e to any power is positive. And u = 2 is not x = 2: you must undo with ln."}], "key": "If you see \\(e^{2x}\\) and \\(e^x\\), let \\(u=e^x\\). Then \\(e^{2x}=u^2\\) and you have a normal quadratic. At the end, undo: \\(x=\\ln u\\). And \\(u\\) can NEVER be negative or 0.", "easy": "\\(e^{2x}\\) is just \\((e^x)^2\\). Rename the hard part u, solve the easy quadratic, then rename back.", "words": [{"w": "substitution", "d": "giving a long piece a short name (like u) to make the problem simpler."}], "plot": null, "ref": null, "qplot": null}, {"n": 8, "sec": "Exponent equations", "tag": "Exponent equations", "q": "Solve \\(4^x-3\\cdot2^x-4=0\\).", "o": ["\\(x=4\\)", "\\(x=4\\) or \\(x=-1\\)", "\\(x=2\\)", "\\(x=2\\) or \\(x=0\\)"], "a": 2, "h": "4ˣ = (2ˣ)². Let u = 2ˣ.", "watch": {"prob": "Solve \\(9^x-4\\cdot3^x+3=0\\)", "steps": [{"t": "\\(9^x=(3^x)^2\\). Let \\(u=3^x\\): \\(u^2-4u+3=0\\)", "why": "9 is 3 squared."}, {"t": "\\((u-1)(u-3)=0\\): \\(3^x=1\\) or \\(3^x=3\\)", "why": "Factor."}, {"t": "\\(x=0\\) or \\(x=1\\)", "why": "3⁰ = 1 and 3¹ = 3."}], "ans": "\\(x=0\\) or \\(x=1\\)"}, "steps": [{"t": "\\(u^2-3u-4=0\\), \\((u-4)(u+1)=0\\)", "why": "u = 2ˣ."}, {"t": "\\(2^x=4\\) gives \\(x=2\\). \\(2^x=-1\\) is impossible", "why": "u = 4 is not the answer, x is."}], "key": "If you see \\(e^{2x}\\) and \\(e^x\\), let \\(u=e^x\\). Then \\(e^{2x}=u^2\\) and you have a normal quadratic. At the end, undo: \\(x=\\ln u\\). And \\(u\\) can NEVER be negative or 0.", "easy": "\\(e^{2x}\\) is just \\((e^x)^2\\). Rename the hard part u, solve the easy quadratic, then rename back.", "words": [{"w": "substitution", "d": "giving a long piece a short name (like u) to make the problem simpler."}], "plot": null, "ref": null, "qplot": null}, {"n": 9, "sec": "Estimating logs", "tag": "Estimating logs", "q": "The value of \\(\\log(4{,}500)\\) is between which two whole numbers?", "o": ["3 and 4", "4 and 5", "2 and 3", "0 and 1"], "a": 0, "h": "10³ = 1,000 and 10⁴ = 10,000. Where is 4,500?", "watch": {"prob": "Between which two whole numbers is \\(\\log(250)\\)?", "steps": [{"t": "\\(10^2=100\\) and \\(10^3=1000\\)", "why": "Powers of 10 around 250."}, {"t": "250 is between them, so \\(\\log(250)\\) is between 2 and 3", "why": "Calculator: 2.398."}], "ans": "2 and 3"}, "steps": [{"t": "\\(10^3=1000\\lt4500\\lt10000=10^4\\)", "why": "Find the powers of 10 around it."}, {"t": "So \\(\\log(4500)\\) is between 3 and 4 (it is 3.65)", "why": "4 and 5 counts the digits. 4,500 has 4 digits, but its log is digits − 1 point something."}], "key": "\\(\\log(N)\\) asks: 10 to what power is N? Find the two powers of 10 around N: \\(10^3=1000\\), \\(10^4=10000\\).", "easy": "log is the power of 10. 1,000 has power 3 and 10,000 has power 4, so anything in between has a log between 3 and 4.", "words": [{"w": "log", "d": "the power you put on 10 to get the number. log(100) = 2 because 10² = 100."}], "plot": null, "ref": null, "qplot": null}, {"n": 10, "sec": "Linear models", "tag": "Linear models", "q": "f is linear. \\(f(1)=4\\), \\(f(3)=10\\), \\(f(7)=22\\). What is \\(f(0)\\)?", "o": ["4", "3", "1", "0"], "a": 2, "h": "How much does f go up for each step of 1 in x?", "watch": {"prob": "g is linear: \\(g(2)=7\\), \\(g(4)=11\\), \\(g(6)=15\\). Find \\(g(0)\\)", "steps": [{"t": "From x = 2 to 4, g goes up 4. Slope \\(\\frac{4}{2}=2\\)", "why": "Change in y ÷ change in x."}, {"t": "Walk back from x = 2 to x = 0: \\(7-2\\cdot2=3\\)", "why": "Two steps back, 2 each."}], "ans": "\\(g(0)=3\\)"}, "steps": [{"t": "Slope \\(\\frac{10-4}{3-1}=3\\)", "why": "Up 3 for each step of 1."}, {"t": "\\(f(0)=4-3=1\\)", "why": "One step back from x = 1. So f(x) = 3x + 1. (4 is f(1), and 3 is the slope.)"}], "key": "<b>Slope<\/b> = change in y ÷ change in x. Linear means the slope is the SAME everywhere. <b>y-intercept<\/b> = the value when x = 0. In \\(y=ax+b\\): a is the slope, b is where it crosses the y-axis.", "easy": "Linear means steady: every step of 1 in x adds the same amount to y. Walk the steps backward or forward.", "words": [{"w": "slope", "d": "how much y goes up (or down) when x goes up by 1."}, {"w": "y-intercept", "d": "where the line crosses the y-axis, the value at x = 0."}], "plot": null, "ref": null, "qplot": null}, {"n": 11, "sec": "Linear models", "tag": "Linear models", "q": "The line in the graph is \\(y=ax+b\\). Which must be true?", "o": ["\\(a\\gt0\\) and \\(b\\gt0\\)", "\\(a\\lt0\\) and \\(b\\gt0\\)", "\\(a\\lt0\\) and \\(b\\lt0\\)", "\\(a\\gt0\\) and \\(b\\lt0\\)"], "a": 1, "h": "Does the line go up or down from left to right? Where does it cross the y-axis?", "watch": {"prob": "A line goes UP from left to right and crosses the y-axis BELOW 0. Signs of a and b?", "steps": [{"t": "Goes up: slope \\(a\\gt0\\)", "why": "Uphill = positive slope."}, {"t": "Crosses below 0: \\(b\\lt0\\)", "why": "b is the y-intercept."}], "ans": "\\(a\\gt0\\), \\(b\\lt0\\)", "plot": {"f": "0.8*x-2", "x": [-3, 5], "y": [-4, 3], "vl": [], "hl": [], "holes": [], "pts": [[0, -2, "b = −2"]], "xs": 1, "ys": 1, "note": "Uphill, crosses at −2."}}, "steps": [{"t": "Downhill from left to right: \\(a\\lt0\\)", "why": "Downhill = negative slope."}, {"t": "Crosses the y-axis above 0: \\(b\\gt0\\)", "why": "b is the height at x = 0."}], "key": "<b>Slope<\/b> = change in y ÷ change in x. Linear means the slope is the SAME everywhere. <b>y-intercept<\/b> = the value when x = 0. In \\(y=ax+b\\): a is the slope, b is where it crosses the y-axis.", "easy": "Linear means steady: every step of 1 in x adds the same amount to y. Walk the steps backward or forward.", "words": [{"w": "slope", "d": "how much y goes up (or down) when x goes up by 1."}, {"w": "y-intercept", "d": "where the line crosses the y-axis, the value at x = 0."}], "plot": null, "ref": null, "qplot": {"f": "-0.5*x+3", "x": [-3, 8], "y": [-2, 5], "vl": [], "hl": [], "holes": [], "pts": [], "xs": 1, "ys": 1, "note": ""}}, {"n": 12, "sec": "Linear models", "tag": "Linear models", "q": "A shop sells 120 sandwiches a day at $5 each and 90 a day at $6 each. Sales are linear in price. How many does it sell at $8?", "o": ["60", "150", "0", "30"], "a": 3, "h": "Each $1 more loses how many sales?", "watch": {"prob": "200 sold at $2, 160 sold at $3. Linear. How many at $5?", "steps": [{"t": "Each $1 more: \\(200-160=40\\) fewer", "why": "That is the slope: −40 per dollar."}, {"t": "From $3 to $5 is $2 more: \\(160-2\\cdot40=80\\)", "why": "Two more steps."}], "ans": "80"}, "steps": [{"t": "Each $1 more: 30 fewer sandwiches", "why": "Slope −30."}, {"t": "From $6 to $8 is $2 more: \\(90-2\\cdot30=30\\)", "why": "60 only did one step. 150 went the wrong way."}], "key": "<b>Slope<\/b> = change in y ÷ change in x. Linear means the slope is the SAME everywhere. <b>y-intercept<\/b> = the value when x = 0. In \\(y=ax+b\\): a is the slope, b is where it crosses the y-axis.", "easy": "Linear means steady: every step of 1 in x adds the same amount to y. Walk the steps backward or forward.", "words": [{"w": "slope", "d": "how much y goes up (or down) when x goes up by 1."}, {"w": "y-intercept", "d": "where the line crosses the y-axis, the value at x = 0."}], "plot": null, "ref": null, "qplot": null}, {"n": 13, "sec": "Geometry with letters", "tag": "Geometry with letters", "q": "If \\(0\\lt\\theta\\lt\\dfrac{\\pi}{2}\\) and \\(10\\sin\\theta=z\\), what is \\(\\tan\\theta\\) in terms of z?", "o": ["\\(\\dfrac{\\sqrt{100-z^2}}{z}\\)", "\\(\\dfrac{z}{10}\\)", "\\(\\dfrac{10}{z}\\)", "\\(\\dfrac{z}{\\sqrt{100-z^2}}\\)"], "a": 3, "h": "sin θ = z/10: opposite z, hypotenuse 10. Find the third side.", "watch": {"prob": "If \\(5\\cos\\theta=w\\), find \\(\\sin\\theta\\)", "steps": [{"t": "\\(\\cos\\theta=\\frac{w}{5}\\): adjacent w, hypotenuse 5", "why": "CAH."}, {"t": "Opposite: \\(\\sqrt{25-w^2}\\) (Pythagoras)", "why": "5² = w² + opposite²."}, {"t": "\\(\\sin\\theta=\\frac{\\sqrt{25-w^2}}{5}\\)", "why": "Opposite ÷ hypotenuse."}], "ans": "\\(\\frac{\\sqrt{25-w^2}}{5}\\)"}, "steps": [{"t": "\\(\\sin\\theta=\\frac{z}{10}\\): opposite z, hypotenuse 10, adjacent \\(\\sqrt{100-z^2}\\)", "why": "Draw the triangle."}, {"t": "\\(\\tan\\theta=\\frac{z}{\\sqrt{100-z^2}}\\)", "why": "TOA: opposite ÷ adjacent. The flipped one is cot θ, and z/10 is sin θ."}], "key": "<b>Triangle with letters:<\/b> draw a right triangle, label the two sides you know, find the third with Pythagoras. <b>Sector:<\/b> perimeter \\(2r+r\\theta\\), area \\(\\frac12r^2\\theta\\). <b>Max of<\/b> \\(x(c-kx)\\): the parabola peaks halfway between its zeros.", "easy": "Letters work exactly like numbers. Do the same steps you would do with real numbers.", "words": [{"w": "sector", "d": "a pizza slice: two radii and an arc."}, {"w": "maximum", "d": "the biggest value, the top of the hill."}], "plot": null, "ref": null, "qplot": null}, {"n": 14, "sec": "Geometry with letters", "tag": "Geometry with letters", "q": "A sector (pizza slice) of radius r has perimeter 10: two radii plus the arc. Which gives its area in terms of r?", "o": ["\\(10r-2r^2\\)", "\\(5r-r^2\\)", "\\(5r\\)", "\\(25-r^2\\)"], "a": 1, "h": "Perimeter: 2r + rθ = 10. Solve for θ, then put it in area = ½ r² θ.", "watch": {"prob": "Sector perimeter 8. Area in terms of r?", "steps": [{"t": "\\(2r+r\\theta=8\\), so \\(\\theta=\\frac{8-2r}{r}\\)", "why": "Solve for the angle."}, {"t": "\\(A=\\frac12r^2\\cdot\\frac{8-2r}{r}=\\frac12r(8-2r)\\)", "why": "One r cancels."}, {"t": "\\(A=4r-r^2\\)", "why": "Multiply out."}], "ans": "\\(4r-r^2\\)"}, "steps": [{"t": "\\(\\theta=\\frac{10-2r}{r}\\)", "why": "From 2r + rθ = 10."}, {"t": "\\(A=\\frac12r(10-2r)=5r-r^2\\)", "why": "Forgetting the ½ gives 10r − 2r². Biggest area at r = 2.5: 6.25."}], "key": "<b>Triangle with letters:<\/b> draw a right triangle, label the two sides you know, find the third with Pythagoras. <b>Sector:<\/b> perimeter \\(2r+r\\theta\\), area \\(\\frac12r^2\\theta\\). <b>Max of<\/b> \\(x(c-kx)\\): the parabola peaks halfway between its zeros.", "easy": "Letters work exactly like numbers. Do the same steps you would do with real numbers.", "words": [{"w": "sector", "d": "a pizza slice: two radii and an arc."}, {"w": "maximum", "d": "the biggest value, the top of the hill."}], "plot": {"f": "5*x-x*x", "x": [0, 5], "y": [0, 7], "vl": [], "hl": [], "holes": [], "pts": [[2.5, 6.25, "max (2.5, 6.25)"]], "xs": 1, "ys": 1, "note": "Area for each radius. The top of the hill is the biggest slice."}, "ref": null, "qplot": null}, {"n": 15, "sec": "Geometry with letters", "tag": "Geometry with letters", "q": "A rectangle has one corner at the origin and sides on the x- and y-axes. Its opposite corner is on the line \\(y=6-2x\\) (first quadrant). What is the largest possible area?", "o": ["4.5", "9", "4", "6"], "a": 0, "h": "Corner (x, 6 − 2x). Area = x(6 − 2x). Where is this hill highest?", "watch": {"prob": "Same setup with the line \\(y=4-x\\). Largest area?", "steps": [{"t": "Area \\(A=x(4-x)\\)", "why": "Width x, height 4 − x."}, {"t": "Zeros at 0 and 4, so the top is halfway: \\(x=2\\)", "why": "A parabola peaks in the middle of its zeros."}, {"t": "\\(A=2\\cdot2=4\\)", "why": "Plug in x = 2."}], "ans": "4", "plot": {"f": "x*(4-x)", "x": [0, 4.2], "y": [0, 5], "vl": [], "hl": [], "holes": [], "pts": [[2, 4, "max (2, 4)"]], "xs": 1, "ys": 1, "note": "The area hill peaks at x = 2."}}, "steps": [{"t": "\\(A=x(6-2x)\\), zeros at 0 and 3", "why": "Width x, height 6 − 2x."}, {"t": "Halfway: \\(x=1.5\\), \\(A=1.5\\cdot3=4.5\\)", "why": "9 is the whole triangle under the line. 4 is the area at x = 1, not the biggest."}], "key": "<b>Triangle with letters:<\/b> draw a right triangle, label the two sides you know, find the third with Pythagoras. <b>Sector:<\/b> perimeter \\(2r+r\\theta\\), area \\(\\frac12r^2\\theta\\). <b>Max of<\/b> \\(x(c-kx)\\): the parabola peaks halfway between its zeros.", "easy": "Letters work exactly like numbers. Do the same steps you would do with real numbers.", "words": [{"w": "sector", "d": "a pizza slice: two radii and an arc."}, {"w": "maximum", "d": "the biggest value, the top of the hill."}], "plot": null, "ref": null, "qplot": {"f": "6-2*x", "x": [0, 3.5], "y": [0, 7], "vl": [], "hl": [], "holes": [], "pts": [[1, 4, "one possible corner (1, 4)"]], "xs": 1, "ys": 1, "note": "The corner can slide along this line."}}];
+const SPEC=[30,45,60,90,120,135,150,180,210,225,240,270,300,315,330];
+function tot(v){return v.op==='+'?(+v.x)+(+v.y):(+v.x)-(+v.y);}
+function isOk(q,v){if(v==null)return null;if(q.type==='combo')return SPEC.includes(+v.x)&&SPEC.includes(+v.y)&&tot(v)===q.target;return v===q.a;}
+function showAns(q,v){if(v==null)return 'not yet';if(q.type==='combo')return v.x+'° '+(v.op==='+'?'+':'−')+' '+v.y+'°';return 'ABCD'[v];}
+function corrText(q){return q.type==='combo'?q.sample:'ABCD'[q.a];}
+function whyWrong(q,v){const bad=[v.x,v.y].filter(n=>!SPEC.includes(+n));const m=[];if(bad.length)m.push(bad.join(' and ')+(bad.length>1?' are not special angles':' is not a special angle'));if(tot(v)!==q.target)m.push(v.x+(v.op==='+'?' + ':' − ')+v.y+' = '+tot(v)+', not '+q.target);return m.join('. ');}
+const RADL={0:'0',30:'π/6',45:'π/4',60:'π/3',90:'π/2',120:'2π/3',135:'3π/4',150:'5π/6',180:'π',210:'7π/6',225:'5π/4',240:'4π/3',270:'3π/2',300:'5π/3',315:'7π/4',330:'11π/6'};
+const CO={0:['1','0'],30:['√3/2','1/2'],45:['√2/2','√2/2'],60:['1/2','√3/2'],90:['0','1'],120:['−1/2','√3/2'],135:['−√2/2','√2/2'],150:['−√3/2','1/2'],180:['−1','0'],210:['−√3/2','−1/2'],225:['−√2/2','−√2/2'],240:['−1/2','−√3/2'],270:['0','−1'],300:['1/2','−√3/2'],315:['√2/2','−√2/2'],330:['√3/2','−1/2']};
+const COL={A:'--force',B:'--ke',T:'--neg',S:'--pos'};
+function spread(a,gap){const idx=a.map((v,i)=>i).sort((i,j)=>a[i]-a[j]);const s=idx.map(i=>a[i]);for(let it=0;it<40;it++){let mv=false;for(let j=1;j<s.length;j++){if(s[j]-s[j-1]<gap){const p=(gap-(s[j]-s[j-1]))/2;s[j]+=p;s[j-1]-=p;mv=true;}}if(!mv)break;}const out=[];idx.forEach((i,k)=>out[i]=s[k]);return out;}
+function circ(box,C){
+  if(!C.tri){return fullCirc(box,C);}
+  const W=380,H=300,cx=190,cy=150,r=100,R=d=>d*Math.PI/180;
+  const P=(d,k=1)=>[cx+k*r*Math.cos(R(d)),cy-k*r*Math.sin(R(d))];
+  const wrap=el('div','circ','',box);const s=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'triangle on the unit circle'},wrap);
+  const ink=css('--ink'),mut=css('--muted'),line=css('--line');
+  S('line',{x1:cx-r-22,y1:cy,x2:cx+r+22,y2:cy,stroke:mut,'stroke-width':1.2},s);S('line',{x1:cx,y1:cy-r-22,x2:cx,y2:cy+r+22,stroke:mut,'stroke-width':1.2},s);
+  S('circle',{cx,cy,r,fill:'none',stroke:ink,'stroke-width':2},s);
+  [['I',1,-1],['II',-1,-1],['III',-1,1],['IV',1,1]].forEach(([t,dx,dy])=>{const e=S('text',{x:cx+dx*r*.5,y:cy+dy*r*.5+4,'font-size':12,'font-weight':700,fill:line,'text-anchor':'middle'},s);e.textContent=t;});
+  const halo={stroke:css('--card'),'stroke-width':4,'paint-order':'stroke'};
+  C.tri.forEach(([x,y,rr,k])=>{const c=css(COL[k]);const px=cx+x/rr*r,py=cy-y/rr*r;S('polygon',{points:`${cx},${cy} ${px},${cy} ${px},${py}`,fill:c,'fill-opacity':.16,stroke:c,'stroke-width':2.4},s);S('circle',{cx:px,cy:py,r:4.5,fill:c},s);
+    const t1=S('text',{x:(cx+px)/2,y:cy+(y>0?16:-8),'font-size':13,'font-weight':800,fill:c,'text-anchor':'middle',...halo},s);t1.textContent='x = '+(x<0?'−':'')+Math.abs(x);
+    const t2=S('text',{x:px+(x>0?7:-7),y:(cy+py)/2+4,'font-size':13,'font-weight':800,fill:c,'text-anchor':x>0?'start':'end',...halo},s);t2.textContent='y = '+(y<0?'−':'')+Math.abs(y);
+    const hx=cx+x/rr*r*1.2,hy=cy-y/rr*r*1.2+(y>0?-2:10);const t3=S('text',{x:hx,y:hy,'font-size':13,'font-weight':800,fill:c,'text-anchor':x>0?'start':'end',...halo},s);t3.textContent='r = '+rr;});
+  const k=el('div','ckey',C.note||'',wrap);
+}
+function fullCirc(box,C){
+  const wrap=el('div','circ','',box);
+  let rad=!!C.rad;
+  const draw=()=>{
+    wrap.innerHTML='';
+    const nar=matchMedia('(max-width:600px)').matches;const W=nar?380:460,H=nar?300:330,cx=W/2,cy=H/2,r=nar?100:122,R=d=>d*Math.PI/180;const fi=nar?14.5:13.5,fo=nar?14:13;
+    const P=(d,k=1)=>[cx+k*r*Math.cos(R(d)),cy-k*r*Math.sin(R(d))];
+    const s=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'unit circle with every special angle and its (cos, sin) point'},wrap);
+    const ink=css('--ink'),mut=css('--muted'),line=css('--line'),card=css('--card');
+    const halo={stroke:card,'stroke-width':4,'paint-order':'stroke'};
+    S('line',{x1:cx-r-8,y1:cy,x2:cx+r+8,y2:cy,stroke:mut,'stroke-width':1.2},s);S('line',{x1:cx,y1:cy-r-8,x2:cx,y2:cy+r+8,stroke:mut,'stroke-width':1.2},s);
+    S('circle',{cx,cy,r,fill:'none',stroke:ink,'stroke-width':2},s);
+    [['I','(+, +)',1,-1],['II','(−, +)',-1,-1],['III','(−, −)',-1,1],['IV','(+, −)',1,1]].forEach(([t,sg,dx,dy])=>{const x=cx+dx*r*.3,y=cy+dy*r*.3;const a=S('text',{x,y:y-2,'font-size':13,'font-weight':800,fill:line,'text-anchor':'middle'},s);a.textContent=t;const b=S('text',{x,y:y+12,'font-size':11,'font-weight':700,fill:line,'text-anchor':'middle'},s);b.textContent=sg;});
+    (C.lines||[]).forEach(L=>{const c=css('--disp');if(L.d==='h'){const y=cy-L.k*r;S('line',{x1:cx-r-6,y1:y,x2:cx+r+6,y2:y,stroke:c,'stroke-width':2,'stroke-dasharray':'6 4'},s);}else{const x=cx+L.k*r;S('line',{x1:x,y1:cy-r-6,x2:x,y2:cy+r+6,stroke:c,'stroke-width':2,'stroke-dasharray':'6 4'},s);}});
+    const mark={};(C.hi||[]).forEach(([d,k])=>mark[d]=css(COL[k]));(C.sols||[]).forEach(d=>mark[d]=css('--pos'));
+    if(C.target){const [d,t]=C.target;const [x,y]=P(d);S('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:css('--neg'),'stroke-width':2.5,'stroke-dasharray':'5 4'},s);S('circle',{cx:x,cy:y,r:5.5,fill:css('--neg')},s);
+      if(t){const [lx,ly]=P(d,.52);const e=S('text',{x:lx,y:ly+5,'font-size':14,'font-weight':800,fill:css('--neg'),'text-anchor':'middle',...halo},s);e.textContent=t;}}
+    (C.hi||[]).forEach(([d,k])=>{const c=css(COL[k]);const [x,y]=P(d);S('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:c,'stroke-width':2.5},s);});
+    Object.keys(CO).forEach(ds=>{const d=+ds;const [x,y]=P(d);const c=mark[d];
+      if(c){S('circle',{cx:x,cy:y,r:11,fill:'none',stroke:c,'stroke-width':2.8},s);S('circle',{cx:x,cy:y,r:4.5,fill:c},s);}else S('circle',{cx:x,cy:y,r:3.6,fill:mut},s);
+      const [ix,iy]=P(d,.78);const a=S('text',{x:ix,y:iy+5,'font-size':c?fi+1.5:fi,'font-weight':c?800:700,fill:c||css('--force'),'text-anchor':'middle',...halo},s);a.textContent=rad?RADL[d]:d+'°';
+      const cs=Math.cos(R(d));const [ox,oy]=P(d,1.1);const b=S('text',{x:ox,y:oy+5,'font-size':c?fo+1:fo,'font-weight':c?800:500,fill:c||ink,'text-anchor':cs>.2?'start':cs<-.2?'end':'middle',...halo},s);b.textContent='('+CO[d][0]+', '+CO[d][1]+')';});
+    const rows=[];
+    if(C.hi&&C.hi.length){const two=C.hi.length>1;rows.push('<span class="tip">Circled point = (cos, sin). First number is cos, second is sin.</span>');C.hi.forEach(([d,kk])=>{const xy=CO[d];rows.push(`<span style="color:var(${COL[kk]})"><b>${two?kk+' = ':''}${rad?RADL[d]:d+'°'}</b> → (${xy[0]}, ${xy[1]})</span>`);});}
+    if(C.target&&C.target[1])rows.push(`<span style="color:var(--neg)"><b>want ${C.target[1]}</b> (dashed line)</span>`);
+    (C.lines||[]).forEach(L=>rows.push(`<span style="color:var(--disp)"><b>Dashed line:</b> ${L.t}</span>`));
+    if(C.sols)rows.push(`<span style="color:var(--pos)"><b>Answers on the circle:</b> ${C.sols.map(d=>rad?RADL[d]:d+'°').join(', ')}</span>`);
+    if(C.ref)rows.push('<span class="tip">Every point is <b>(cos, sin)</b>: first number is cos, second is sin. Signs in each quadrant are in grey.</span>');
+    if(C.note)rows.push(C.note);
+    const k=el('div','ckey',rows.join('<br>'),wrap);
+    const bb=el('div','btns','',wrap);bb.style.cssText='margin:4px 8px 2px;justify-content:center';const tg=el('button','btn',rad?'Show degrees':'Show radians',bb);tg.onclick=()=>{rad=!rad;draw();};
+  };
+  draw();
+}
+
+function plot(box,G){
+  const wrap=el('div','circ','',box);const W=480,H=280,L=40,Rr=16,T=16,Bm=30;const [x0,x1]=G.x,[y0,y1]=G.y;
+  const X=x=>L+(x-x0)/(x1-x0)*(W-L-Rr),Y=y=>T+(y1-y)/(y1-y0)*(H-T-Bm);
+  const s=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'graph'},wrap);const mut=css('--muted'),grid=css('--line'),halo={stroke:css('--card'),'stroke-width':4,'paint-order':'stroke'};
+  let fn;try{fn=new Function('x','with(Math){return ('+G.f+');}');}catch(e){fn=()=>NaN;}
+  for(let v=Math.ceil(x0/G.xs)*G.xs;v<=x1+1e-9;v+=G.xs){S('line',{x1:X(v),x2:X(v),y1:T,y2:H-Bm,stroke:grid,'stroke-width':.6},s);if(Math.abs(v)>1e-9){const t=S('text',{x:X(v),y:Math.min(H-Bm+16,Math.max(T+12,Y(0)+16)),'font-size':11,fill:mut,'text-anchor':'middle'},s);t.textContent=Math.round(v*100)/100;}}
+  for(let v=Math.ceil(y0/G.ys)*G.ys;v<=y1+1e-9;v+=G.ys){S('line',{x1:L,x2:W-Rr,y1:Y(v),y2:Y(v),stroke:grid,'stroke-width':.6},s);if(Math.abs(v)>1e-9){const t=S('text',{x:Math.max(L-4,Math.min(W-Rr-4,X(0)-4)),y:Y(v)+4,'font-size':11,fill:mut,'text-anchor':'end'},s);t.textContent=Math.round(v*100)/100;}}
+  if(y0<=0&&y1>=0)S('line',{x1:L,x2:W-Rr,y1:Y(0),y2:Y(0),stroke:mut,'stroke-width':1.4},s);if(x0<=0&&x1>=0)S('line',{x1:X(0),x2:X(0),y1:T,y2:H-Bm,stroke:mut,'stroke-width':1.4},s);
+  (G.hl||[]).forEach(([v,lab,c])=>{const col=css(c||'--disp');S('line',{x1:L,x2:W-Rr,y1:Y(v),y2:Y(v),stroke:col,'stroke-width':2,'stroke-dasharray':'7 5'},s);const t=S('text',{x:L+6,y:Y(v)-6,'font-size':12.5,'font-weight':800,fill:col,...halo},s);t.textContent=lab;});
+  (G.vl||[]).forEach(([v,lab,c])=>{const col=css(c||'--neg');S('line',{x1:X(v),x2:X(v),y1:T,y2:H-Bm,stroke:col,'stroke-width':2,'stroke-dasharray':'6 5'},s);const right=X(v)<W-120;const t=S('text',{x:right?X(v)+5:X(v)-5,y:T+14,'font-size':12.5,'font-weight':800,fill:col,'text-anchor':right?'start':'end',...halo},s);t.textContent=lab;});
+  let d='',pen=false,py=null;for(let i=0;i<=800;i++){const x=x0+(x1-x0)*i/800;let y;try{y=fn(x);}catch(e){y=NaN;}if(!isFinite(y)||y<y0||y>y1||(py!==null&&Math.abs(y-py)>(y1-y0)*.5)){pen=false;py=isFinite(y)?y:null;continue;}d+=(pen?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1)+' ';pen=true;py=y;}
+  S('path',{d,fill:'none',stroke:css('--force'),'stroke-width':3},s);
+  (G.holes||[]).forEach(([hx,hy,t])=>{S('circle',{cx:X(hx),cy:Y(hy),r:6,fill:css('--card'),stroke:css('--force'),'stroke-width':2.5},s);const e=S('text',{x:X(hx)+10,y:Y(hy)+16,'font-size':12.5,'font-weight':800,fill:css('--ink'),...halo},s);e.textContent=t;});
+  (G.pts||[]).forEach(([px,py2,t])=>{S('circle',{cx:X(px),cy:Y(py2),r:5,fill:css('--pos'),stroke:css('--card'),'stroke-width':2},s);const e=S('text',{x:X(px)+8,y:Y(py2)-8,'font-size':12.5,'font-weight':800,fill:css('--pos'),...halo},s);e.textContent=t;});
+  if(G.note)el('div','ckey','<span class="tip">'+G.note+'</span>',wrap);
+}
+function stepHTML(t,i,hide){return `<div class="step${hide?' hide':''}"><span class="sn">${i+1}</span><div>${t.t}${t.why?' <button class="how">How?</button><div class="whybox">'+t.why+'</div>':''}</div></div>`;}
+function wireHow(root){root.querySelectorAll('.how').forEach(b=>{b.onclick=e=>{e.stopPropagation();const w=b.nextElementSibling;w.classList.toggle('show');b.textContent=w.classList.contains('show')?'Hide':'How?';};});}
+const KEY='clep-finish-lesson-v1';let st={cur:0,ans:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x.cur==='number'&&x.ans)st=x;}catch(e){}
+if(!(st.cur>=0&&st.cur<Q.length))st.cur=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+let pick=null,hintOn=false,last=-1,refFor=-1;
+const secs=[...new Set(Q.map(q=>q.sec))];
+secs.forEach(sc=>{const b=el('button','btn',sc,$('secnav'));b.onclick=()=>{st.cur=Q.findIndex(q=>q.sec===sc);save();render();};});
+function watch(q){const W=q.watch,box=$('wm');box.innerHTML='';
+  el('div','lbl g','Watch me',box);el('div','sub','A similar problem, solved step by step. Read this first.',box);
+  const k=el('div','key','<b class="t">Formula to remember</b>'+q.key,box);
+  el('div','easy','<b>The easy way:</b> '+q.easy,box);
+  if(q.words&&q.words.length){const ws=el('div','words','',box);const def=el('div','wdef','',box);q.words.forEach(w=>{const b=el('button','word',w.w,ws);b.onclick=()=>{const on=b.classList.contains('on');ws.querySelectorAll('.word').forEach(x=>x.classList.remove('on'));if(on){def.classList.remove('show');return;}b.classList.add('on');def.innerHTML='<b>'+w.w+':</b> '+w.d;def.classList.add('show');math(def);};});}
+  el('div','wprob',W.prob,box);
+  if(W.circle)circ(box,W.circle);if(W.plot)plot(box,W.plot);
+  const sw=el('div','','',box);sw.innerHTML=W.steps.map((t,i)=>stepHTML(t,i,i>0)).join('');
+  const an=el('div','wans','Answer: '+W.ans,box);an.style.display='none';
+  const bb=el('div','btns','',box);const nb=el('button','btn main','Next step',bb),ab=el('button','btn','Show all steps',bb);
+  let n=1;const rows=[...sw.querySelectorAll('.step')];const up=()=>{rows.forEach((r,i)=>r.classList.toggle('hide',i>=n));an.style.display=n>=rows.length?'':'none';nb.style.display=ab.style.display=n>=rows.length?'none':'';};
+  nb.onclick=()=>{n++;up();};ab.onclick=()=>{n=rows.length;up();};up();math(box);wireHow(box);}
+function render(){const q=Q[st.cur],i=st.cur,v=st.ans[i];const done=v!=null;
+  const d=$('dots');d.innerHTML='';Q.forEach((qq,j)=>{if(j>0&&qq.sec!==Q[j-1].sec)el('span','gap','',d);const a=st.ans[j];const b=el('button','dot'+(j===i?' cur':'')+(a!=null?(isOk(qq,a)?' ok':' bad'):''),String(qq.n),d);b.title=qq.n+'. '+qq.sec;b.setAttribute('aria-label','Question '+qq.n);b.onclick=()=>{st.cur=j;save();render();};});
+  const answered=Object.keys(st.ans).length,right=Q.filter((qq,j)=>isOk(qq,st.ans[j])===true).length;$('score').textContent=`${right} right out of ${answered} answered (${Q.length} questions)`;
+  if(i!==last){last=i;pick=null;hintOn=false;watch(q);}
+  $('qnum').innerHTML=`Question ${q.n} of ${Q.length}<span class="qtag">${q.sec}</span>`;
+  const qt=$('qtext');qt.innerHTML=q.q;math(qt);if(i!==refFor){refFor=i;const rf=$('ref');rf.innerHTML='';if(q.ref){const h=el('div','reftitle','The unit circle: find your special angles and their (cos, sin) here',rf);circ(rf,{ref:true,rad:q.ref.rad});}if(q.qplot)plot(rf,q.qplot);}
+  const O=$('opts');O.innerHTML='';if(q.type==='combo'){const box=el('div','combo','',O);const cur=done?v:pick;box.innerHTML=`<span class="ct">${q.tshow} =</span><input class="cn" id="cx" inputmode="numeric" placeholder="?" aria-label="first special angle" ${done?'disabled':''} value="${cur?cur.x:''}"><span>°</span><select id="cop" aria-label="plus or minus" ${done?'disabled':''}><option value="+">+</option><option value="-">−</option></select><input class="cn" id="cy" inputmode="numeric" placeholder="?" aria-label="second special angle" ${done?'disabled':''} value="${cur?cur.y:''}"><span>°</span>`;math(box);const cop=$('cop');cop.value=cur?cur.op:'-';if(!done){const upd=()=>{const x=$('cx').value.trim(),y=$('cy').value.trim();pick=(x!==''&&y!==''&&!isNaN(+x)&&!isNaN(+y))?{x:+x,op:cop.value,y:+y}:null;$('lock').disabled=pick==null;$('locknote').textContent=pick==null?'Type both angles and pick + or −. After you lock it, it cannot be changed.':'Your answer: '+showAns(q,pick)+'. Press Lock in my answer when you are sure.';};['cx','cy'].forEach(id=>$(id).addEventListener('input',upd));cop.addEventListener('change',upd);}}else{q.o.forEach((t,j)=>{const cls=done?(j===q.a?' right':j===v?' wrong':'')+' locked':(pick===j?' sel':'');const b=el('button','opt'+cls,`<span class="lt">${'ABCD'[j]}</span><span>${t}</span>`,O);b.setAttribute('aria-pressed',pick===j||v===j?'true':'false');b.onclick=()=>{if(st.ans[i]!=null)return;pick=j;render();};});math(O);}
+  $('actions').style.display=done?'none':'';$('locknote').style.display=done?'none':'';$('lock').disabled=pick==null;
+  $('locknote').textContent=pick==null?(q.type==='combo'?'Type both angles and pick + or −. After you lock it, it cannot be changed.':'Pick one answer first. After you lock it, it cannot be changed.'):(q.type==='combo'?'Your answer: '+showAns(q,pick):'You picked '+'ABCD'[pick])+'. Press Lock in my answer when you are sure.';
+  const h=$('hint');h.innerHTML='<b>Hint.</b> '+q.h;math(h);h.style.display=hintOn&&!done?'block':'none';$('hintBtn').textContent=hintOn?'Hide the hint':'Show a hint';
+  const ex=$('exp');ex.innerHTML='';if(done){const ok=isOk(q,v);const box=el('div','exp'+(ok?'':' bad'),'',ex);el('div','res',q.type==='combo'?(ok?'Correct! '+showAns(q,v)+' = '+q.target+'°, and both angles are special.':'Not quite: '+whyWrong(q,v)+'. One right answer is '+q.sample+'.'):(ok?'Correct! You picked '+'ABCD'[v]+'.':'Not quite. You picked '+'ABCD'[v]+', the answer is '+'ABCD'[q.a]+'.'),box);el('div','tip','Here is how to solve YOUR question. Press How? on any step.',box);
+    if(q.circle)circ(box,q.circle);if(q.plot)plot(box,q.plot);const sw=el('div','',q.steps.map((t,k)=>stepHTML(t,k,false)).join(''),box);math(box);wireHow(box);}
+  if(!$('results').classList.contains('show'))return;results();}
+function results(){const R=$('results');R.innerHTML='';const right=Q.filter((q,j)=>isOk(q,st.ans[j])===true).length,answered=Object.keys(st.ans).length;
+  el('h2','',`My results: ${right} right out of ${answered} answered`,R).style.cssText='margin:0 0 10px;font-size:22px';
+  const bb=el('div','btns','',R);const cp=el('button','btn','Copy my results',bb);
+  const t=el('table','rtab','<tr><th>#</th><th>Topic</th><th>My answer</th><th>Correct</th><th></th></tr>',R);
+  Q.forEach((q,j)=>{const a=st.ans[j];const tr=el('tr','',`<td>${q.n}</td><td>${q.sec}</td><td>${showAns(q,a)}</td><td>${a!=null?corrText(q):''}</td><td class="r" style="color:var(${a==null?'--muted':isOk(q,a)?'--pos':'--neg'})">${a==null?'':isOk(q,a)?'right':'wrong'}</td>`,t);tr.style.cursor='pointer';tr.onclick=()=>{st.cur=j;save();render();window.scrollTo({top:0});};});
+  cp.onclick=()=>{const wrong=Q.filter((q,j)=>isOk(q,st.ans[j])===false).map(q=>q.n),skip=Q.filter((q,j)=>st.ans[j]==null).map(q=>q.n);const txt=`Trig test practice: ${right} right out of ${answered} answered. Wrong: ${wrong.join(', ')||'none'}. Not answered: ${skip.join(', ')||'none'}. Choices: `+Q.map((q,j)=>q.n+(st.ans[j]!=null?'='+showAns(q,st.ans[j]).replace(/ /g,''):'-')).join(' ');const done=()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy my results',1500);};try{navigator.clipboard.writeText(txt).then(done,()=>{prompt('Copy this:',txt);});}catch(e){prompt('Copy this:',txt);}};}
+$('lock').onclick=()=>{if(pick==null||st.ans[st.cur]!=null)return;st.ans[st.cur]=pick;st.t=st.t||{};st.t[st.cur]=Date.now();pick=null;save();render();};
+$('hintBtn').onclick=()=>{hintOn=!hintOn;render();};
+const go=k=>{st.cur=(st.cur+k+Q.length)%Q.length;save();render();window.scrollTo({top:$('dots').getBoundingClientRect().top+scrollY-20});};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('wrongOnly').onclick=()=>{for(let k=1;k<=Q.length;k++){const j=(st.cur+k)%Q.length;if(isOk(Q[j],st.ans[j])===false){st.cur=j;save();render();return;}}alert('No wrong answers right now.');};
+$('showRes').onclick=()=>{const R=$('results');R.classList.toggle('show');$('showRes').textContent=R.classList.contains('show')?'Hide my results':'My results';if(R.classList.contains('show')){results();R.scrollIntoView({behavior:'smooth'});}};
+$('reset').onclick=()=>{const t=prompt('This clears every saved answer on this device. Type RESET to continue.');if(t==='RESET'){st={cur:0,ans:{}};save();last=-1;refFor=-1;render();}};
+render();
+});
+</script>
+</body>
+</html>
