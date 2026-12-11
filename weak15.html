@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CLEP Precalculus: Fix My Weak Spots</title>
+<meta name="description" content="Multiple-choice practice for the trig identities test: simplify, verify, sum and difference, quadrant problems, double angle and solving trig equations, each with a worked Watch me example.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+
+:root{
+  --paper:#f3f6fb; --card:#ffffff; --ink:#14213d; --muted:#5b6782; --line:#d9e0ec; --grid:#e6ecf5;
+  --force:#2f5bd3; --disp:#c98a00; --pos:#1f8a5b; --neg:#c8372d; --zero:#7a849a;
+  --ke:#e07a1f; --pe:#2f8f5b; --th:#c8372d; --soft:#eaf0fb;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1626; --card:#172035; --ink:#e7ecf7; --muted:#9aa6c2; --line:#2a3653; --grid:#1f2a43;
+    --force:#7aa0ff; --disp:#f0b93a; --pos:#4cc58c; --neg:#ff6b5e; --zero:#8f9ab3;
+    --ke:#ff9d4d; --pe:#4cc58c; --th:#ff6b5e; --soft:#1d2945;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1626; --card:#172035; --ink:#e7ecf7; --muted:#9aa6c2; --line:#2a3653; --grid:#1f2a43;
+  --force:#7aa0ff; --disp:#f0b93a; --pos:#4cc58c; --neg:#ff6b5e; --zero:#8f9ab3;
+  --ke:#ff9d4d; --pe:#4cc58c; --th:#ff6b5e; --soft:#1d2945;
+  color-scheme: dark;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:16.5px;line-height:1.65}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+a{color:var(--force)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--force);outline-offset:2px;border-radius:6px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top nav{max-width:1100px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+.top nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+.top nav a:hover{background:var(--soft);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:0 16px 80px}
+.hero{padding:44px 0 18px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:0 0 10px;max-width:56ch}
+.formula-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:600;font-size:15px}
+section{padding:34px 0 10px;border-top:1px solid var(--line);margin-top:26px}
+.sec-head{display:flex;gap:14px;align-items:baseline}
+.sec-num{font-weight:800;color:var(--force);font-size:15px;min-width:28px}
+h2{font-size:clamp(23px,3.4vw,31px);line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h3{font-size:18.5px;margin:22px 0 6px}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 14px}
+.prose{max-width:70ch}
+.prose p{margin:8px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.lab{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.lab h4{margin:0 0 4px;font-size:16px}
+.lab .hint{color:var(--muted);font-size:14px;margin:0 0 10px}
+.lab svg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
+.ctrl{display:grid;grid-template-columns:118px 1fr 70px;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
+.ctrl input[type=range]{width:100%;accent-color:var(--force)}
+.ctrl output{font-weight:700;text-align:right}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--force)}
+.btn.on{background:var(--force);color:#fff;border-color:var(--force)}
+.readout{background:var(--soft);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:15px}
+.readout b{font-weight:800}
+.big{font-size:22px;font-weight:800}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.zero{color:var(--zero)}
+.note{border-left:4px solid var(--force);background:var(--card);padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+.trap{border-left-color:var(--neg)}
+.key{border-left-color:var(--pos)}
+.note p{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13.5px}
+.tblwrap{overflow-x:auto}
+.vocab{display:inline-block;font-size:13px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:6px;padding:0 6px;margin-left:4px}
+.bars{display:flex;gap:14px;align-items:flex-end;height:150px;padding:6px 4px 0;border-bottom:2px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bar i{display:block;width:70%;border-radius:8px 8px 0 0;transition:height .08s linear}
+.barlab{display:flex;gap:14px;font-size:13px;color:var(--muted);text-align:center}
+.barlab span{flex:1}
+/* quiz */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);font-size:11.5px;display:grid;place-items:center;cursor:pointer;background:var(--paper);font-weight:700}
+.dot.cur{border-color:var(--force);border-width:2px}
+.dot.ok{background:var(--pos);color:#fff;border-color:var(--pos)}
+.dot.bad{background:var(--neg);color:#fff;border-color:var(--neg)}
+.qtext{font-weight:600;margin:14px 0 10px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.opt:hover{border-color:var(--force)}
+.opt.right{border-color:var(--pos);background:color-mix(in srgb,var(--pos) 14%,var(--card))}
+.opt.wrong{border-color:var(--neg);background:color-mix(in srgb,var(--neg) 12%,var(--card))}
+.explain{margin-top:12px;display:none}
+.explain.show{display:block}
+.score{font-weight:700}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 0}
+@media (max-width:800px){
+  .hero,.cols{grid-template-columns:1fr}
+  .ctrl{grid-template-columns:96px 1fr 60px}
+}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px 80px}
+.head{padding:28px 0 4px}
+.head h1{font-size:clamp(28px,4.6vw,44px);line-height:1.1;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+.head p{color:var(--muted);margin:0 0 8px;max-width:78ch}
+.secnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.qtop{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.dots{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.dot{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);font-size:12px;font-weight:700;cursor:pointer;padding:0}
+.dot.cur{border-color:var(--force);border-width:2.5px}
+.dot.ok{background:var(--pos);color:#fff;border-color:var(--pos)}
+.dot.bad{background:var(--neg);color:#fff;border-color:var(--neg)}
+.gap{width:8px}
+.score{font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:14px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.col{border-radius:16px;padding:16px}
+.wm{background:color-mix(in oklab,var(--pos) 9%,var(--card));border:1.5px solid color-mix(in oklab,var(--pos) 35%,var(--card))}
+.yt{border:1.5px dashed var(--line);background:var(--card)}
+.lbl{font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:2px}
+.lbl.g{color:var(--pos)}.lbl.b{color:var(--force)}
+.sub{color:var(--muted);font-size:14px;margin:0 0 10px}
+.qnum{font-weight:800;color:var(--force);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.qtag{display:inline-block;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:6px;padding:1px 8px;margin-left:6px;letter-spacing:0;text-transform:none}
+.prob{font-size:17.5px;font-weight:600;margin:8px 0 10px;line-height:1.55}
+.key{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 13px;line-height:1.8;font-size:15px;margin-bottom:10px}
+.key b.t{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.easy{font-size:15px;margin:0 0 10px;line-height:1.6}
+.words{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.word{border:1.5px dashed var(--force);background:var(--card);color:var(--force);border-radius:999px;padding:3px 11px;font-weight:700;cursor:pointer;font-size:13.5px}
+.word.on{background:var(--force);color:#fff;border-style:solid}
+.wdef{display:none;background:var(--card);border-radius:10px;padding:8px 12px;margin-bottom:10px;line-height:1.6;font-size:14.5px}
+.wdef.show{display:block}
+.wprob{font-weight:700;font-size:16.5px;margin:12px 0 6px;padding-top:10px;border-top:1px solid color-mix(in oklab,var(--pos) 30%,var(--card))}
+.step{display:flex;gap:10px;margin:9px 0;align-items:flex-start}
+.step.hide{display:none}
+.sn{flex:0 0 24px;height:24px;border-radius:50%;background:var(--pos);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.step>div{min-width:0;overflow-x:auto}
+.wans{font-weight:800;color:var(--pos);margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:14.5px;transition:border-color .15s ease-out,transform .15s ease-out}
+.btn:hover{border-color:var(--force)}.btn:active{transform:scale(.97)}
+.btn.main{background:var(--force);color:#fff;border-color:var(--force)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;margin:8px 0;cursor:pointer;font-size:16.5px;transition:border-color .15s ease-out,background .15s ease-out}
+.opt:hover{border-color:var(--force)}
+.opt .lt{flex:0 0 28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.opt>span:last-child{min-width:0;overflow-x:auto}
+.opt.sel{border-color:var(--force);background:color-mix(in oklab,var(--force) 10%,var(--card))}
+.opt.sel .lt{background:var(--force);color:#fff;border-color:var(--force)}
+.opt.right{border-color:var(--pos);background:color-mix(in oklab,var(--pos) 14%,var(--card))}
+.opt.right .lt{background:var(--pos);color:#fff;border-color:var(--pos)}
+.opt.wrong{border-color:var(--neg);background:color-mix(in oklab,var(--neg) 14%,var(--card))}
+.opt.wrong .lt{background:var(--neg);color:#fff;border-color:var(--neg)}
+.opt.locked{cursor:default}
+.tip{font-size:13.5px;color:var(--muted)}
+.opt .katex{font-size:1.12em}
+.hint{display:none;border-left:4px solid var(--disp);background:var(--soft);padding:9px 13px;border-radius:0 12px 12px 0;margin-top:8px}
+.exp{border-left:4px solid var(--pos);background:var(--soft);padding:10px 14px;border-radius:0 12px 12px 0;margin-top:12px}
+.exp.bad{border-left-color:var(--neg)}
+.exp .res{font-weight:800;font-size:17px;margin:2px 0 6px}
+.how{border:none;background:none;color:var(--force);font-weight:800;cursor:pointer;padding:0 4px;font-size:13.5px;text-decoration:underline}
+.whybox{display:none;background:color-mix(in oklab,var(--force) 9%,var(--card));border-left:3px solid var(--force);border-radius:0 10px 10px 0;padding:8px 12px;margin-top:6px;font-size:15px;line-height:1.65}
+.whybox.show{display:block}
+.circ{margin:8px 0 4px;background:var(--card);border-radius:12px;padding:6px 6px 8px;border:1px solid var(--line)}
+.circ svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+.reftitle{font-weight:800;font-size:14px;margin:4px 0 0;color:var(--ink)}
+.ckey{font-size:14px;line-height:1.6;padding:2px 8px}
+.ckey b{font-weight:800}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.results{display:none}
+.results.show{display:block}
+.rtab{border-collapse:collapse;width:100%;font-size:15px}
+.rtab th,.rtab td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.rtab td.r{font-weight:800}
+.foot{margin-top:28px;color:var(--muted);font-size:13.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.linkbtn{border:none;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13.5px;padding:0}
+.combo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:22px;font-weight:700;margin:10px 0}
+.cn{width:86px;font-size:22px;padding:8px 10px;border:2px solid var(--force);border-radius:10px;background:var(--paper);color:var(--ink);font-weight:800;text-align:center}
+#cop{font-size:22px;padding:6px 10px;border-radius:10px;border:2px solid var(--force);background:var(--paper);color:var(--ink);font-weight:800}
+.cn[disabled],#cop[disabled]{opacity:.85;border-color:var(--line)}
+@media (prefers-reduced-motion: reduce){.btn,.opt{transition:none}}
+@media (max-width:600px){.card{padding:12px}.col{padding:12px}.circ{padding:2px 0 6px}.wrap{padding:0 12px 60px}}
+.kid{background:var(--card);border:1.5px solid color-mix(in oklab,var(--ke) 45%,var(--card));border-left:5px solid var(--ke);border-radius:12px;padding:10px 14px;margin:6px 0 12px;font-size:15.5px;line-height:1.6}
+.kid b:first-child{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ke);margin-bottom:3px}
+.labbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.ltip{font-size:14px;color:var(--muted);margin:2px 0 6px}
+.labsvg{width:100%;max-width:420px;display:block;margin:4px auto;background:var(--paper);border-radius:10px}
+.labsvg text{font-family:inherit}
+.lread{font-size:14.5px;line-height:1.65;margin:6px 2px;min-height:1.6em}
+.lrow{display:grid;grid-template-columns:minmax(110px,auto) 1fr 54px;gap:10px;align-items:center;margin:5px 0;font-size:14px}
+.lrow input{width:100%;accent-color:var(--force)}.lrow .lv{text-align:right;font-variant-numeric:tabular-nums}
+.mach{font-size:15px}.mrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.mlab{font-weight:800;min-width:120px;color:var(--force)}.mbox{border:2px solid var(--ink);border-radius:8px;padding:2px 10px;font-weight:800;background:var(--paper);font-variant-numeric:tabular-nums}
+.mbox.in{border-color:var(--force);color:var(--force)}.marrow{color:var(--muted);font-size:13.5px}.marrow i{color:var(--ke);font-style:normal;font-weight:700}
+.mnote{font-size:14px;color:var(--muted);margin-top:4px}
+.exl{display:inline-block;background:var(--pos);color:#fff;border-radius:6px;padding:0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-right:8px;vertical-align:2px}
+.calc{display:block;font-size:15px;font-weight:800;letter-spacing:.02em;border-radius:10px;padding:8px 12px;margin:2px 0 10px;border:2px solid}
+.calc.yes{color:var(--pos);background:color-mix(in oklab,var(--pos) 10%,var(--card));border-color:var(--pos)}
+.calc.no{color:var(--neg);background:color-mix(in oklab,var(--neg) 9%,var(--card));border-color:var(--neg)}
+.calcs{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:0 8px;margin-right:8px;vertical-align:2px;border:1.5px solid}
+.calcs.yes{color:var(--pos);border-color:var(--pos)}.calcs.no{color:var(--neg);border-color:var(--neg)}
+.say{font-size:15.5px;line-height:1.55}.sm{margin-top:4px;font-size:16.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>Fix My Weak Spots: 15 Questions</h1>
+    <p>15 new questions on the topics missed in the mock exam: Law of Cosines, odd and even functions, piecewise functions, quadratic inequalities, circles, exponential equations, ranges of sine and cosine, inverse functions, graph transformations, end behavior and log domains. <b>Every question has a story, a lab and a Watch me example on the left.</b> Answer, then lock. After you lock, the steps for YOUR question open.</p>
+    <p><b>You get ONE choice per question</b>, like the real test. Tap an answer, then press <b>Lock in my answer</b>. Your choices are saved on this device.</p>
+    <div class="secnav" id="secnav"></div>
+  </div>
+  <div class="card">
+    <div class="qtop"><div class="dots" id="dots"></div><span class="score" id="score"></span></div>
+    <div class="grid">
+      <div class="col wm" id="wm"></div>
+      <div class="col yt">
+        <div class="lbl b">Your turn</div>
+        <div class="qnum" id="qnum"></div>
+        <div class="prob" id="qtext"></div>
+        <div id="ref"></div>
+        <div id="opts"></div>
+        <div class="btns" id="actions"><button class="btn main" id="lock" disabled>Lock in my answer</button><button class="btn" id="hintBtn">Show a hint</button></div>
+        <div class="tip" id="locknote">Pick one answer first. After you lock it, it cannot be changed.</div>
+        <div class="hint" id="hint"></div>
+        <div id="exp"></div>
+      </div>
+    </div>
+    <div class="navrow"><button class="btn" id="prev">&larr; Previous</button><button class="btn" id="wrongOnly">Next one I got wrong</button><button class="btn" id="next">Next &rarr;</button></div>
+  </div>
+  <div class="card results" id="results"></div>
+  <div class="foot"><button class="btn" id="showRes">My results</button><button class="linkbtn" id="reset">Teacher: clear all saved answers</button></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+const $=id=>document.getElementById(id);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const NS='http://www.w3.org/2000/svg';
+function S(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function el(tag,cls,html,p){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;if(p)p.appendChild(e);return e;}
+function math(node){if(window.renderMathInElement)renderMathInElement(node,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});}
+const Q=[{"n": 1, "sec": "Section 1 · calculator", "tag": "Section 1 · calculator", "q": "<div class=\"calc yes\">CALCULATOR: YES. You may use the calculator on this question.<\/div>A triangle has sides 8, 11 and 15. What is the measure of its largest angle?", "o": ["\\(\\approx76.9^\\circ\\)", "\\(\\approx45.6^\\circ\\)", "\\(\\approx103.1^\\circ\\)", "\\(\\approx31.3^\\circ\\)"], "a": 2, "h": "The largest angle is across from the longest side (15). Law of Cosines, then cos⁻¹ in DEGREE mode.", "watch": {"prob": "<span class=\"calcs yes\">calculator OK<\/span>Sides 6, 8 and 12. Largest angle?", "steps": [{"say": "Find the longest side: 12. The largest angle is across from it.", "m": ""}, {"say": "Write the Law of Cosines for that angle. The side across from it gets the minus.", "m": "\\(\\cos C=\\dfrac{6^2+8^2-12^2}{2\\cdot6\\cdot8}\\)"}, {"say": "Calculate the top and the bottom.", "m": "\\(\\dfrac{36+64-144}{96}=\\dfrac{-44}{96}\\approx-0.458\\)"}, {"say": "The cosine is negative, so the angle is more than 90°. Press cos⁻¹ (DEGREE mode).", "m": "\\(C\\approx117.3^\\circ\\)"}, {"say": "Check: the biggest angle must be across from the longest side, and a negative cosine means a wide angle. Both match.", "m": ""}], "ans": "\\(\\approx117.3^\\circ\\)"}, "steps": [{"t": "\\(\\cos C=\\frac{8^2+11^2-15^2}{2(8)(11)}=\\frac{-40}{176}\\approx-0.227\\)", "why": "The longest side (15) is the one with the minus."}, {"t": "\\(C=\\cos^{-1}(-0.227)\\approx103.1^\\circ\\)", "why": "76.9° dropped the minus sign. 45.6° and 31.3° are the other two angles."}], "key": "<b>Law of Sines:<\/b> \\(\\frac{a}{\\sin A}=\\frac{b}{\\sin B}\\). <b>Law of Cosines:<\/b> \\(c^2=a^2+b^2-2ab\\cos C\\). Calculator in DEGREE mode for degrees.", "easy": "Sines: two angles and a side. Cosines: three sides, or two sides and the angle between them.", "words": [], "ref": null, "kid": "Three sticks make a triangle. The longest stick always sits across from the widest corner, like the biggest mouth opening across from the longest lip. The Law of Cosines turns three stick lengths into that corner's angle.", "lab": {"type": "tri", "mode": "sss", "v": {"a": 6, "b": 8, "c": 12}, "sl": [{"n": "a", "l": "side a", "min": 2, "max": 14}, {"n": "b", "l": "side b", "min": 2, "max": 14}, {"n": "c", "l": "side c", "min": 2, "max": 16}], "tip": "The red angle is the largest. Make side c longer and watch it open wider than 90°."}}, {"n": 2, "sec": "Section 1 · calculator", "tag": "Section 1 · calculator", "q": "<div class=\"calc yes\">CALCULATOR: YES. You may use the calculator on this question.<\/div>In a triangle, two sides are 7 and 10 and the angle between them is 60°. How long is the third side?", "o": ["\\(\\approx8.89\\)", "\\(\\approx12.21\\)", "\\(\\approx16.80\\)", "\\(3.00\\)"], "a": 0, "h": "Two sides and the angle BETWEEN them: Law of Cosines. Calculator in DEGREE mode.", "watch": {"prob": "<span class=\"calcs yes\">calculator OK<\/span>Sides 5 and 8 with a 60° angle between them. Third side?", "steps": [{"say": "You know two sides (5 and 8) and the angle BETWEEN them (60°). That is the Law of Cosines job.", "m": ""}, {"say": "Write it with the unknown side c alone.", "m": "\\(c^2=5^2+8^2-2(5)(8)\\cos60^\\circ\\)"}, {"say": "cos 60° is exactly 1/2.", "m": "\\(c^2=25+64-80\\cdot\\tfrac12=89-40=49\\)"}, {"say": "Take the square root.", "m": "\\(c=7\\)"}, {"say": "In the lab, sides 5 and 8 with c = 7 make the angle C exactly 60°.", "m": ""}], "ans": "7"}, "steps": [{"t": "\\(c^2=7^2+10^2-2(7)(10)\\cos60^\\circ=49+100-70=79\\)", "why": "cos 60° = 0.5."}, {"t": "\\(c=\\sqrt{79}\\approx8.89\\)", "why": "12.21 forgot the cosine part. 16.80 used RADIAN mode. 3.00 left out the cosine (149 − 140 = 9)."}], "key": "<b>Law of Sines:<\/b> \\(\\frac{a}{\\sin A}=\\frac{b}{\\sin B}\\). <b>Law of Cosines:<\/b> \\(c^2=a^2+b^2-2ab\\cos C\\). Calculator in DEGREE mode for degrees.", "easy": "Sines: two angles and a side. Cosines: three sides, or two sides and the angle between them.", "words": [], "ref": null, "kid": "Open a pair of scissors to 60° and measure the distance between the two tips. The Law of Cosines tells you that distance from the two blade lengths and the opening angle.", "lab": {"type": "tri", "mode": "sss", "v": {"a": 5, "b": 8, "c": 7}, "sl": [{"n": "a", "l": "side a", "min": 2, "max": 14}, {"n": "b", "l": "side b", "min": 2, "max": 14}, {"n": "c", "l": "side c", "min": 2, "max": 14}], "tip": "With a = 5, b = 8, c = 7 the angle C reads 60°. Change c and C changes."}}, {"n": 3, "sec": "Section 2 · no calculator", "tag": "Section 2 · no calculator", "q": "<div class=\"calc no\">CALCULATOR: NO. Solve this one by hand, no calculator.<\/div>Which function is ODD?", "o": ["\\(f(x)=x^4+x^2\\)", "\\(f(x)=x^3+2\\)", "\\(f(x)=|x|+x\\)", "\\(f(x)=x^5-2x^3\\)"], "a": 3, "h": "Put in −x. Odd means every sign flips: f(−x) = −f(x).", "watch": {"prob": "<span class=\"calcs no\">no calculator<\/span>Is \\(h(x)=x^3-5x\\) even, odd or neither?", "steps": [{"say": "Put −x in place of every x.", "m": "\\(h(-x)=(-x)^3-5(-x)\\)"}, {"say": "An odd power keeps the minus: (−x)³ = −x³.", "m": "\\(h(-x)=-x^3+5x\\)"}, {"say": "Pull out a minus: that is the opposite of h(x).", "m": "\\(h(-x)=-(x^3-5x)=-h(x)\\)"}, {"say": "Every sign flipped, so it is ODD. If nothing flipped, EVEN. If some flipped and some did not, NEITHER.", "m": ""}], "ans": "Odd"}, "steps": [{"t": "\\((-x)^5-2(-x)^3=-x^5+2x^3=-(x^5-2x^3)\\)", "why": "Odd powers keep the minus, so every sign flips."}, {"t": "The others: \\(x^4+x^2\\) is even (nothing flips). \\(x^3+2\\): the +2 does not flip, so neither. \\(|x|+x\\): neither.", "why": "A plain number added on (like +2) breaks oddness."}], "key": "\\(f(g(x))\\): g first, then f. Inverse: swap x and y, solve for y. \\(f^{-1}(a)=b\\) means \\(f(b)=a\\).", "easy": "A function is a machine: input in, one output out. The inverse runs the machine backwards.", "words": [], "ref": null, "kid": "Spin a graph half a turn around the middle point (0, 0). If it lands exactly on itself, it is ODD. A pinwheel is odd. A face in a mirror (left = right) is EVEN.", "lab": {"type": "graph", "x": [-3, 3], "y": [-6, 6], "fns": [{"f": "x**3-5*x", "c": "--force"}], "trace": {"v": 1.5, "l": "move x", "s": 0.05}, "read": "'h('+nf(x,2)+') = '+nf(v[0],2)+' and h('+nf(-x,2)+') = '+nf(Math.pow(-x,3)+5*x,2)+' <b>(always opposite: odd)<\/b>'", "tip": "Slide x. The value at −x is always the opposite of the value at x."}}, {"n": 4, "sec": "Section 2 · no calculator", "tag": "Section 2 · no calculator", "q": "<div class=\"calc no\">CALCULATOR: NO. Solve this one by hand, no calculator.<\/div>f is an odd function and \\(f(3)=-7\\). What is \\(f(-3)\\)?", "o": ["−7", "7", "0", "\\(-\\dfrac17\\)"], "a": 1, "h": "Odd: f(−x) = −f(x). Flip the sign of the output.", "watch": {"prob": "<span class=\"calcs no\">no calculator<\/span>g is odd and \\(g(2)=5\\). Find \\(g(-2)\\).", "steps": [{"say": "Odd means: opposite input, opposite output.", "m": "\\(g(-x)=-g(x)\\)"}, {"say": "Use it with x = 2.", "m": "\\(g(-2)=-g(2)\\)"}, {"say": "Put in the value.", "m": "\\(g(-2)=-5\\)"}, {"say": "For an EVEN function it would be the same output (5). For odd, flip the sign.", "m": ""}], "ans": "−5"}, "steps": [{"t": "\\(f(-3)=-f(3)=-(-7)=7\\)", "why": "Odd functions are symmetric through the origin: opposite input, opposite output."}, {"t": "−7 is what an EVEN function would give.", "why": "Even: same output. Odd: opposite output."}], "key": "\\(f(g(x))\\): g first, then f. Inverse: swap x and y, solve for y. \\(f^{-1}(a)=b\\) means \\(f(b)=a\\).", "easy": "A function is a machine: input in, one output out. The inverse runs the machine backwards.", "words": [], "ref": null, "kid": "An odd function is like a seesaw through the middle: if one side is 5 up, the other side is 5 down. Same distance from the middle, opposite direction.", "lab": {"type": "graph", "x": [-3, 3], "y": [-8, 8], "gy": 2, "fns": [{"f": "x**3-4*x+0", "c": "--force"}], "trace": {"v": 2.5, "l": "move x", "s": 0.05}, "read": "'f('+nf(x,2)+') = '+nf(v[0],2)+' &nbsp; f('+nf(-x,2)+') = '+nf(-v[0],2)+' <b>(opposite)<\/b>'", "tip": "This odd graph: every point has a twin with the opposite input AND the opposite output."}}, {"n": 5, "sec": "Section 2 · no calculator", "tag": "Section 2 · no calculator", "q": "<div class=\"calc no\">CALCULATOR: NO. Solve this one by hand, no calculator.<\/div>Let \\(f(x)=\\begin{cases}x+5 & x\\lt-1\\\\ x^2 & -1\\le x\\le2\\\\ 10-x & x\\gt2\\end{cases}\\). What is \\(f(-3)+f(-1)+f(4)\\)?", "o": ["12", "9", "19", "7"], "a": 1, "h": "For each input, find which rule it belongs to FIRST. Watch the ≤ signs at −1.", "watch": {"prob": "<span class=\"calcs no\">no calculator<\/span>Let \\(g(x)=\\begin{cases}2x & x\\lt0\\\\ x+1 & 0\\le x\\le3\\\\ 7-x & x\\gt3\\end{cases}\\). Find \\(g(-2)+g(0)+g(5)\\).", "steps": [{"say": "g(−2): is −2 less than 0? Yes. Use 2x.", "m": "\\(g(-2)=2(-2)=-4\\)"}, {"say": "g(0): 0 is NOT less than 0, but 0 ≤ 0 ≤ 3 is true. Use x + 1.", "m": "\\(g(0)=0+1=1\\)"}, {"say": "g(5): 5 > 3. Use 7 − x.", "m": "\\(g(5)=7-5=2\\)"}, {"say": "Add the three outputs.", "m": "\\(-4+1+2=-1\\)"}, {"say": "Trap: the edge numbers (0 and 3 here) belong to the zone with the \"≤\" sign.", "m": ""}], "ans": "−1"}, "steps": [{"t": "\\(f(-3)=-3+5=2\\), \\(f(-1)=(-1)^2=1\\), \\(f(4)=10-4=6\\)", "why": "−1 belongs to the middle rule because of the ≤ sign."}, {"t": "\\(2+1+6=9\\)", "why": "12 put −1 into x + 5. 19 put 4 into x². 7 used −1 instead of (−1)² = 1."}], "key": "\\(f(g(x))\\): g first, then f. Inverse: swap x and y, solve for y. \\(f^{-1}(a)=b\\) means \\(f(b)=a\\).", "easy": "A function is a machine: input in, one output out. The inverse runs the machine backwards.", "words": [], "ref": null, "kid": "A piecewise function is like a water park with three zones: under 0, from 0 to 3, and over 3. Each zone has its own rule. First find the zone of each number, then use only that zone's rule.", "lab": {"type": "graph", "x": [-4, 7], "y": [-8, 6], "gy": 2, "fns": [{"f": "x<0?2*x:NaN", "c": "--force", "l": "2x", "lx": -3}, {"f": "(x>=0&&x<=3)?x+1:NaN", "c": "--ke", "l": "x + 1", "lx": 1.5}, {"f": "x>3?7-x:NaN", "c": "--pos", "l": "7 − x", "lx": 5.5}], "pts": [{"x": 0, "y": 0, "hole": true, "c": "--force"}, {"x": 0, "y": 1, "c": "--ke"}, {"x": 3, "y": 4, "c": "--ke"}, {"x": 3, "y": 4, "hole": true, "c": "--pos"}], "trace": {"v": -2, "l": "move x", "s": 0.5}, "read": "'x = '+nf(x,1)+': '+(x<0?'zone 1, use <b>2x<\/b> = '+nf(2*x,2):x<=3?'zone 2, use <b>x + 1<\/b> = '+nf(x+1,2):'zone 3, use <b>7 − x<\/b> = '+nf(7-x,2))", "tip": "Slide x across 0 and 3. The rule changes at each edge."}}, {"n": 6, "sec": "Section 2 · no calculator", "tag": "Section 2 · no calculator", "q": "<div class=\"calc no\">CALCULATOR: NO. Solve this one by hand, no calculator.<\/div>Solve \\(x^2+2x-15\\ge0\\).", "o": ["\\(-5\\le x\\le3\\)", "\\(x\\le-3\\) or \\(x\\ge5\\)", "\\(-3\\le x\\le5\\)", "\\(x\\le-5\\) or \\(x\\ge3\\)"], "a": 3, "h": "Factor, find the two zeros. The U opens up, so it is ≥ 0 OUTSIDE the zeros.", "watch": {"prob": "<span class=\"calcs no\">no calculator<\/span>Solve \\(x^2-x-6\\ge0\\).", "steps": [{"say": "Find where it touches the ground: factor.", "m": "\\(x^2-x-6=(x-3)(x+2)=0\\)"}, {"say": "The zeros are −2 and 3.", "m": ""}, {"say": "It opens up, so it is above the ground on the OUTSIDE.", "m": ""}, {"say": "≥ includes the zeros.", "m": "\\(x\\le-2\\) or \\(x\\ge3\\)"}, {"say": "Check x = 0: 0 − 0 − 6 = −6, below 0, so 0 is not an answer. It sits between the zeros. ✓", "m": ""}], "ans": "\\(x\\le-2\\) or \\(x\\ge3\\)"}, "steps": [{"t": "\\((x+5)(x-3)=0\\): zeros −5 and 3", "why": "Two numbers that multiply to −15 and add to 2: 5 and −3."}, {"t": "Opens up, ≥ 0: outside. \\(x\\le-5\\) or \\(x\\ge3\\)", "why": "\"Between\" is the answer for ≤ 0. ±3/±5 swapped the signs of the zeros."}], "key": "Factor, set each factor = 0. \\(|A|\\le k\\) means \\(-k\\le A\\le k\\). A quadratic is negative BETWEEN its zeros when it opens up.", "easy": "Most CLEP algebra is: move everything to one side, factor, and read the answers.", "words": [], "ref": null, "kid": "A U-shaped graph is a valley. \"≥ 0\" asks: where is the valley at or above the ground? On the two hills OUTSIDE the low part.", "lab": {"type": "graph", "x": [-5, 6], "y": [-8, 10], "gy": 2, "fns": [{"f": "x*x-x-6", "c": "--force"}], "shade": {"f": "x*x-x-6>=0", "c": "--pos"}, "pts": [{"x": -2, "y": 0, "l": "−2"}, {"x": 3, "y": 0, "l": "3"}], "trace": {"v": 0, "l": "move x", "s": 0.05}, "read": "'x = '+nf(x,2)+': value '+nf(v[0],2)+(v[0]>=0?' <b style=\"color:var(--pos)\">≥ 0 yes<\/b>':' <b style=\"color:var(--neg)\">no<\/b>')", "tip": "Green on the x-axis = the answer."}}, {"n": 7, "sec": "Section 2 · no calculator", "tag": "Section 2 · no calculator", "q": "<div class=\"calc no\">CALCULATOR: NO. Solve this one by hand, no calculator.<\/div>Solve \\(2x^2-7x+3\\lt0\\).", "o": ["\\(\\dfrac12\\lt x\\lt3\\)", "\\(x\\lt\\dfrac12\\) or \\(x\\gt3\\)", "\\(-3\\lt x\\lt-\\dfrac12\\)", "\\(\\dfrac12\\le x\\le3\\)"], "a": 0, "h": "Factor (2x − 1)(x − 3). Opens up and \"< 0\": BETWEEN the zeros, and the ends are not included.", "watch": {"prob": "<span class=\"calcs no\">no calculator<\/span>Solve \\(2x^2-5x+2\\lt0\\).", "steps": [{"say": "Factor. The 2 in front goes with one of the x's.", "m": "\\(2x^2-5x+2=(2x-1)(x-2)\\)"}, {"say": "Set each part to 0.", "m": "\\(x=\\dfrac12\\) and \\(x=2\\)"}, {"say": "Opens up, below 0 between the zeros.", "m": "\\(\\dfrac12\\lt x\\lt2\\)"}, {"say": "\"<\" means the ends are NOT included (open circles).", "m": ""}], "ans": "\\(\\frac12\\lt x\\lt2\\)"}, "steps": [{"t": "\\((2x-1)(x-3)=0\\): zeros \\(\\frac12\\) and 3", "why": "Check: 2x · x = 2x², −1 · −3 = 3, middle −6x − x = −7x."}, {"t": "Below 0 between them: \\(\\frac12\\lt x\\lt3\\)", "why": "The ≤ version includes the ends, but \"<\" does not. Outside is the answer for \"> 0\"."}], "key": "Factor, set each factor = 0. \\(|A|\\le k\\) means \\(-k\\le A\\le k\\). A quadratic is negative BETWEEN its zeros when it opens up.", "easy": "Most CLEP algebra is: move everything to one side, factor, and read the answers.", "words": [], "ref": null, "kid": "Same valley idea, but now \"< 0\" asks where the valley dips BELOW the ground. That is only the part between the two zeros, and the zeros themselves do not count.", "lab": {"type": "graph", "x": [-1, 3.5], "y": [-2, 5], "fns": [{"f": "2*x*x-5*x+2", "c": "--force"}], "shade": {"f": "2*x*x-5*x+2<0", "c": "--pos"}, "pts": [{"x": 0.5, "y": 0, "l": "1/2", "hole": true}, {"x": 2, "y": 0, "l": "2", "hole": true}], "trace": {"v": 1, "l": "move x", "s": 0.01}, "read": "'x = '+nf(x,2)+': value '+nf(v[0],3)+(v[0]<0?' <b style=\"color:var(--pos)\">below 0 yes<\/b>':' <b style=\"color:var(--neg)\">no<\/b>')", "tip": "Only the green part between 1/2 and 2 is below the ground."}}, {"n": 8, "sec": "Section 2 · no calculator", "tag": "Section 2 · no calculator", "q": "<div class=\"calc no\">CALCULATOR: NO. Solve this one by hand, no calculator.<\/div>What are the center and radius of \\(x^2+y^2+8x-2y-8=0\\)?", "o": ["center (4, −1), radius 5", "center (−4, 1), radius 25", "center (−4, 1), radius 5", "center (−8, 2), radius 8"], "a": 2, "h": "Complete the square for x and for y. The center signs flip. Radius = square root.", "watch": {"prob": "<span class=\"calcs no\">no calculator<\/span>\\(x^2+y^2-6x+2y-6=0\\)", "steps": [{"say": "Group x and y, move the plain number right.", "m": "\\((x^2-6x)+(y^2+2y)=6\\)"}, {"say": "x: half of −6 is −3, and (−3)² = 9. Add 9 to both sides.", "m": "\\((x-3)^2\\)"}, {"say": "y: half of 2 is 1, and 1² = 1. Add 1 to both sides.", "m": "\\((y+1)^2\\)"}, {"say": "Right side: 6 + 9 + 1 = 16.", "m": "\\((x-3)^2+(y+1)^2=16\\)"}, {"say": "Read it. The center signs flip. Radius is the square root of 16.", "m": "center (3, −1), radius 4"}], "ans": "center (3, −1), radius 4"}, "steps": [{"t": "\\((x+4)^2+(y-1)^2=8+16+1=25\\)", "why": "Half of 8 is 4 (add 16). Half of −2 is −1 (add 1). Add them to the right side too."}, {"t": "Center (−4, 1), radius \\(\\sqrt{25}=5\\)", "why": "(4, −1) forgot that signs flip. Radius 25 forgot the square root."}], "key": "Slope = rise ÷ run. Perpendicular: flip and change the sign. Circle: \\((x-h)^2+(y-k)^2=r^2\\), complete the square to find the center and radius.", "easy": "Lines and circles are just equations you can draw.", "words": [], "ref": null, "kid": "A messy circle equation is a messy room. Completing the square puts everything in its box: (x − h)² + (y − k)² = r². Then you read the center and radius like a label.", "lab": {"type": "graph", "x": [-3, 9], "y": [-6, 5], "fns": [{"f": "-1+sqrt(16-(x-3)**2)", "c": "--force"}, {"f": "-1-sqrt(16-(x-3)**2)", "c": "--force"}], "pts": [{"x": 3, "y": -1, "l": "center (3, −1)", "c": "--neg"}, {"x": 7, "y": -1, "l": "r = 4", "c": "--ke"}], "read": "'Center (3, −1). Count 4 squares to the edge in any direction.'", "tip": "The red dot is the center. The orange dot is 4 away: the radius."}}, {"n": 9, "sec": "Section 2 · no calculator", "tag": "Section 2 · no calculator", "q": "<div class=\"calc no\">CALCULATOR: NO. Solve this one by hand, no calculator.<\/div>Solve \\(e^{2x}-5e^x+6=0\\).", "o": ["\\(x=\\ln2\\) or \\(x=\\ln3\\)", "\\(x=2\\) or \\(x=3\\)", "\\(x=\\ln6\\)", "\\(x=\\ln2\\) only"], "a": 0, "h": "Let u = eˣ. Then e^(2x) = u². Solve the quadratic in u, then go back with ln.", "watch": {"prob": "<span class=\"calcs no\">no calculator<\/span>Solve \\(e^{2x}-4e^x+3=0\\).", "steps": [{"say": "Let u = eˣ. Then e^(2x) = u².", "m": "\\(u^2-4u+3=0\\)"}, {"say": "Factor: multiply to 3, add to −4: −1 and −3.", "m": "\\((u-1)(u-3)=0\\)"}, {"say": "So u = 1 or u = 3. That means eˣ = 1 or eˣ = 3.", "m": ""}, {"say": "Undo e with ln.", "m": "\\(x=\\ln1=0\\) or \\(x=\\ln3\\approx1.10\\)"}, {"say": "If a u comes out negative, throw it away: e to a power is always positive.", "m": ""}], "ans": "\\(x=0\\) or \\(x=\\ln3\\)"}, "steps": [{"t": "\\(u^2-5u+6=(u-2)(u-3)=0\\), so \\(e^x=2\\) or \\(e^x=3\\)", "why": "u is just a nickname for eˣ."}, {"t": "\\(x=\\ln2\\) or \\(x=\\ln3\\)", "why": "2 and 3 are the values of u = eˣ, not x. Both are positive, so both are kept."}], "key": "\\(\\log_b x=y\\) means \\(b^y=x\\). \\(\\log a+\\log b=\\log(ab)\\), \\(\\log a-\\log b=\\log\\frac ab\\). Check answers: logs need positive inputs.", "easy": "A log asks: what power? log base 3 of 81 asks \"3 to what power is 81?\"", "words": [], "ref": null, "kid": "e^(2x) looks scary, but it is just (eˣ)², like 9 = 3². Give eˣ a nickname, u, and the problem turns into a normal quadratic you already know.", "lab": {"type": "graph", "x": [-2, 1.6], "y": [-2, 4], "fns": [{"f": "exp(2*x)-4*exp(x)+3", "c": "--force"}], "pts": [{"x": 0, "y": 0, "l": "0", "c": "--neg"}, {"x": 1.0986, "y": 0, "l": "ln 3", "c": "--neg"}], "trace": {"v": 0.5, "l": "move x", "s": 0.01}, "read": "'x = '+nf(x,2)+', u = eˣ = '+nf(Math.exp(x),3)+': value '+nf(v[0],3)+(Math.abs(v[0])<0.03?' <b style=\"color:var(--pos)\">zero!<\/b>':'')", "tip": "The graph crosses 0 where u = 1 (x = 0) and where u = 3 (x = ln 3)."}}, {"n": 10, "sec": "Section 2 · no calculator", "tag": "Section 2 · no calculator", "q": "<div class=\"calc no\">CALCULATOR: NO. Solve this one by hand, no calculator.<\/div>What is the range of \\(y=3-4\\sin x\\)?", "o": ["\\(-7\\le y\\le1\\)", "\\(-4\\le y\\le4\\)", "\\(-1\\le y\\le7\\)", "\\(-1\\le y\\le3\\)"], "a": 2, "h": "Middle line = 3. Swing = 4 (the minus only flips the wave). Range: middle − swing to middle + swing.", "watch": {"prob": "<span class=\"calcs no\">no calculator<\/span>Range of \\(y=2-3\\cos x\\)", "steps": [{"say": "Middle line: the plain number.", "m": "middle = 2"}, {"say": "Swing: the number in front, without its sign.", "m": "swing = 3"}, {"say": "Top = middle + swing.", "m": "2 + 3 = 5"}, {"say": "Bottom = middle − swing.", "m": "2 − 3 = −1"}, {"say": "Range.", "m": "\\(-1\\le y\\le5\\)"}], "ans": "\\(-1\\le y\\le5\\)"}, "steps": [{"t": "Middle 3, swing 4", "why": "sin x goes from −1 to 1, so −4 sin x goes from −4 to 4."}, {"t": "\\(3-4=-1\\) to \\(3+4=7\\)", "why": "−4 ≤ y ≤ 4 forgot the +3. −7 ≤ y ≤ 1 subtracted the 3."}], "key": "Sine model: \\(y=A\\sin(Bx)+D\\). Amplitude A, midline D, max D + A, min D − A, period \\(\\frac{2\\pi}{B}\\).", "easy": "A wave goes up and down around its middle line. Amplitude is how far it swings from the middle.", "words": [], "ref": null, "kid": "A swing hangs at a middle height and swings the same amount up and down. The number added is the middle. The number in front of sin or cos is the swing. A minus sign only makes it start the other way.", "lab": {"type": "graph", "x": [0, 13], "y": [-8, 8], "gy": 2, "fns": [{"f": "p.D+p.A*cos(x)", "c": "--force"}], "params": [{"n": "A", "l": "number in front A", "min": -5, "max": 5, "s": 1, "v": -3}, {"n": "D", "l": "number added D", "min": -3, "max": 4, "s": 1, "v": 2}], "hl": [{"y": "p.D+Math.abs(p.A)", "l": "top", "c": "--pos"}, {"y": "p.D-Math.abs(p.A)", "l": "bottom", "c": "--neg"}], "read": "'Middle '+nf(p.D,0)+', swing '+nf(Math.abs(p.A),0)+'. <b>Range: '+nf(p.D-Math.abs(p.A),0)+' ≤ y ≤ '+nf(p.D+Math.abs(p.A),0)+'<\/b>'", "tip": "Make A negative: the wave flips, but the top and bottom lines stay put."}}, {"n": 11, "sec": "Section 2 · no calculator", "tag": "Section 2 · no calculator", "q": "<div class=\"calc no\">CALCULATOR: NO. Solve this one by hand, no calculator.<\/div>If \\(f(x)=\\dfrac{2x-5}{3}\\), what is \\(f^{-1}(x)\\)?", "o": ["\\(\\dfrac{3x-5}{2}\\)", "\\(\\dfrac{3x+5}{2}\\)", "\\(\\dfrac{3}{2x-5}\\)", "\\(\\dfrac{2x+5}{3}\\)"], "a": 1, "h": "f does: × 2, − 5, ÷ 3. Undo in reverse order: × 3, + 5, ÷ 2.", "watch": {"prob": "<span class=\"calcs no\">no calculator<\/span>Find the inverse of \\(f(x)=\\dfrac{x-7}{4}\\).", "steps": [{"say": "What does f do? First − 7, then ÷ 4.", "m": ""}, {"say": "Undo backwards: first × 4, then + 7.", "m": ""}, {"say": "Write the rule.", "m": "\\(f^{-1}(x)=4x+7\\)"}, {"say": "Swap-and-solve gives the same: x = (y − 7)/4, so 4x = y − 7, so y = 4x + 7.", "m": ""}, {"say": "Check: f(11) = (11 − 7)/4 = 1, and f⁻¹(1) = 4 + 7 = 11. Back to the start.", "m": ""}], "ans": "\\(f^{-1}(x)=4x+7\\)"}, "steps": [{"t": "Swap: \\(x=\\frac{2y-5}{3}\\), so \\(3x=2y-5\\)", "why": "Multiply both sides by 3."}, {"t": "\\(2y=3x+5\\Rightarrow y=\\frac{3x+5}{2}\\)", "why": "The inverse is not 1 over f. The − 5 becomes + 5 when undone."}], "key": "\\(f(g(x))\\): g first, then f. Inverse: swap x and y, solve for y. \\(f^{-1}(a)=b\\) means \\(f(b)=a\\).", "easy": "A function is a machine: input in, one output out. The inverse runs the machine backwards.", "words": [], "ref": null, "kid": "Getting dressed: socks, then shoes. Undressing: shoes off first, then socks. An inverse undoes the steps in the opposite order, each with the opposite operation.", "lab": {"type": "machine", "x": [-5, 15, 1, 11], "rows": [{"l": "f", "ops": [{"l": "− 7", "f": "x-7"}, {"l": "÷ 4", "f": "x/4"}]}, {"l": "f⁻¹", "frm": 0, "ops": [{"l": "× 4", "f": "x*4"}, {"l": "+ 7", "f": "x+7"}]}], "tip": "The bottom row undoes the top row and lands on your number again."}}, {"n": 12, "sec": "Section 2 · no calculator", "tag": "Section 2 · no calculator", "q": "<div class=\"calc no\">CALCULATOR: NO. Solve this one by hand, no calculator.<\/div>If \\(f(x)=4-2x\\), what is \\(f^{-1}(10)\\)?", "o": ["3", "−16", "7", "−3"], "a": 3, "h": "f⁻¹(10) asks: which input gives OUTPUT 10? Solve 4 − 2x = 10.", "watch": {"prob": "<span class=\"calcs no\">no calculator<\/span>If \\(f(x)=5-3x\\), find \\(f^{-1}(11)\\).", "steps": [{"say": "Set the OUTPUT equal to 11.", "m": "\\(5-3x=11\\)"}, {"say": "Subtract 5 from both sides.", "m": "\\(-3x=6\\)"}, {"say": "Divide by −3.", "m": "\\(x=-2\\)"}, {"say": "Check by running the machine: f(−2) = 5 − 3(−2) = 5 + 6 = 11. ✓", "m": ""}, {"say": "Trap: f(11) = 5 − 33 = −28 answers a different question.", "m": ""}], "ans": "−2"}, "steps": [{"t": "\\(4-2x=10\\Rightarrow-2x=6\\Rightarrow x=-3\\)", "why": "Subtract 4, then divide by −2."}, {"t": "Check: \\(f(-3)=4+6=10\\) ✓", "why": "−16 is f(10), the wrong direction. 3 lost the minus sign."}], "key": "\\(f(g(x))\\): g first, then f. Inverse: swap x and y, solve for y. \\(f^{-1}(a)=b\\) means \\(f(b)=a\\).", "easy": "A function is a machine: input in, one output out. The inverse runs the machine backwards.", "words": [], "ref": null, "kid": "f⁻¹(11) is a \"reverse riddle\": the machine spat out 11. What number went IN? You solve for the input, you do not plug 11 in.", "lab": {"type": "machine", "x": [-5, 5, 1, -2], "rows": [{"l": "f", "ops": [{"l": "× (−3)", "f": "x*-3"}, {"l": "+ 5", "f": "x+5"}]}, {"l": "f⁻¹", "frm": 0, "ops": [{"l": "− 5", "f": "x-5"}, {"l": "÷ (−3)", "f": "x/-3"}]}], "tip": "Slide the input until f gives 11. That input is f⁻¹(11)."}}, {"n": 13, "sec": "Section 2 · no calculator", "tag": "Section 2 · no calculator", "q": "<div class=\"calc no\">CALCULATOR: NO. Solve this one by hand, no calculator.<\/div>How is the graph of \\(y=-(x+3)^2-1\\) made from \\(y=x^2\\)?", "o": ["flip over the x-axis, right 3, down 1", "left 3, up 1, no flip", "flip over the y-axis, left 3, down 1", "flip over the x-axis, left 3, down 1"], "a": 3, "h": "Minus in front: flip upside down (over the x-axis). Inside (x + 3): LEFT 3. Outside − 1: down 1.", "watch": {"prob": "<span class=\"calcs no\">no calculator<\/span>How is \\(y=-(x-2)^2+4\\) made from \\(y=x^2\\)?", "steps": [{"say": "Minus in front: flip upside down (over the x-axis).", "m": ""}, {"say": "(x − 2) inside: RIGHT 2 (opposite of the sign).", "m": ""}, {"say": "+ 4 outside: UP 4 (same as the sign).", "m": ""}, {"say": "The top of the upside-down U is at (2, 4).", "m": "flip over the x-axis, right 2, up 4"}], "ans": "flip over the x-axis, right 2, up 4"}, "steps": [{"t": "Minus in front of everything: upside-down U", "why": "A minus outside flips over the x-axis. A minus inside (−x) would flip over the y-axis."}, {"t": "(x + 3): left 3. − 1: down 1. Vertex (−3, −1).", "why": "Inside numbers move the opposite way of their sign."}], "key": "<b>Wall:<\/b> bottom = 0 and the factor does not cancel. <b>Hole:<\/b> the factor cancels. <b>Floor:<\/b> compare the biggest powers. <b>Domain:<\/b> no division by 0, no square root of a negative, log only of a positive.", "easy": "Find the \"forbidden\" x values first: they make the walls, holes and gaps.", "words": [], "ref": null, "kid": "The graph is a sticker. A minus in FRONT flips it upside down. The number INSIDE with x slides it left or right, the sneaky opposite way. The number OUTSIDE slides it up or down, the honest way.", "lab": {"type": "graph", "x": [-6, 6], "y": [-8, 8], "gy": 2, "fns": [{"f": "x*x", "c": "--line", "l": "y = x²", "lx": -2.4}, {"f": "p.s*(x-p.h)**2+p.k", "c": "--force"}], "params": [{"n": "s", "l": "flip (−1) or not (1)", "min": -1, "max": 1, "s": 2, "v": -1}, {"n": "h", "l": "h in (x − h)²", "min": -5, "max": 5, "s": 1, "v": 2}, {"n": "k", "l": "k added", "min": -5, "max": 5, "s": 1, "v": 4}], "read": "(p.s<0?'Flipped upside down. ':'Not flipped. ')+'Vertex at <b>('+nf(p.h,0)+', '+nf(p.k,0)+')<\/b>: '+(p.h<0?'left '+nf(-p.h,0):'right '+nf(p.h,0))+', '+(p.k<0?'down '+nf(-p.k,0):'up '+nf(p.k,0))", "tip": "Try s = −1, h = −3, k = −1 for the test question."}}, {"n": 14, "sec": "Section 2 · no calculator", "tag": "Section 2 · no calculator", "q": "<div class=\"calc no\">CALCULATOR: NO. Solve this one by hand, no calculator.<\/div>What is the end behavior of \\(f(x)=-x^5+4x^2-1\\)?", "o": ["down on the left, up on the right", "up on the left, down on the right", "down on both ends", "up on both ends"], "a": 1, "h": "Only the biggest power matters far away: −x⁵. Odd power: arms point opposite ways. Negative: the right arm goes DOWN.", "watch": {"prob": "<span class=\"calcs no\">no calculator<\/span>End behavior of \\(g(x)=-2x^3+x\\)?", "steps": [{"say": "Loudest term: −2x³.", "m": ""}, {"say": "Power 3 is odd: the arms point opposite ways.", "m": ""}, {"say": "Try a big positive x, like 10: −2(1000) = −2000. Negative, so the right arm goes DOWN.", "m": ""}, {"say": "So the left arm goes UP.", "m": "up on the left, down on the right"}], "ans": "up on the left, down on the right"}, "steps": [{"t": "Leading term \\(-x^5\\): odd power, negative", "why": "Odd = opposite ends."}, {"t": "Right end: big positive x gives a big negative number, so DOWN. Left end: UP.", "why": "A positive x⁵ would be down-left, up-right. Even powers point the same way on both ends."}], "key": "<b>Wall:<\/b> bottom = 0 and the factor does not cancel. <b>Hole:<\/b> the factor cancels. <b>Floor:<\/b> compare the biggest powers. <b>Domain:<\/b> no division by 0, no square root of a negative, log only of a positive.", "easy": "Find the \"forbidden\" x values first: they make the walls, holes and gaps.", "words": [], "ref": null, "kid": "Far away, only the biggest power talks, like the loudest kid in a room. Look at it alone: its power (odd or even) and its sign (+ or −) tell where the two arms point.", "lab": {"type": "graph", "x": [-2.5, 2.5], "y": [-20, 20], "gy": 5, "fns": [{"f": "-2*x**3+x", "c": "--force"}], "trace": {"v": 2, "l": "move x", "s": 0.01}, "read": "'x = '+nf(x,2)+': y = <b>'+nf(v[0],1)+'<\/b>'", "tip": "Slide far left (up) and far right (down)."}}, {"n": 15, "sec": "Section 2 · no calculator", "tag": "Section 2 · no calculator", "q": "<div class=\"calc no\">CALCULATOR: NO. Solve this one by hand, no calculator.<\/div>What is the domain of \\(f(x)=\\ln(x^2-4x)\\)?", "o": ["\\(x\\lt0\\) or \\(x\\gt4\\)", "\\(0\\lt x\\lt4\\)", "\\(x\\gt4\\)", "\\(x\\le0\\) or \\(x\\ge4\\)"], "a": 0, "h": "ln only takes POSITIVE inputs: x² − 4x > 0. Factor x(x − 4). Opens up: positive OUTSIDE the zeros.", "watch": {"prob": "<span class=\"calcs no\">no calculator<\/span>Domain of \\(\\ln(x^2-2x)\\)", "steps": [{"say": "Inside must be positive.", "m": "\\(x^2-2x\\gt0\\)"}, {"say": "Factor.", "m": "\\(x(x-2)\\gt0\\), zeros 0 and 2"}, {"say": "A U that opens up is positive OUTSIDE the zeros.", "m": ""}, {"say": "Strict \">\": the zeros are not included.", "m": "\\(x\\lt0\\) or \\(x\\gt2\\)"}, {"say": "Check x = 1: 1 − 2 = −1, negative, rejected. ✓", "m": ""}], "ans": "\\(x\\lt0\\) or \\(x\\gt2\\)"}, "steps": [{"t": "\\(x(x-4)\\gt0\\), zeros 0 and 4", "why": "The inside must be greater than 0, not equal."}, {"t": "\\(x\\lt0\\) or \\(x\\gt4\\)", "why": "0 < x < 4 is where the inside is NEGATIVE. ≤/≥ wrongly includes ln 0. x > 4 forgot the left side."}], "key": "\\(\\log_b x=y\\) means \\(b^y=x\\). \\(\\log a+\\log b=\\log(ab)\\), \\(\\log a-\\log b=\\log\\frac ab\\). Check answers: logs need positive inputs.", "easy": "A log asks: what power? log base 3 of 81 asks \"3 to what power is 81?\"", "words": [], "ref": null, "kid": "The ln machine only accepts positive tickets. Zero or negative tickets are rejected at the door. So the inside must be greater than 0, never equal to 0.", "lab": {"type": "graph", "x": [-3, 5], "y": [-4, 6], "fns": [{"f": "x*x-2*x", "c": "--line", "l": "inside x² − 2x", "lx": -1.6}, {"f": "log(x*x-2*x)", "c": "--force", "l": "ln(x² − 2x)", "lx": 4.2}], "shade": {"f": "x*x-2*x>0", "c": "--pos"}, "trace": {"v": 3, "l": "move x", "s": 0.05}, "read": "'x = '+nf(x,2)+': inside = '+nf(x*x-2*x,2)+(x*x-2*x>0?' <b style=\"color:var(--pos)\">positive, ln works<\/b>':' <b style=\"color:var(--neg)\">not positive, ln does not exist<\/b>')", "tip": "The blue ln graph exists only where the grey inside is above 0."}}];
+const SPEC=[30,45,60,90,120,135,150,180,210,225,240,270,300,315,330];
+function tot(v){return v.op==='+'?(+v.x)+(+v.y):(+v.x)-(+v.y);}
+function isOk(q,v){if(v==null)return null;if(q.type==='combo')return SPEC.includes(+v.x)&&SPEC.includes(+v.y)&&tot(v)===q.target;return v===q.a;}
+function showAns(q,v){if(v==null)return 'not yet';if(q.type==='combo')return v.x+'° '+(v.op==='+'?'+':'−')+' '+v.y+'°';return 'ABCD'[v];}
+function corrText(q){return q.type==='combo'?q.sample:'ABCD'[q.a];}
+function whyWrong(q,v){const bad=[v.x,v.y].filter(n=>!SPEC.includes(+n));const m=[];if(bad.length)m.push(bad.join(' and ')+(bad.length>1?' are not special angles':' is not a special angle'));if(tot(v)!==q.target)m.push(v.x+(v.op==='+'?' + ':' − ')+v.y+' = '+tot(v)+', not '+q.target);return m.join('. ');}
+const RADL={0:'0',30:'π/6',45:'π/4',60:'π/3',90:'π/2',120:'2π/3',135:'3π/4',150:'5π/6',180:'π',210:'7π/6',225:'5π/4',240:'4π/3',270:'3π/2',300:'5π/3',315:'7π/4',330:'11π/6'};
+const CO={0:['1','0'],30:['√3/2','1/2'],45:['√2/2','√2/2'],60:['1/2','√3/2'],90:['0','1'],120:['−1/2','√3/2'],135:['−√2/2','√2/2'],150:['−√3/2','1/2'],180:['−1','0'],210:['−√3/2','−1/2'],225:['−√2/2','−√2/2'],240:['−1/2','−√3/2'],270:['0','−1'],300:['1/2','−√3/2'],315:['√2/2','−√2/2'],330:['√3/2','−1/2']};
+const COL={A:'--force',B:'--ke',T:'--neg',S:'--pos'};
+function spread(a,gap){const idx=a.map((v,i)=>i).sort((i,j)=>a[i]-a[j]);const s=idx.map(i=>a[i]);for(let it=0;it<40;it++){let mv=false;for(let j=1;j<s.length;j++){if(s[j]-s[j-1]<gap){const p=(gap-(s[j]-s[j-1]))/2;s[j]+=p;s[j-1]-=p;mv=true;}}if(!mv)break;}const out=[];idx.forEach((i,k)=>out[i]=s[k]);return out;}
+function circ(box,C){
+  if(!C.tri){return fullCirc(box,C);}
+  const W=380,H=300,cx=190,cy=150,r=100,R=d=>d*Math.PI/180;
+  const P=(d,k=1)=>[cx+k*r*Math.cos(R(d)),cy-k*r*Math.sin(R(d))];
+  const wrap=el('div','circ','',box);const s=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'triangle on the unit circle'},wrap);
+  const ink=css('--ink'),mut=css('--muted'),line=css('--line');
+  S('line',{x1:cx-r-22,y1:cy,x2:cx+r+22,y2:cy,stroke:mut,'stroke-width':1.2},s);S('line',{x1:cx,y1:cy-r-22,x2:cx,y2:cy+r+22,stroke:mut,'stroke-width':1.2},s);
+  S('circle',{cx,cy,r,fill:'none',stroke:ink,'stroke-width':2},s);
+  [['I',1,-1],['II',-1,-1],['III',-1,1],['IV',1,1]].forEach(([t,dx,dy])=>{const e=S('text',{x:cx+dx*r*.5,y:cy+dy*r*.5+4,'font-size':12,'font-weight':700,fill:line,'text-anchor':'middle'},s);e.textContent=t;});
+  const halo={stroke:css('--card'),'stroke-width':4,'paint-order':'stroke'};
+  C.tri.forEach(([x,y,rr,k])=>{const c=css(COL[k]);const px=cx+x/rr*r,py=cy-y/rr*r;S('polygon',{points:`${cx},${cy} ${px},${cy} ${px},${py}`,fill:c,'fill-opacity':.16,stroke:c,'stroke-width':2.4},s);S('circle',{cx:px,cy:py,r:4.5,fill:c},s);
+    const t1=S('text',{x:(cx+px)/2,y:cy+(y>0?16:-8),'font-size':13,'font-weight':800,fill:c,'text-anchor':'middle',...halo},s);t1.textContent='x = '+(x<0?'−':'')+Math.abs(x);
+    const t2=S('text',{x:px+(x>0?7:-7),y:(cy+py)/2+4,'font-size':13,'font-weight':800,fill:c,'text-anchor':x>0?'start':'end',...halo},s);t2.textContent='y = '+(y<0?'−':'')+Math.abs(y);
+    const hx=cx+x/rr*r*1.2,hy=cy-y/rr*r*1.2+(y>0?-2:10);const t3=S('text',{x:hx,y:hy,'font-size':13,'font-weight':800,fill:c,'text-anchor':x>0?'start':'end',...halo},s);t3.textContent='r = '+rr;});
+  const k=el('div','ckey',C.note||'',wrap);
+}
+function fullCirc(box,C){
+  const wrap=el('div','circ','',box);
+  let rad=!!C.rad;
+  const draw=()=>{
+    wrap.innerHTML='';
+    const nar=matchMedia('(max-width:600px)').matches;const W=nar?380:460,H=nar?300:330,cx=W/2,cy=H/2,r=nar?100:122,R=d=>d*Math.PI/180;const fi=nar?14.5:13.5,fo=nar?14:13;
+    const P=(d,k=1)=>[cx+k*r*Math.cos(R(d)),cy-k*r*Math.sin(R(d))];
+    const s=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'unit circle with every special angle and its (cos, sin) point'},wrap);
+    const ink=css('--ink'),mut=css('--muted'),line=css('--line'),card=css('--card');
+    const halo={stroke:card,'stroke-width':4,'paint-order':'stroke'};
+    S('line',{x1:cx-r-8,y1:cy,x2:cx+r+8,y2:cy,stroke:mut,'stroke-width':1.2},s);S('line',{x1:cx,y1:cy-r-8,x2:cx,y2:cy+r+8,stroke:mut,'stroke-width':1.2},s);
+    S('circle',{cx,cy,r,fill:'none',stroke:ink,'stroke-width':2},s);
+    [['I','(+, +)',1,-1],['II','(−, +)',-1,-1],['III','(−, −)',-1,1],['IV','(+, −)',1,1]].forEach(([t,sg,dx,dy])=>{const x=cx+dx*r*.3,y=cy+dy*r*.3;const a=S('text',{x,y:y-2,'font-size':13,'font-weight':800,fill:line,'text-anchor':'middle'},s);a.textContent=t;const b=S('text',{x,y:y+12,'font-size':11,'font-weight':700,fill:line,'text-anchor':'middle'},s);b.textContent=sg;});
+    (C.lines||[]).forEach(L=>{const c=css('--disp');if(L.d==='h'){const y=cy-L.k*r;S('line',{x1:cx-r-6,y1:y,x2:cx+r+6,y2:y,stroke:c,'stroke-width':2,'stroke-dasharray':'6 4'},s);}else{const x=cx+L.k*r;S('line',{x1:x,y1:cy-r-6,x2:x,y2:cy+r+6,stroke:c,'stroke-width':2,'stroke-dasharray':'6 4'},s);}});
+    const mark={};(C.hi||[]).forEach(([d,k])=>mark[d]=css(COL[k]));(C.sols||[]).forEach(d=>mark[d]=css('--pos'));
+    if(C.target){const [d,t]=C.target;const [x,y]=P(d);S('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:css('--neg'),'stroke-width':2.5,'stroke-dasharray':'5 4'},s);S('circle',{cx:x,cy:y,r:5.5,fill:css('--neg')},s);
+      if(t){const [lx,ly]=P(d,.52);const e=S('text',{x:lx,y:ly+5,'font-size':14,'font-weight':800,fill:css('--neg'),'text-anchor':'middle',...halo},s);e.textContent=t;}}
+    (C.hi||[]).forEach(([d,k])=>{const c=css(COL[k]);const [x,y]=P(d);S('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:c,'stroke-width':2.5},s);});
+    Object.keys(CO).forEach(ds=>{const d=+ds;const [x,y]=P(d);const c=mark[d];
+      if(c){S('circle',{cx:x,cy:y,r:11,fill:'none',stroke:c,'stroke-width':2.8},s);S('circle',{cx:x,cy:y,r:4.5,fill:c},s);}else S('circle',{cx:x,cy:y,r:3.6,fill:mut},s);
+      const [ix,iy]=P(d,.78);const a=S('text',{x:ix,y:iy+5,'font-size':c?fi+1.5:fi,'font-weight':c?800:700,fill:c||css('--force'),'text-anchor':'middle',...halo},s);a.textContent=rad?RADL[d]:d+'°';
+      const cs=Math.cos(R(d));const [ox,oy]=P(d,1.1);const b=S('text',{x:ox,y:oy+5,'font-size':c?fo+1:fo,'font-weight':c?800:500,fill:c||ink,'text-anchor':cs>.2?'start':cs<-.2?'end':'middle',...halo},s);b.textContent='('+CO[d][0]+', '+CO[d][1]+')';});
+    const rows=[];
+    if(C.hi&&C.hi.length){const two=C.hi.length>1;rows.push('<span class="tip">Circled point = (cos, sin). First number is cos, second is sin.</span>');C.hi.forEach(([d,kk])=>{const xy=CO[d];rows.push(`<span style="color:var(${COL[kk]})"><b>${two?kk+' = ':''}${rad?RADL[d]:d+'°'}</b> → (${xy[0]}, ${xy[1]})</span>`);});}
+    if(C.target&&C.target[1])rows.push(`<span style="color:var(--neg)"><b>want ${C.target[1]}</b> (dashed line)</span>`);
+    (C.lines||[]).forEach(L=>rows.push(`<span style="color:var(--disp)"><b>Dashed line:</b> ${L.t}</span>`));
+    if(C.sols)rows.push(`<span style="color:var(--pos)"><b>Answers on the circle:</b> ${C.sols.map(d=>rad?RADL[d]:d+'°').join(', ')}</span>`);
+    if(C.ref)rows.push('<span class="tip">Every point is <b>(cos, sin)</b>: first number is cos, second is sin. Signs in each quadrant are in grey.</span>');
+    if(C.note)rows.push(C.note);
+    const k=el('div','ckey',rows.join('<br>'),wrap);
+    const bb=el('div','btns','',wrap);bb.style.cssText='margin:4px 8px 2px;justify-content:center';const tg=el('button','btn',rad?'Show degrees':'Show radians',bb);tg.onclick=()=>{rad=!rad;draw();};
+  };
+  draw();
+}
+function stepHTML(t,i,hide){return `<div class="step${hide?' hide':''}"><span class="sn">${i+1}</span><div>${t.t}${t.why?' <button class="how">How?</button><div class="whybox">'+t.why+'</div>':''}</div></div>`;}
+function wireHow(root){root.querySelectorAll('.how').forEach(b=>{b.onclick=e=>{e.stopPropagation();const w=b.nextElementSibling;w.classList.toggle('show');b.textContent=w.classList.contains('show')?'Hide':'How?';};});}
+const KEY='clep-weak15-v1';let st={cur:0,ans:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x.cur==='number'&&x.ans)st=x;}catch(e){}
+if(!(st.cur>=0&&st.cur<Q.length))st.cur=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+let pick=null,hintOn=false,last=-1,refFor=-1,lastW='';
+const secs=[...new Set(Q.map(q=>q.sec))];
+secs.forEach(sc=>{const b=el('button','btn',sc,$('secnav'));b.onclick=()=>{st.cur=Q.findIndex(q=>q.sec===sc);save();render();};});
+const LF=(e,args)=>{try{return new Function(...args,'with(Math){return ('+e+');}');}catch(err){return ()=>NaN;}};
+const nf=(v,d)=>{if(!isFinite(v))return 'undefined';const r=Math.round(v*10**d)/10**d;return (r<0?'−':'')+Math.abs(r).toLocaleString('en-US',{maximumFractionDigits:d});};
+function lrow(box,label,min,max,step,val,on){const w=el('div','lrow','',box);el('span','ll',label,w);const r=el('input','','',w);r.type='range';r.min=min;r.max=max;r.step=step;r.value=val;r.setAttribute('aria-label',label.replace(/<[^>]+>/g,''));const v=el('b','lv','',w);const up=()=>{v.textContent=nf(+r.value,3);on(+r.value);};r.addEventListener('input',up);return up;}
+function svgBox(box,w,h){const s=S('svg',{viewBox:`0 0 ${w} ${h}`,class:'labsvg'},box);return s;}
+function T(s,x,y,t,a){const e=S('text',Object.assign({x,y,'font-size':12,fill:css('--ink')},a||{}),s);e.textContent=t;return e;}
+const LABS={
+graph(box,L){const W=360,H=250,X0=L.x[0],X1=L.x[1],Y0=L.y[0],Y1=L.y[1];const p={};(L.params||[]).forEach(q=>p[q.n]=q.v);
+  const fs=L.fns.map(f=>LF(f.f,['x','p']));const sx=x=>(x-X0)/(X1-X0)*W,sy=y=>H-(y-Y0)/(Y1-Y0)*H;
+  const s=svgBox(box,W,H);const rd=el('div','lread','',box);const ctr=el('div','lctr','',box);let tx=L.trace?L.trace.v:null;
+  const R=i=>{let c=0,prev=null;for(let k=0;k<=2000;k++){const x=X0+(X1-X0)*k/2000;const y=fs[i](x,p);if(!isFinite(y)){prev=null;continue;}if(prev!=null&&(prev<0)!==(y<0)&&Math.abs(y-prev)<(Y1-Y0))c++;if(y===0)c++;prev=y===0?null:y;}return c;};
+  const draw=()=>{s.innerHTML='';const gx=L.gx||1,gy=L.gy||1;
+    for(let x=Math.ceil(X0/gx)*gx;x<=X1+1e-9;x+=gx)S('line',{x1:sx(x),x2:sx(x),y1:0,y2:H,stroke:css('--line'),'stroke-width':.6},s);
+    for(let y=Math.ceil(Y0/gy)*gy;y<=Y1+1e-9;y+=gy)S('line',{x1:0,x2:W,y1:sy(y),y2:sy(y),stroke:css('--line'),'stroke-width':.6},s);
+    if(Y0<0&&Y1>0)S('line',{x1:0,x2:W,y1:sy(0),y2:sy(0),stroke:css('--zero'),'stroke-width':1.4},s);
+    if(X0<0&&X1>0)S('line',{x1:sx(0),x2:sx(0),y1:0,y2:H,stroke:css('--zero'),'stroke-width':1.4},s);
+    if(L.lx)T(s,W-4,(Y0<0&&Y1>0?sy(0):H)-5,L.lx,{'text-anchor':'end',fill:css('--muted')});
+    if(L.shade){const c=LF(L.shade.f,['x','p']);let st=null;const seg=(a,b)=>S('line',{x1:sx(a),x2:sx(b),y1:sy(0),y2:sy(0),stroke:css(L.shade.c||'--pos'),'stroke-width':7,'stroke-opacity':.55,'stroke-linecap':'round'},s);for(let k=0;k<=600;k++){const x=X0+(X1-X0)*k/600;const on=!!c(x,p);if(on&&st==null)st=x;if((!on||k===600)&&st!=null){seg(st,on?x:x-(X1-X0)/600);st=null;}}}
+    (L.hl||[]).forEach(h=>{const y=typeof h==='object'?LF(h.y,['p'])(p):h;S('line',{x1:0,x2:W,y1:sy(y),y2:sy(y),stroke:css(h.c||'--neg'),'stroke-width':1.6,'stroke-dasharray':'6 4'},s);if(h.l)T(s,4,sy(y)-5,h.l,{fill:css(h.c||'--neg'),'font-weight':700});});
+    (L.vl||[]).forEach(v=>{const x=typeof v==='object'?v.x:v;S('line',{x1:sx(x),x2:sx(x),y1:0,y2:H,stroke:css(v.c||'--neg'),'stroke-width':1.6,'stroke-dasharray':'6 4'},s);if(v.l)T(s,sx(x)+4,14,v.l,{fill:css(v.c||'--neg'),'font-weight':700});});
+    L.fns.forEach((f,i)=>{let d='',pen=false,py=null;for(let k=0;k<=900;k++){const x=X0+(X1-X0)*k/900;const y=fs[i](x,p);const ok=isFinite(y)&&y>Y0-(Y1-Y0)*2&&y<Y1+(Y1-Y0)*2;if(ok&&pen&&py!=null&&Math.abs(y-py)>(Y1-Y0)*1.5)pen=false;if(ok){d+=(pen?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1);pen=true;py=y;}else{pen=false;py=null;}}
+      S('path',{d,fill:'none',stroke:css(f.c||'--force'),'stroke-width':f.w||2.6,'stroke-dasharray':f.dash||'','stroke-opacity':f.o||1},s);
+      if(f.l){const lx=f.lx!=null?f.lx:X0+(X1-X0)*0.82;const ly=fs[i](lx,p);if(isFinite(ly))T(s,Math.min(W-4,sx(lx)),Math.max(12,Math.min(H-4,sy(ly)-7)),f.l,{fill:css(f.c||'--force'),'font-weight':800,'text-anchor':'middle'});}});
+    (L.pts||[]).forEach(q=>{const y=typeof q.y==='string'?LF(q.y,['p'])(p):q.y,x=typeof q.x==='string'?LF(q.x,['p'])(p):q.x;S('circle',{cx:sx(x),cy:sy(y),r:5,fill:q.hole?css('--card'):css(q.c||'--ink'),stroke:css(q.c||'--ink'),'stroke-width':2},s);if(q.l)T(s,sx(x)+8,sy(y)-8,q.l,{'font-weight':700,fill:css(q.c||'--ink')});});
+    if(tx!=null){S('line',{x1:sx(tx),x2:sx(tx),y1:0,y2:H,stroke:css('--muted'),'stroke-width':1},s);L.fns.forEach((f,i)=>{const y=fs[i](tx,p);if(isFinite(y)&&y>=Y0&&y<=Y1)S('circle',{cx:sx(tx),cy:sy(y),r:5.5,fill:css(f.c||'--force')},s);});}
+    const v=L.fns.map((f,i)=>fs[i](tx,p));rd.innerHTML=L.read?LF(L.read,['x','p','v','R','nf'])(tx,p,v,R,nf):'';};
+  (L.params||[]).forEach(q=>lrow(ctr,q.l||q.n,q.min,q.max,q.s||.1,q.v,val=>{p[q.n]=val;draw();})());
+  if(L.trace)lrow(ctr,L.trace.l||'move x',X0,X1,L.trace.s||(X1-X0)/400,tx,val=>{tx=val;draw();})();
+  draw();},
+circle(box,L){const W=330,H=290,cx=165,cy=145,r=105;let a=L.deg;const s=svgBox(box,W,H);const rd=el('div','lread','',box);const ctr=el('div','lctr','',box);const sc=L.scale||1;
+  const ex=(d,i)=>{const k=((Math.round(d)%360)+360)%360;return (Math.abs(d-Math.round(d))<1e-9&&CO[k])?CO[k][i]:null;};
+  const draw=()=>{s.innerHTML='';const t=a*Math.PI/180,c=Math.cos(t),sn=Math.sin(t);
+    S('line',{x1:10,x2:W-10,y1:cy,y2:cy,stroke:css('--zero')},s);S('line',{x1:cx,x2:cx,y1:10,y2:H-10,stroke:css('--zero')},s);
+    S('circle',{cx,cy,r,fill:'none',stroke:css('--ink'),'stroke-width':1.6},s);
+    if(L.line){const v=L.line.v;if(L.line.k==='h'){S('line',{x1:20,x2:W-20,y1:cy-v*r,y2:cy-v*r,stroke:css('--neg'),'stroke-width':1.6,'stroke-dasharray':'6 4'},s);T(s,W-20,cy-v*r-6,'sin = '+L.line.l,{'text-anchor':'end',fill:css('--neg'),'font-weight':700});}else{S('line',{y1:15,y2:H-15,x1:cx+v*r,x2:cx+v*r,stroke:css('--neg'),'stroke-width':1.6,'stroke-dasharray':'6 4'},s);T(s,cx+v*r+5,22,'cos = '+L.line.l,{fill:css('--neg'),'font-weight':700});}
+      (L.line.sols||[]).forEach(d=>{const u=d*Math.PI/180;S('circle',{cx:cx+r*Math.cos(u),cy:cy-r*Math.sin(u),r:6,fill:'none',stroke:css('--neg'),'stroke-width':2.5},s);});}
+    if(L.sum){[L.sum[0],L.sum[0]+L.sum[1]].forEach((d,i)=>{const u=d*Math.PI/180;S('line',{x1:cx,y1:cy,x2:cx+r*Math.cos(u),y2:cy-r*Math.sin(u),stroke:css(i?'--neg':'--ke'),'stroke-width':1.6,'stroke-dasharray':'4 3'},s);});}
+    if(L.double){const u=2*t;S('line',{x1:cx,y1:cy,x2:cx+r*Math.cos(u),y2:cy-r*Math.sin(u),stroke:css('--ke'),'stroke-width':2.4,'stroke-dasharray':'5 3'},s);S('circle',{cx:cx+r*Math.cos(u),cy:cy-r*Math.sin(u),r:5,fill:css('--ke')},s);T(s,cx+(r+14)*Math.cos(u),cy-(r+14)*Math.sin(u),'2θ',{fill:css('--ke'),'font-weight':800,'text-anchor':'middle'});}
+    const px=cx+r*c,py=cy-r*sn;
+    S('path',{d:`M${cx+22} ${cy} A22 22 0 ${(((a%360)+360)%360)>180?1:0} 0 ${cx+22*c} ${cy-22*sn}`,fill:'none',stroke:css('--ke'),'stroke-width':2},s);
+    S('line',{x1:cx,y1:cy,x2:px,y2:cy,stroke:css('--force'),'stroke-width':4},s);S('line',{x1:px,y1:cy,x2:px,y2:py,stroke:css('--pos'),'stroke-width':4},s);
+    S('line',{x1:cx,y1:cy,x2:px,y2:py,stroke:css('--ink'),'stroke-width':2},s);S('circle',{cx:px,cy:py,r:7,fill:css('--neg')},s);
+    T(s,(cx+px)/2,cy+(sn>=0?16:-8),'cos',{fill:css('--force'),'font-weight':800,'text-anchor':'middle'});T(s,px+(c>=0?6:-6),(cy+py)/2,'sin',{fill:css('--pos'),'font-weight':800,'text-anchor':c>=0?'start':'end'});
+    const q=a%90===0?'on an axis':'Quadrant '+['I','II','III','IV'][Math.floor((((a%360)+360)%360)/90)];
+    const C=ex(a,0),Sn=ex(a,1);const dd=(((a%360)+360)%360);const rl=(Math.abs(a-Math.round(a))<1e-9&&RADL[dd])?RADL[dd]:(t.toFixed(2));
+    let h=`<b>θ = ${nf(a,1)}° = ${rl} rad</b> (${q})<br><span style="color:var(--force)">cos θ = ${C?C+' ≈ ':''}${nf(c,3)}</span> (left/right)&nbsp; <span style="color:var(--pos)">sin θ = ${Sn?Sn+' ≈ ':''}${nf(sn,3)}</span> (up/down)`;
+    if(L.tan)h+=`<br><b>tan θ = sin ÷ cos = ${Math.abs(c)<1e-9?'undefined (cos is 0)':nf(sn/c,3)}</b>`;
+    if(L.sq)h+=`<br>cos² + sin² = ${nf(c*c,3)} + ${nf(sn*sn,3)} = <b>${nf(c*c+sn*sn,3)}</b> (always 1)`;
+    if(L.double)h+=`<br>cos²θ − sin²θ = ${nf(c*c-sn*sn,3)} &nbsp;and&nbsp; <span style="color:var(--ke)">cos 2θ = ${nf(Math.cos(2*t),3)}</span> (the same!)`;
+    if(sc!==1)h+=`<br>Grow the circle to radius ${sc}: x = ${nf(sc*c,2)}, y = ${nf(sc*sn,2)}`;
+    if(L.sum){const A=L.sum[0],B=L.sum[1];h=`<b>${A}° + ${B}° = ${A+B}°</b><br>sin ${A+B}° ≈ ${nf(Math.sin((A+B)*Math.PI/180),4)}<br>sin ${A}° + sin ${B}° ≈ ${nf(Math.sin(A*Math.PI/180)+Math.sin(B*Math.PI/180),4)} (too big: you cannot just add)<br>(√6 + √2) ÷ 4 ≈ ${nf((Math.sqrt(6)+Math.sqrt(2))/4,4)}`;}
+    rd.innerHTML=h;};
+  if(!L.sum)lrow(ctr,'angle θ (degrees)',L.min!=null?L.min:0,L.max||360,L.snap?15:1,a,v=>{a=v;draw();})();else draw();},
+tri(box,L){const W=360,H=230;const s=svgBox(box,W,H);const rd=el('div','lread','',box);const ctr=el('div','lctr','',box);const p=Object.assign({},L.v);const D=Math.PI/180;
+  const draw=()=>{s.innerHTML='';let a,b,c,A,B,C;
+    if(L.mode==='aas'){A=p.A;B=p.B;C=180-A-B;a=p.a;b=a*Math.sin(B*D)/Math.sin(A*D);c=a*Math.sin(C*D)/Math.sin(A*D);}
+    else{a=p.a;b=p.b;c=p.c;if(a+b<=c||a+c<=b||b+c<=a){rd.innerHTML='<b style="color:var(--neg)">These sides cannot close into a triangle: the two short ones must add to more than the long one.</b>';return;}
+      C=Math.acos((a*a+b*b-c*c)/(2*a*b))/D;A=Math.acos((b*b+c*c-a*a)/(2*b*c))/D;B=180-A-C;}
+    if(C<=0){rd.innerHTML='<b style="color:var(--neg)">Angles A and B already use up 180°. Make them smaller.</b>';return;}
+    const Ax=0,Ay=0,Bx=c,By=0,Cx=b*Math.cos(A*D),Cy=b*Math.sin(A*D);const xs=[Ax,Bx,Cx],ys=[Ay,By,Cy];const mnx=Math.min(...xs),mxx=Math.max(...xs),mxy=Math.max(...ys);const k=Math.min((W-90)/(mxx-mnx),(H-70)/mxy);
+    const P=(x,y)=>[45+(x-mnx)*k,H-36-y*k];const pA=P(Ax,Ay),pB=P(Bx,By),pC=P(Cx,Cy);
+    S('polygon',{points:[pA,pB,pC].map(q=>q.join(',')).join(' '),fill:css('--soft'),stroke:css('--ink'),'stroke-width':2},s);
+    const big=Math.max(A,B,C);const lab=(q,t,ang)=>T(s,q[0],q[1],t,{'font-weight':800,'text-anchor':'middle',fill:css(Math.abs(ang-big)<1e-9?'--neg':'--force')});
+    lab([pA[0]-10,pA[1]-8],'A '+nf(A,1)+'°',A);lab([pB[0]+10,pB[1]-8],'B '+nf(B,1)+'°',B);lab([pC[0],pC[1]-10],'C '+nf(C,1)+'°',C);
+    const G=[(pA[0]+pB[0]+pC[0])/3,(pA[1]+pB[1]+pC[1])/3];const mid=(u,v,t)=>{const mx=(u[0]+v[0])/2,my=(u[1]+v[1])/2;let dx=mx-G[0],dy=my-G[1];const L2=Math.hypot(dx,dy)||1;dx/=L2;dy/=L2;T(s,mx+dx*22,my+dy*16+4,t,{'text-anchor':'middle',fill:css('--ke'),'font-weight':700});};
+    mid(pB,pC,'a = '+nf(a,2));mid(pA,pC,'b = '+nf(b,2));mid(pA,pB,'c = '+nf(c,2));
+    rd.innerHTML=`Side a is across from angle A, side b across from B, side c across from C.<br><b>a ÷ sin A = ${nf(a/Math.sin(A*D),2)}, b ÷ sin B = ${nf(b/Math.sin(B*D),2)}, c ÷ sin C = ${nf(c/Math.sin(C*D),2)}</b> (always equal: Law of Sines)<br><span style="color:var(--neg)">The biggest angle (red) is always across from the longest side.</span>`;};
+  L.sl.forEach(q=>lrow(ctr,q.l,q.min,q.max,q.s||1,p[q.n],v=>{p[q.n]=v;draw();})());draw();},
+wheel(box,L){const W=330,H=270;const s=svgBox(box,W,H);const rd=el('div','lread','',box);const ctr=el('div','lctr','',box);let t=0;
+  const draw=()=>{s.innerHTML='';const g=H-14,k=(H-40)/(L.H+L.R),cx=130,cy=g-L.H*k,r=L.R*k;const ang=-Math.PI/2+2*Math.PI*t/L.T;
+    S('line',{x1:0,x2:W,y1:g,y2:g,stroke:css('--zero'),'stroke-width':3},s);S('line',{x1:cx,x2:cx,y1:cy,y2:g,stroke:css('--muted'),'stroke-width':4},s);
+    S('circle',{cx,cy,r,fill:'none',stroke:css('--ink'),'stroke-width':2},s);for(let i=0;i<8;i++){const u=i*Math.PI/4;S('line',{x1:cx,y1:cy,x2:cx+r*Math.cos(u),y2:cy+r*Math.sin(u),stroke:css('--line')},s);}
+    const px=cx+r*Math.cos(ang),py=cy-r*Math.sin(ang);const h=L.H-L.R*Math.cos(2*Math.PI*t/L.T);
+    S('path',{d:`M${cx} ${cy+r} A${r} ${r} 0 ${(t/L.T)%1>.5?1:0} 0 ${px} ${py}`,fill:'none',stroke:css('--ke'),'stroke-width':5,'stroke-opacity':.7},s);
+    S('line',{x1:W-40,x2:W-40,y1:g,y2:g-h*k,stroke:css('--pos'),'stroke-width':8},s);T(s,W-40,g-h*k-8,nf(h,1)+' m',{'text-anchor':'middle','font-weight':800,fill:css('--pos')});
+    S('line',{x1:px,x2:W-40,y1:py,y2:py,stroke:css('--pos'),'stroke-dasharray':'4 4'},s);S('circle',{cx:px,cy:py,r:8,fill:css('--neg')},s);S('circle',{cx,cy,r:4,fill:css('--ink')},s);
+    T(s,cx+6,cy-6,'center '+L.H+' m',{fill:css('--muted')});
+    const turns=t/L.T;rd.innerHTML=`<b>Time ${nf(t,2)} min</b> = ${nf(turns,3)} of a turn = ${nf(turns*360,0)}° around.<br><b style="color:var(--pos)">Height = ${L.H} − ${L.R}·cos(${nf(turns*360,0)}°) = ${nf(h,1)} m</b>${L.speed?`<br>Distance the rider has traveled = turns × 2π × radius = ${nf(turns,3)} × 2π × ${L.R} = ${nf(turns*2*Math.PI*L.R,1)} m`:''}`;};
+  lrow(ctr,'time t (minutes)',0,L.tmax||L.T,0.05,0,v=>{t=v;draw();})();},
+spin(box,L){const W=330,H=220;const s=svgBox(box,W,H);const rd=el('div','lread','',box);const ctr=el('div','lctr','',box);let sec=0;
+  const draw=()=>{s.innerHTML='';const cx=110,cy=110,r=85;const turns=L.rpm/60*sec;const ang=2*Math.PI*turns;
+    S('circle',{cx,cy,r,fill:css('--soft'),stroke:css('--ink'),'stroke-width':3},s);S('line',{x1:cx,y1:cy,x2:cx+r*Math.cos(ang),y2:cy-r*Math.sin(ang),stroke:css('--ink'),'stroke-width':2},s);S('circle',{cx:cx+r*Math.cos(ang),cy:cy-r*Math.sin(ang),r:8,fill:css('--neg')},s);
+    T(s,cx,cy+r+18,'radius '+L.r+' m',{'text-anchor':'middle',fill:css('--muted')});
+    const d=turns*2*Math.PI*L.r;const bw=Math.min(100,d/(L.rpm/60*2*Math.PI*L.r*3)*100);S('rect',{x:215,y:H-20-bw*1.6,width:40,height:bw*1.6,fill:css('--ke'),rx:4},s);T(s,235,H-6,'road',{'text-anchor':'middle',fill:css('--muted')});
+    rd.innerHTML=`<b>After ${nf(sec,2)} s:</b> ${nf(turns,2)} turns (${L.rpm} turns per minute = ${nf(L.rpm/60,2)} per second)<br>One turn rolls one circumference: 2π × ${L.r} = ${nf(2*Math.PI*L.r,3)} m<br><b style="color:var(--ke)">Distance = ${nf(turns,2)} × ${nf(2*Math.PI*L.r,3)} = ${nf(d,2)} m. Speed = ${nf(L.rpm/60*2*Math.PI*L.r,2)} m every second</b>`;};
+  lrow(ctr,'time (seconds)',0,3,0.05,0,v=>{sec=v;draw();})();},
+arc(box,L){const W=300,H=240;const s=svgBox(box,W,H);const rd=el('div','lread','',box);const ctr=el('div','lctr','',box);const p={r:L.r,d:L.deg};
+  const draw=()=>{s.innerHTML='';const cx=150,cy=120,R=95,u=p.d*Math.PI/180;
+    S('circle',{cx,cy,r:R,fill:'none',stroke:css('--line'),'stroke-width':2},s);
+    S('path',{d:`M${cx} ${cy} L${cx+R} ${cy} A${R} ${R} 0 ${p.d>180?1:0} 0 ${cx+R*Math.cos(u)} ${cy-R*Math.sin(u)} Z`,fill:css('--soft'),stroke:css('--force'),'stroke-width':1.5},s);
+    S('path',{d:`M${cx+R} ${cy} A${R} ${R} 0 ${p.d>180?1:0} 0 ${cx+R*Math.cos(u)} ${cy-R*Math.sin(u)}`,fill:'none',stroke:css('--ke'),'stroke-width':6},s);
+    T(s,cx+R/2,cy+16,'r = '+nf(p.r,1),{'text-anchor':'middle',fill:css('--force'),'font-weight':700});
+    const full=2*Math.PI*p.r;rd.innerHTML=`Whole crust (circumference) = 2π × ${nf(p.r,1)} = ${nf(full,2)}<br>Your slice is ${nf(p.d,0)}° out of 360° = <b>${nf(p.d/360,3)}</b> of the circle<br><b style="color:var(--ke)">Arc = ${nf(p.d/360,3)} × ${nf(full,2)} = ${nf(p.d/360*full,2)}</b> &nbsp;(same as r × angle in radians = ${nf(p.r,1)} × ${nf(u,3)})`;};
+  lrow(ctr,'radius r',1,12,1,p.r,v=>{p.r=v;draw();})();lrow(ctr,'angle (degrees)',0,360,1,p.d,v=>{p.d=v;draw();})();},
+machine(box,L){const rd=el('div','mach','',box);const ctr=el('div','lctr','',box);let x=L.x[3];
+  const draw=()=>{let h='';const outs=[];L.rows.forEach((row,i)=>{let v=row.frm!=null?outs[row.frm]:x;h+=`<div class="mrow"><span class="mlab">${row.l}</span><span class="mbox in">${nf(v,3)}</span>`;row.ops.forEach(o=>{v=LF(o.f,['x'])(v);h+=`<span class="marrow">→ <i>${o.l}</i> →</span><span class="mbox">${nf(v,3)}</span>`;});outs.push(v);h+='</div>';});rd.innerHTML=h+(L.note?`<div class="mnote">${L.note}</div>`:'');};
+  lrow(ctr,L.xl||'input x',L.x[0],L.x[1],L.x[2],x,v=>{x=v;draw();})();},
+numline(box,L){const W=360,H=110;const s=svgBox(box,W,H);const rd=el('div','lread','',box);const ctr=el('div','lctr','',box);let x=L.x0;const X0=L.range[0],X1=L.range[1];const sx=v=>20+(v-X0)/(X1-X0)*(W-40);
+  const draw=()=>{s.innerHTML='';const y=60;S('line',{x1:10,x2:W-10,y1:y,y2:y,stroke:css('--ink'),'stroke-width':2},s);
+    for(let k=Math.ceil(X0);k<=X1;k++){S('line',{x1:sx(k),x2:sx(k),y1:y-5,y2:y+5,stroke:css('--ink')},s);T(s,sx(k),y+20,String(k).replace('-','−'),{'text-anchor':'middle','font-size':11});}
+    S('line',{x1:sx(L.c-L.r),x2:sx(L.c+L.r),y1:y,y2:y,stroke:css('--pos'),'stroke-width':8,'stroke-opacity':.5},s);
+    [L.c-L.r,L.c+L.r].forEach(e=>S('circle',{cx:sx(e),cy:y,r:6,fill:L.strict?css('--card'):css('--pos'),stroke:css('--pos'),'stroke-width':2.5},s));
+    S('circle',{cx:sx(L.c),cy:y,r:5,fill:css('--force')},s);T(s,sx(L.c),y-30,'center '+String(L.c).replace('-','−'),{'text-anchor':'middle',fill:css('--force'),'font-weight':700});
+    const d=Math.abs(x-L.c);const inside=L.strict?d<L.r:d<=L.r;S('line',{x1:sx(L.c),x2:sx(x),y1:y-12,y2:y-12,stroke:css('--ke'),'stroke-width':3},s);S('circle',{cx:sx(x),cy:y,r:8,fill:css(inside?'--pos':'--neg')},s);
+    rd.innerHTML=`<b>x = ${nf(x,2)}</b>. Distance from ${nf(L.c,0)} = |${nf(x,2)} − (${nf(L.c,0)})| = ${nf(d,2)}. ${inside?'<b style="color:var(--pos)">Close enough: it works.</b>':'<b style="color:var(--neg)">Too far: it does not work.</b>'}<br>${L.read||''}`;};
+  lrow(ctr,'move x',X0,X1,0.1,x,v=>{x=v;draw();})();},
+grow(box,L){const W=360,H=230;const s=svgBox(box,W,H);const rd=el('div','lread','',box);const ctr=el('div','lctr','',box);let n=L.n0||0;
+  const val=k=>L.start*Math.pow(L.mult,k);const top=Math.max(val(L.nmax),val(0),L.target||0)*1.12;const bw=(W-40)/(L.nmax+1);
+  const draw=()=>{s.innerHTML='';const g=H-22;for(let k=0;k<=L.nmax;k++){const v=val(k),h=v/top*(g-10);const on=k<=n;S('rect',{x:30+k*bw+3,y:g-h,width:bw-6,height:h,rx:3,fill:css(on?(L.target&&v>=L.target?'--pos':'--force'):'--line')},s);if(on&&bw>26)T(s,30+k*bw+bw/2,g-h-4,nf(v,L.d||0),{'text-anchor':'middle','font-size':10});T(s,30+k*bw+bw/2,g+14,String(k*(L.step||1)),{'text-anchor':'middle','font-size':10,fill:css('--muted')});}
+    if(L.target){const y=g-L.target/top*(g-10);S('line',{x1:28,x2:W-4,y1:y,y2:y,stroke:css('--neg'),'stroke-dasharray':'6 4','stroke-width':1.6},s);T(s,W-4,y-5,'goal '+nf(L.target,L.d||0),{'text-anchor':'end',fill:css('--neg'),'font-weight':700});}
+    T(s,6,H-4,L.unit,{fill:css('--muted'),'font-size':10});
+    rd.innerHTML=`<b>After ${n} ${L.word||'steps'}:</b> ${L.pre||''}${nf(L.start,L.d||0)} × ${L.ml||nf(L.mult,4)}<sup>${n}</sup> = <b>${L.pre||''}${nf(val(n),L.d||0)}</b>${L.target?(val(n)>=L.target?' <b style="color:var(--pos)">(reached the goal)</b>':' (not at the goal yet)'):''}${L.read?'<br>'+L.read:''}`;};
+  lrow(ctr,'number of '+(L.word||'steps'),0,L.nmax,1,n,v=>{n=v;draw();})();}
+};
+function lab(box,L){if(!L)return;const w=el('div','labbox','',box);el('div','lbl b','Try it: play with the lab',w);if(L.tip)el('div','ltip',L.tip,w);LABS[L.type](w,L);math(w);}
+
+function watch(q){const W=q.watch,box=$('wm');box.innerHTML='';
+  el('div','lbl g','Watch me',box);el('div','sub','1. Read the story. 2. Play with the lab. 3. Follow the example one step at a time.',box);
+  if(q.kid)el('div','kid','<b>Think of it like this</b>'+q.kid,box);
+  lab(box,q.lab);
+  el('div','wprob','<span class="exl">Example</span>'+W.prob,box);
+  const sw=el('div','',W.steps.map((t,i)=>`<div class="step${i>0?' hide':''}"><span class="sn">${i+1}</span><div><div class="say">${t.say}</div>${t.m?'<div class="sm">'+t.m+'</div>':''}</div></div>`).join(''),box);
+  const an=el('div','wans','Answer: '+W.ans,box);an.style.display='none';
+  const bb=el('div','btns','',box);const nb=el('button','btn main','Next step',bb),ab=el('button','btn','Show all steps',bb);
+  let n=1;const rows=[...sw.querySelectorAll('.step')];const up=()=>{rows.forEach((r,i)=>r.classList.toggle('hide',i>=n));an.style.display=n>=rows.length?'':'none';nb.style.display=ab.style.display=n>=rows.length?'none':'';};
+  nb.onclick=()=>{n++;up();};ab.onclick=()=>{n=rows.length;up();};up();
+  el('div','key','<b class="t">Formula to remember</b>'+q.key,box);el('div','easy','<b>The easy way:</b> '+q.easy,box);
+  math(box);}
+function render(){const q=Q[st.cur],i=st.cur,v=st.ans[i];const done=v!=null;
+  const d=$('dots');d.innerHTML='';Q.forEach((qq,j)=>{if(j>0&&qq.sec!==Q[j-1].sec)el('span','gap','',d);const a=st.ans[j];const b=el('button','dot'+(j===i?' cur':'')+(a!=null?(isOk(qq,a)?' ok':' bad'):''),String(qq.n),d);b.title=qq.n+'. '+qq.sec;b.setAttribute('aria-label','Question '+qq.n);b.onclick=()=>{st.cur=j;save();render();};});
+  const answered=Object.keys(st.ans).length,right=Q.filter((qq,j)=>isOk(qq,st.ans[j])===true).length;$('score').textContent=`${right} right out of ${answered} answered (${Q.length} questions)`;
+  if(i!==last){last=i;pick=null;hintOn=false;watch(q);}
+  $('qnum').innerHTML=`Question ${q.n} of ${Q.length}<span class="qtag">${q.sec}</span>`;
+  const qt=$('qtext');qt.innerHTML=q.q;math(qt);if(i!==refFor){refFor=i;const rf=$('ref');rf.innerHTML='';if(q.ref){const h=el('div','reftitle','The unit circle: find your special angles and their (cos, sin) here',rf);circ(rf,{ref:true,rad:q.ref.rad});}}
+  const O=$('opts');O.innerHTML='';if(q.type==='combo'){const box=el('div','combo','',O);const cur=done?v:pick;box.innerHTML=`<span class="ct">${q.tshow} =</span><input class="cn" id="cx" inputmode="numeric" placeholder="?" aria-label="first special angle" ${done?'disabled':''} value="${cur?cur.x:''}"><span>°</span><select id="cop" aria-label="plus or minus" ${done?'disabled':''}><option value="+">+</option><option value="-">−</option></select><input class="cn" id="cy" inputmode="numeric" placeholder="?" aria-label="second special angle" ${done?'disabled':''} value="${cur?cur.y:''}"><span>°</span>`;math(box);const cop=$('cop');cop.value=cur?cur.op:'-';if(!done){const upd=()=>{const x=$('cx').value.trim(),y=$('cy').value.trim();pick=(x!==''&&y!==''&&!isNaN(+x)&&!isNaN(+y))?{x:+x,op:cop.value,y:+y}:null;$('lock').disabled=pick==null;$('locknote').textContent=pick==null?'Type both angles and pick + or −. After you lock it, it cannot be changed.':'Your answer: '+showAns(q,pick)+'. Press Lock in my answer when you are sure.';};['cx','cy'].forEach(id=>$(id).addEventListener('input',upd));cop.addEventListener('change',upd);}}else{q.o.forEach((t,j)=>{const cls=done?(j===q.a?' right':j===v?' wrong':'')+' locked':(pick===j?' sel':'');const b=el('button','opt'+cls,`<span class="lt">${'ABCD'[j]}</span><span>${t}</span>`,O);b.setAttribute('aria-pressed',pick===j||v===j?'true':'false');b.onclick=()=>{if(st.ans[i]!=null)return;pick=j;render();};});math(O);}
+  $('actions').style.display=done?'none':'';$('locknote').style.display=done?'none':'';$('lock').disabled=pick==null;
+  $('locknote').textContent=pick==null?(q.type==='combo'?'Type both angles and pick + or −. After you lock it, it cannot be changed.':'Pick one answer first. After you lock it, it cannot be changed.'):(q.type==='combo'?'Your answer: '+showAns(q,pick):'You picked '+'ABCD'[pick])+'. Press Lock in my answer when you are sure.';
+  const h=$('hint');h.innerHTML='<b>Hint.</b> '+q.h;math(h);h.style.display=hintOn&&!done?'block':'none';$('hintBtn').textContent=hintOn?'Hide the hint':'Show a hint';
+  const ex=$('exp');ex.innerHTML='';if(done){const ok=isOk(q,v);const box=el('div','exp'+(ok?'':' bad'),'',ex);el('div','res',q.type==='combo'?(ok?'Correct! '+showAns(q,v)+' = '+q.target+'°, and both angles are special.':'Not quite: '+whyWrong(q,v)+'. One right answer is '+q.sample+'.'):(ok?'Correct! You picked '+'ABCD'[v]+'.':'Not quite. You picked '+'ABCD'[v]+', the answer is '+'ABCD'[q.a]+'.'),box);el('div','tip','Here is how to solve YOUR question. Press How? on any step.',box);
+    if(q.circle)circ(box,q.circle);const sw=el('div','',q.steps.map((t,k)=>stepHTML(t,k,false)).join(''),box);math(box);wireHow(box);}
+  if(!$('results').classList.contains('show'))return;results();}
+function results(){const R=$('results');R.innerHTML='';const right=Q.filter((q,j)=>isOk(q,st.ans[j])===true).length,answered=Object.keys(st.ans).length;
+  el('h2','',`My results: ${right} right out of ${answered} answered`,R).style.cssText='margin:0 0 10px;font-size:22px';
+  const bb=el('div','btns','',R);const cp=el('button','btn','Copy my results',bb);
+  const t=el('table','rtab','<tr><th>#</th><th>Topic</th><th>My answer</th><th>Correct</th><th></th></tr>',R);
+  Q.forEach((q,j)=>{const a=st.ans[j];const tr=el('tr','',`<td>${q.n}</td><td>${q.sec}</td><td>${showAns(q,a)}</td><td>${a!=null?corrText(q):''}</td><td class="r" style="color:var(${a==null?'--muted':isOk(q,a)?'--pos':'--neg'})">${a==null?'':isOk(q,a)?'right':'wrong'}</td>`,t);tr.style.cursor='pointer';tr.onclick=()=>{st.cur=j;save();render();window.scrollTo({top:0});};});
+  cp.onclick=()=>{const wrong=Q.filter((q,j)=>isOk(q,st.ans[j])===false).map(q=>q.n),skip=Q.filter((q,j)=>st.ans[j]==null).map(q=>q.n);const txt=`Trig test practice: ${right} right out of ${answered} answered. Wrong: ${wrong.join(', ')||'none'}. Not answered: ${skip.join(', ')||'none'}. Choices: `+Q.map((q,j)=>q.n+(st.ans[j]!=null?'='+showAns(q,st.ans[j]).replace(/ /g,''):'-')).join(' ');const done=()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy my results',1500);};try{navigator.clipboard.writeText(txt).then(done,()=>{prompt('Copy this:',txt);});}catch(e){prompt('Copy this:',txt);}};}
+$('lock').onclick=()=>{if(pick==null||st.ans[st.cur]!=null)return;st.ans[st.cur]=pick;st.t=st.t||{};st.t[st.cur]=Date.now();pick=null;save();render();};
+$('hintBtn').onclick=()=>{hintOn=!hintOn;render();};
+const go=k=>{st.cur=(st.cur+k+Q.length)%Q.length;save();render();window.scrollTo({top:$('dots').getBoundingClientRect().top+scrollY-20});};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('wrongOnly').onclick=()=>{for(let k=1;k<=Q.length;k++){const j=(st.cur+k)%Q.length;if(isOk(Q[j],st.ans[j])===false){st.cur=j;save();render();return;}}alert('No wrong answers right now.');};
+$('showRes').onclick=()=>{const R=$('results');R.classList.toggle('show');$('showRes').textContent=R.classList.contains('show')?'Hide my results':'My results';if(R.classList.contains('show')){results();R.scrollIntoView({behavior:'smooth'});}};
+$('reset').onclick=()=>{const t=prompt('This clears every saved answer on this device. Type RESET to continue.');if(t==='RESET'){st={cur:0,ans:{}};save();last=-1;refFor=-1;lastW='';render();}};
+render();
+});
+</script>
+</body>
+</html>
