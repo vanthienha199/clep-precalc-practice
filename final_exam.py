@@ -5,12 +5,12 @@ import json, re, importlib.util
 
 _sp = importlib.util.spec_from_file_location('final_qs', 'final_qs.py'); F = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(F)
 QS = F.QS
-assert len(QS) == 24
+assert len(QS) == 36
 
 src = open('checkup_src.html').read().replace('/*BASE*/', open('base.css').read())
 head = src[:src.index('</style>')]
 head = head.replace('<title>Trig Test Practice</title>', '<title>CLEP Precalculus Final Practice</title>')
-head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Final-day CLEP Precalculus practice: 12 questions with hints, then 12 in exam mode with a timer.">', head)
+head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Final-day CLEP Precalculus practice: 12 questions with hints, then two sets of 12 in exam mode with a timer.">', head)
 assert 'CLEP Precalculus Final Practice' in head
 
 CSS = """.kid{background:var(--card);border:1.5px solid color-mix(in oklab,var(--ke) 45%,var(--card));border-left:5px solid var(--ke);border-radius:12px;padding:10px 14px;margin:6px 0 12px;font-size:15.5px;line-height:1.6}
@@ -34,12 +34,12 @@ CSS = """.kid{background:var(--card);border:1.5px solid color-mix(in oklab,var(-
 .calcs.yes{color:var(--pos);border-color:var(--pos)}.calcs.no{color:var(--neg);border-color:var(--neg)}
 .say{font-size:15.5px;line-height:1.55}.sm{margin-top:4px;font-size:16.5px}
 .grid.solo{grid-template-columns:1fr;max-width:760px}
-.startgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
-@media (max-width:700px){.startgrid{grid-template-columns:1fr}}
+.startgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:14px 0}
+@media (max-width:900px){.startgrid{grid-template-columns:1fr}}
 .pick{display:block;text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:18px 20px;cursor:pointer;color:var(--ink);font:inherit;transition:border-color .15s ease-out,transform .15s ease-out}
 .pick:hover{border-color:var(--force);transform:translateY(-2px)}.pick:active{transform:scale(.98)}
 .pick b{display:block;font-size:21px;margin-bottom:6px}.pick span{display:block;color:var(--muted);font-size:15px;line-height:1.55}
-.pick.p2 b{color:var(--neg)}.pick.p1 b{color:var(--pos)}
+.pick.p2 b,.pick.p3 b{color:var(--neg)}.pick.p1 b{color:var(--pos)}
 .ptitle{font-size:22px;font-weight:800;margin:0 0 6px}
 .timer{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;background:var(--soft);border-radius:12px;padding:10px 14px;margin:0 0 10px;font-size:15px}
 .timer .clk{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -57,16 +57,17 @@ BODY = r"""</style>
 <div class="wrap">
   <div class="head">
     <h1>CLEP Precalculus: Final Practice</h1>
-    <p>24 new questions in two parts. <b>Part 1</b> keeps every helper open. <b>Part 2</b> is like the real test: no hints and a timer.</p>
-    <div class="secnav"><button class="btn" id="goStart">Start screen</button><button class="btn" id="go1">Part 1: with hints</button><button class="btn" id="go2">Part 2: exam mode</button></div>
+    <p>36 new questions in three parts. <b>Part 1</b> keeps every helper open. <b>Parts 2 and 3</b> are like the real test: no hints and a timer.</p>
+    <div class="secnav"><button class="btn" id="goStart">Start screen</button><button class="btn" id="go1">Part 1: with hints</button><button class="btn" id="go2">Part 2: exam mode</button><button class="btn" id="go3">Part 3: exam mode, set 2</button></div>
   </div>
   <div class="card" id="start">
     <div class="ptitle">Pick a part</div>
     <div class="startgrid">
       <button class="pick p1" id="s1"><b>Part 1: with hints</b><span>12 questions. The story, the lab and a Watch me example are open before you answer. Lock your answer, then read the steps.</span></button>
       <button class="pick p2" id="s2"><b>Part 2: exam mode, no hints</b><span>12 questions with a timer. The real CLEP gives you about 1.5 to 2 minutes per question. Story, lab, Watch me and How? open after you submit.</span></button>
+      <button class="pick p3" id="s3"><b>Part 3: exam mode, set 2</b><span>12 more new questions, same rules as Part 2: timer on, no hints until you submit. Same topics, new numbers.</span></button>
     </div>
-    <p class="tip" style="font-size:15px">Tonight you can redo both parts on your own: press <b>Clear my answers and start over</b> at the bottom of the page.</p>
+    <p class="tip" style="font-size:15px">Tonight you can redo every part on your own: press <b>Clear my answers and start over</b> at the bottom of the page.</p>
     <div id="sumbox"></div>
   </div>
   <div class="card hidden" id="quiz">
@@ -104,12 +105,14 @@ const CO={};
 const Q=/*Q*/;
 /*LABS*/
 const LT='ABCDE';
-const PQ={1:Q.filter(q=>q.part===1),2:Q.filter(q=>q.part===2)};
+const PQ={1:Q.filter(q=>q.part===1),2:Q.filter(q=>q.part===2),3:Q.filter(q=>q.part===3)};
 const KEY='clep-final-v1';
-const fresh=()=>({view:'start',c:{1:0,2:0},a:{1:{},2:{}},sub:false,t0:null,t1:null});
+const fresh=()=>({view:'start',c:{1:0,2:0,3:0},a:{1:{},2:{},3:{}},sub:false,t0:null,t1:null,p3:{sub:false,t0:null,t1:null}});
 let st=fresh();
-try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.a&&x.c)st=Object.assign(fresh(),x);}catch(e){}
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.a&&x.c){st=Object.assign(fresh(),x);st.a=Object.assign({1:{},2:{},3:{}},x.a);st.c=Object.assign({1:0,2:0,3:0},x.c);if(!st.p3||typeof st.p3!=='object')st.p3={sub:false,t0:null,t1:null};if(!['start','p1','p2','p3'].includes(st.view))st.view='start';}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const EX=p=>p===3?st.p3:st;
+const PN={1:'Part 1: with hints',2:'Part 2: exam mode',3:'Part 3: exam mode, set 2'};
 let pick=null,hintOn=false,last='';
 function stepHTML(t,i){return `<div class="step"><span class="sn">${i+1}</span><div>${t.t}${t.why?' <button class="how">How?</button><div class="whybox">'+t.why+'</div>':''}</div></div>`;}
 function wireHow(root){root.querySelectorAll('.how').forEach(b=>{b.onclick=e=>{e.stopPropagation();const w=b.nextElementSibling;w.classList.toggle('show');b.textContent=w.classList.contains('show')?'Hide':'How?';};});}
@@ -128,27 +131,31 @@ function watch(q){const W=q.watch,box=$('wm');box.innerHTML='';
 const right=p=>PQ[p].filter((q,j)=>st.a[p][j]===q.a).length;
 const answered=p=>Object.keys(st.a[p]).length;
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-function tick(){const tb=$('timer');if(st.view!=='p2'||!st.t0){tb.classList.add('hidden');return;}tb.classList.remove('hidden');
-  const end=st.sub?st.t1:Date.now();const s=Math.max(0,(end-st.t0)/1000);const n=answered(2);
+const curP=()=>st.view==='p1'?1:st.view==='p2'?2:st.view==='p3'?3:0;
+function tick(){const tb=$('timer');const p=curP();if(p<2||!EX(p).t0){tb.classList.add('hidden');return;}tb.classList.remove('hidden');const E=EX(p);
+  const end=E.sub?E.t1:Date.now();const s=Math.max(0,(end-E.t0)/1000);const n=answered(p);
   const lo=Math.floor(s/120)+1,hi=Math.floor(s/90)+1;const tgt=Math.min(12,lo)===Math.min(12,hi)?'question '+Math.min(12,lo):'question '+Math.min(12,lo)+' to '+Math.min(12,hi);
   const pace=n?s/n/60:0;
-  tb.innerHTML=st.sub?`<span>Time used</span><span class="clk">${fmt(s)}</span><span>for 12 questions. Target was 18:00 to 24:00 (1.5 to 2 min each). ${s<=24*60?'<span class="good">On pace for the real test.</span>':'<span class="late">Slower than the real test: practise speed tonight.</span>'}</span>`
+  tb.innerHTML=E.sub?`<span>Time used</span><span class="clk">${fmt(s)}</span><span>for 12 questions. Target was 18:00 to 24:00 (1.5 to 2 min each). ${s<=24*60?'<span class="good">On pace for the real test.</span>':'<span class="late">Slower than the real test: practise speed tonight.</span>'}</span>`
    :`<span>Time</span><span class="clk">${fmt(s)}</span><span>Target: 1.5 to 2 min per question, 18 to 24 min for all 12. By now aim to be on ${tgt}.</span><span>${n} answered${n?', '+pace.toFixed(1)+' min each so far':''}${s>24*60?' <span class="late">Past 24 min: guess, then move on.</span>':''}</span>`;}
 setInterval(tick,1000);
-function setView(v){st.view=v;if(v==='p2'&&!st.t0){st.t0=Date.now();}save();last='';render();window.scrollTo({top:0});}
+function setView(v){st.view=v;const p=curP();if(p>=2&&!EX(p).t0){EX(p).t0=Date.now();}save();last='';render();window.scrollTo({top:0});}
+function exSum(p){const E=EX(p);return E.sub?right(p)+' right out of 12 (submitted).':E.t0?answered(p)+' of 12 answered, not submitted yet.':'not started.';}
 function summary(){const b=$('sumbox');const p1=answered(1),r1=right(1);
-  b.innerHTML=`<p><b>Part 1:</b> ${p1?r1+' right out of '+p1+' answered.':'not started.'} <b>Part 2:</b> ${st.sub?right(2)+' right out of 12 (submitted).':st.t0?answered(2)+' of 12 answered, not submitted yet.':'not started.'}</p>`;}
+  b.innerHTML=`<p><b>Part 1:</b> ${p1?r1+' right out of '+p1+' answered.':'not started.'} <b>Part 2:</b> ${exSum(2)} <b>Part 3:</b> ${exSum(3)}</p>`;}
 function render(){
-  $('start').classList.toggle('hidden',st.view!=='start');$('quiz').classList.toggle('hidden',st.view==='start');
-  $('report').classList.toggle('hidden',!(st.view==='p2'&&st.sub));
-  if(st.view==='start'){summary();tick();return;}
-  const p=st.view==='p1'?1:2,L=PQ[p],i=st.c[p],q=L[i],v=st.a[p][i];
-  const exam=p===2&&!st.sub;
-  const done=p===1?v!=null:st.sub;
-  $('ptitle').textContent=p===1?'Part 1: with hints':(st.sub?'Part 2: exam mode, review':'Part 2: exam mode, no hints');
+  const p=curP();
+  $('start').classList.toggle('hidden',p!==0);$('quiz').classList.toggle('hidden',p===0);
+  const showRep=p>=2&&EX(p).sub;$('report').classList.toggle('hidden',!showRep);if(!showRep)$('report').innerHTML='';
+  if(p===0){summary();tick();return;}
+  const L=PQ[p],i=st.c[p],q=L[i],v=st.a[p][i];
+  const E=p>=2?EX(p):null;
+  const exam=p>=2&&!E.sub;
+  const done=p===1?v!=null:E.sub;
+  $('ptitle').textContent=p===1?'Part 1: with hints':(E.sub?PN[p]+', review':PN[p]+', no hints');
   tick();
-  const d=$('dots');d.innerHTML='';L.forEach((qq,j)=>{const a=st.a[p][j];let c='dot'+(j===i?' cur':'');if(a!=null){if(p===1||st.sub)c+=a===qq.a?' ok':' bad';else c+=' ok';}const b=el('button',c,String(j+1),d);b.setAttribute('aria-label','Question '+(j+1));b.onclick=()=>{st.c[p]=j;save();render();};});
-  $('score').textContent=p===1?`${right(1)} right out of ${answered(1)} answered (12 questions)`:st.sub?`Score: ${right(2)} out of 12`:`${answered(2)} of 12 answered`;
+  const d=$('dots');d.innerHTML='';L.forEach((qq,j)=>{const a=st.a[p][j];let c='dot'+(j===i?' cur':'');if(a!=null){if(!exam)c+=a===qq.a?' ok':' bad';else c+=' ok';}const b=el('button',c,String(j+1),d);b.setAttribute('aria-label','Question '+(j+1));b.onclick=()=>{st.c[p]=j;save();render();};});
+  $('score').textContent=p===1?`${right(1)} right out of ${answered(1)} answered (12 questions)`:E.sub?`Score: ${right(p)} out of 12`:`${answered(p)} of 12 answered`;
   $('grid').classList.toggle('solo',exam);$('wm').classList.toggle('hidden',exam);
   const key=p+':'+i+':'+exam;if(key!==last){last=key;pick=null;hintOn=false;if(exam)$('wm').innerHTML='';else watch(q);}
   $('qnum').innerHTML=`Question ${i+1} of 12`+(exam?'':`<span class="qtag">${q.topic}</span>`);
@@ -156,42 +163,42 @@ function render(){
   const O=$('opts');O.innerHTML='';
   q.o.forEach((t,j)=>{let cls;if(done)cls=(j===q.a?' right':j===v?' wrong':'')+' locked';else if(p===1)cls=pick===j?' sel':'';else cls=v===j?' sel':'';
     const b=el('button','opt'+cls,`<span class="lt">${LT[j]}</span><span>${t}</span>`,O);b.setAttribute('aria-pressed',(p===1?pick===j:v===j)?'true':'false');
-    b.onclick=()=>{if(done)return;if(p===1){pick=j;render();}else{st.a[2][i]=j;save();render();}};});
+    b.onclick=()=>{if(done)return;if(p===1){pick=j;render();}else{st.a[p][i]=j;save();render();}};});
   math(O);
   const ac=$('actions'),ln=$('locknote');
   if(p===1){ac.classList.toggle('hidden',done);ln.classList.toggle('hidden',done);$('hintBtn').classList.remove('hidden');$('lock').classList.remove('hidden');$('lock').disabled=pick==null;
     ln.textContent=pick==null?'Pick one answer first. After you lock it, it cannot be changed.':'You picked '+LT[pick]+'. Press Lock in my answer when you are sure.';}
-  else{ac.classList.add('hidden');ln.classList.toggle('hidden',st.sub);ln.textContent=v==null?'Tap an answer. You can change it until you submit Part 2.':'Saved: you picked '+LT[v]+'. You can change it until you submit.';}
+  else{ac.classList.add('hidden');ln.classList.toggle('hidden',E.sub);ln.textContent=v==null?`Tap an answer. You can change it until you submit Part ${p}.`:'Saved: you picked '+LT[v]+'. You can change it until you submit.';}
   const h=$('hint');h.innerHTML='<b>Hint.</b> '+q.h;math(h);h.style.display=p===1&&hintOn&&!done?'block':'none';$('hintBtn').textContent=hintOn?'Hide the hint':'Show a hint';
   const ex=$('exp');ex.innerHTML='';
   if(done){const ok=v===q.a;const box=el('div','exp'+(ok?'':' bad'),'',ex);
     el('div','res',v==null?'Not answered. The answer is '+LT[q.a]+'.':ok?'Correct! You picked '+LT[v]+'.':'Not quite. You picked '+LT[v]+', the answer is '+LT[q.a]+'.',box);
     el('div','tip','Here is how to solve YOUR question. Press How? on any step.',box);el('div','',q.steps.map(stepHTML).join(''),box);math(box);wireHow(box);}
-  $('subrow').classList.toggle('hidden',!exam);
-  if(exam){const n=answered(2);$('subnote').textContent=n<12?`${12-n} not answered yet.`:'All 12 answered. Check your work, then submit.';}
+  $('subrow').classList.toggle('hidden',!exam);$('submit').textContent='Submit Part '+p;
+  if(exam){const n=answered(p);$('subnote').textContent=n<12?`${12-n} not answered yet.`:'All 12 answered. Check your work, then submit.';}
   if(p===1&&answered(1)===12&&done){el('div','tip','<b>Part 1 done: '+right(1)+' out of 12.</b> When you are ready, go to Part 2 (exam mode).',ex).style.marginTop='12px';}
-  if(p===2&&st.sub)report();
+  if(p>=2&&E.sub)report(p);
 }
-function report(){const R=$('report');R.innerHTML='';const sc=right(2);
-  el('div','ptitle','Part 2 results',R);el('div','big',`${sc} out of 12 right`,R);
-  const s=(st.t1-st.t0)/1000;el('p','',`Time used: <b>${fmt(s)}</b> (target 18:00 to 24:00). Watch me, the story and the lab are now open on every question above: tap a number to review it.`,R);
-  const wrong=PQ[2].map((q,j)=>[q,j]).filter(([q,j])=>st.a[2][j]!==q.a);
+function report(p){const R=$('report');R.innerHTML='';const sc=right(p);const E=EX(p);
+  el('div','ptitle',`Part ${p} results`,R);el('div','big',`${sc} out of 12 right`,R);
+  const s=(E.t1-E.t0)/1000;el('p','',`Time used: <b>${fmt(s)}</b> (target 18:00 to 24:00). Watch me, the story and the lab are now open on every question above: tap a number to review it.`+(p===2&&!st.p3.sub?' <b>Ready for more? Try Part 3: exam mode, set 2.</b>':''),R);
+  const wrong=PQ[p].map((q,j)=>[q,j]).filter(([q,j])=>st.a[p][j]!==q.a);
   if(!wrong.length){el('p','','<b>Every answer is right. Great work.</b>',R);return;}
   el('div','lbl b','Questions to review ('+wrong.length+')',R);
-  wrong.forEach(([q,j])=>{const v=st.a[2][j];const b=el('div','rq','',R);
+  wrong.forEach(([q,j])=>{const v=st.a[p][j];const b=el('div','rq','',R);
     el('div','rh',`Question ${j+1} <span class="qtag">${q.topic}</span>`,b);el('div','prob',q.q,b);
     el('div','ra',`Your answer: <b style="color:var(--neg)">${v==null?'none':LT[v]+'. '+q.o[v]}</b>`,b);
     el('div','ra',`Correct answer: <b style="color:var(--pos)">${LT[q.a]}. ${q.o[q.a]}</b>`,b);
     el('div','',q.steps.map(stepHTML).join(''),b);
-    const go=el('button','btn','Open this question with Watch me',el('div','btns','',b));go.onclick=()=>{st.c[2]=j;save();render();window.scrollTo({top:$('quiz').offsetTop-10});};
+    const go=el('button','btn','Open this question with Watch me',el('div','btns','',b));go.onclick=()=>{st.c[p]=j;save();render();window.scrollTo({top:$('quiz').offsetTop-10});};
     math(b);wireHow(b);});}
 $('lock').onclick=()=>{if(pick==null||st.a[1][st.c[1]]!=null)return;st.a[1][st.c[1]]=pick;pick=null;save();render();};
 $('hintBtn').onclick=()=>{hintOn=!hintOn;render();};
-const go=k=>{const p=st.view==='p1'?1:2;st.c[p]=(st.c[p]+k+12)%12;save();render();window.scrollTo({top:$('quiz').offsetTop-10});};
+const go=k=>{const p=curP();st.c[p]=(st.c[p]+k+12)%12;save();render();window.scrollTo({top:$('quiz').offsetTop-10});};
 $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
-$('submit').onclick=()=>{const n=answered(2);if(n<12&&!confirm(`You left ${12-n} question${12-n>1?'s':''} blank. Submit Part 2 anyway?`))return;st.sub=true;st.t1=Date.now();st.c[2]=0;save();last='';render();$('report').scrollIntoView({behavior:'smooth'});};
-$('s1').onclick=$('go1').onclick=()=>setView('p1');$('s2').onclick=$('go2').onclick=()=>setView('p2');$('goStart').onclick=()=>setView('start');
-$('reset').onclick=()=>{if(!confirm('Clear every answer in Part 1 and Part 2 on this device and start over?'))return;st=fresh();save();last='';pick=null;render();window.scrollTo({top:0});};
+$('submit').onclick=()=>{const p=curP();const n=answered(p);if(n<12&&!confirm(`You left ${12-n} question${12-n>1?'s':''} blank. Submit Part ${p} anyway?`))return;const E=EX(p);E.sub=true;E.t1=Date.now();st.c[p]=0;save();last='';render();$('report').scrollIntoView({behavior:'smooth'});};
+$('s1').onclick=$('go1').onclick=()=>setView('p1');$('s2').onclick=$('go2').onclick=()=>setView('p2');$('s3').onclick=$('go3').onclick=()=>setView('p3');$('goStart').onclick=()=>setView('start');
+$('reset').onclick=()=>{if(!confirm('Clear every answer in Part 1, Part 2 and Part 3 on this device and start over?'))return;st=fresh();save();last='';pick=null;render();window.scrollTo({top:0});};
 render();
 });
 </script>
@@ -227,6 +234,6 @@ assert '\u2014' not in s, 'em-dash found at ' + s[s.index('\u2014') - 80:s.index
 assert 'trig-test-practice' not in s
 open('final.html', 'w').write(s)
 print('wrote final.html', len(s))
-print('answer letters P1', ''.join('ABCDE'[q['a']] for q in QS[:12]), 'P2', ''.join('ABCDE'[q['a']] for q in QS[12:]))
+print('answer letters P1', ''.join('ABCDE'[q['a']] for q in QS[:12]), 'P2', ''.join('ABCDE'[q['a']] for q in QS[12:24]), 'P3', ''.join('ABCDE'[q['a']] for q in QS[24:]))
 for q in QS:
     print(q['n'], 'ABCDE'[q['a']], 'calc' if q['calc'] else 'no-calc', q['topic'])

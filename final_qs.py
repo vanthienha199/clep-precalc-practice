@@ -19,7 +19,7 @@ def bis(f, lo, hi):
 
 YES = "' <b style=\"color:var(--pos)\">"
 QS = []
-POS = [2, 0, 4, 1, 3, 3, 1, 0, 4, 2, 4, 2, 1, 3, 0, 2, 4, 0, 3, 1, 4, 2, 0, 3]
+POS = [2, 0, 4, 1, 3, 3, 1, 0, 4, 2, 4, 2, 1, 3, 0, 2, 4, 0, 3, 1, 4, 2, 0, 3, 3, 0, 2, 4, 1, 1, 4, 3, 0, 2, 0, 1]
 
 
 def add(part, calc, topic, q, opts, hint, kid, lab, wprob, wsteps, wans, how, key, easy):
@@ -582,5 +582,274 @@ add(P2, False, 'Polynomial end behavior',
      (m(r'x\to\infty') + ': ' + m(r'f\to-\infty') + '. ' + m(r'x\to-\infty') + ': ' + m(r'f\to\infty') + '.', 'The second option ignored the minus. Both ends the same is for EVEN powers. 7 is the y-intercept, not an end.')],
     K_END, E_END)
 
-assert len(QS) == 24
-assert [q['part'] for q in QS] == [1] * 12 + [2] * 12
+
+# ================= PART 3: exam mode, set 2 =================
+P3 = 3
+b25 = (12500 / 18000) ** (1 / 3); a25 = 18000 / b25 ** 2
+ok(a25 * b25 ** 2, 18000); ok(a25 * b25 ** 5, 12500); ok(round(a25), 22953)
+ok(round(18000 + 2 * 5500 / 3), 21667); ok(round(18000 / b25), 20326); ok(round(18000 / (12500 / 18000) ** 2), 37325); ok(18000 * 18000 / 12500, 25920)
+ok(12500 * 0.8, 10000); ok(12500 * 0.8 ** 3, 6400)
+add(P3, True, 'Exponential model from two data points',
+    'A used car is worth $18,000 two years after it was bought and $12,500 five years after it was bought. Its value drops exponentially. About how much was it worth when it was new?',
+    ['about $22,953', 'about $21,667', 'about $20,326', 'about $37,325', 'about $25,920'],
+    '',
+    'A phone loses the same PERCENT of its value every year, not the same number of dollars. Two price tags at two times tell you the yearly multiplier, and then you can run time backwards to day 0.',
+    dict(type='graph', x=[0, 5], y=[0, 14000], gx=1, gy=2000, fns=[dict(f='12500*0.8**x', c='--force')], pts=[dict(x=1, y=10000, l='(1, 10000)', c='--ke'), dict(x=3, y=6400, l='(3, 6400)', c='--ke')], trace=dict(v=0, l='years t', s=0.05),
+         read="'Year '+nf(x,2)+': worth about <b>$'+nf(v[0],0)+'</b>'",
+         tip='Slide back to t = 0 to read the value when new.'),
+    'A machine is worth $10,000 after 1 year and $6,400 after 3 years, dropping exponentially. What was it worth new?',
+    [('One equation per data point.', m('ab=10000') + ' and ' + m('ab^3=6400')),
+     ('Divide. The a cancels.', m(r'b^2=\frac{6400}{10000}=0.64')),
+     ('Square root.', m('b=0.8') + ' (keeps 80% each year)'),
+     ('Run back one year from year 1.', m(r'a=\frac{10000}{0.8}=12{,}500'))],
+    '$12,500',
+    [(m(r'b^3=\frac{12500}{18000}\approx0.694') + ', so ' + m(r'b=\sqrt[3]{0.694}\approx0.886'), 'From year 2 to year 5 is 3 steps, so cube root.'),
+     (m(r'a=\frac{18000}{b^2}\approx\frac{18000}{0.784}\approx22{,}953'), '$21,667 is a straight-line guess. $20,326 divided by b only once (went back 1 year, not 2). $37,325 forgot the cube root. $25,920 multiplied by 18,000 ÷ 12,500 (the 3-year ratio) instead of going back 2 years.')],
+    K_EXP, E_EXP)
+
+a26 = asin(8 / 14); T26 = lambda h: 62 + 14 * sin(pi * (h - 9) / 12)
+h1 = 9 + a26 * 12 / pi; r2(h1, 11.32); ok(T26(h1), 70); r2(9 + (pi - a26) * 12 / pi, 18.68); ok(T26(9 + (pi - a26) * 12 / pi), 70)
+r2(a26 * 12 / pi, 2.32); r2(9 - a26 * 12 / pi, 6.68); r2(9 + 8 / 14, 9.57); assert abs(T26(9.57) - 70) > 1 and abs(T26(2.32) - 70) > 1 and abs(T26(6.68) - 70) > 1
+assert all(T26(i / 1000) < 70 for i in range(0, int(h1 * 1000) - 1))
+ok(50 + 10 * sin(pi * (10 - 8) / 12), 55)
+add(P3, True, 'Sine model: when does it reach a value?',
+    'The temperature is ' + m(r'T(h)=62+14\sin\left(\frac{\pi(h-9)}{12}\right)') + ' degrees F, h hours after midnight. Use RADIAN mode. What is the FIRST time after midnight that the temperature is 70 degrees F?',
+    [m(r'h\approx11.32'), m(r'h\approx18.68'), m(r'h\approx2.32'), m(r'h\approx6.68'), m(r'h\approx9.57')],
+    '',
+    'The temperature rises in the morning and falls at night, like a slow wave that repeats every day. Ask: at what clock time does the wave first reach the line you want?',
+    dict(type='graph', x=[0, 24], y=[35, 65], gx=2, gy=5, fns=[dict(f='50+10*sin(PI*(x-8)/12)', c='--force')], hl=[dict(y='55', l='55°', c='--neg')], trace=dict(v=6, l='hour h', s=0.02),
+         read="'h = '+nf(x,2)+': T = '+nf(v[0],2)+'°'+(abs(v[0]-55)<0.05?" + YES + "reaches 55</b>':'')",
+         tip='Slide the hour until the curve first meets the red line.'),
+    'The temperature is ' + m(r'T(h)=50+10\sin\left(\frac{\pi(h-8)}{12}\right)') + '. When does it first reach 55 degrees?',
+    [('Set it equal to 55.', m(r'50+10\sin\left(\frac{\pi(h-8)}{12}\right)=55')),
+     ('Subtract 50, divide by 10.', m(r'\sin\left(\frac{\pi(h-8)}{12}\right)=0.5')),
+     ('sin is 0.5 first at π/6.', m(r'\frac{\pi(h-8)}{12}=\frac{\pi}{6}')),
+     ('Multiply by 12/π, then add 8.', m('h-8=2') + ', so ' + m('h=10') + ' (10 AM)')],
+    m('h=10'),
+    [(m(r'\sin\left(\frac{\pi(h-9)}{12}\right)=\frac{8}{14}\approx0.571') + ', so ' + m(r'\frac{\pi(h-9)}{12}\approx0.608'), 'Or graph Y1 = T(X) and Y2 = 70 and intersect.'),
+     (m(r'h-9\approx0.608\cdot\frac{12}{\pi}\approx2.32') + ', so ' + m(r'h\approx11.32'), '18.68 is the SECOND time. 2.32 forgot to add 9. 6.68 subtracted 9. 9.57 added 8/14 to 9 without undoing the sine.')],
+    K_WAVE, E_WAVE)
+
+f27 = lambda x: log(x + 2) - 0.5 * x
+big27 = bis(f27, 0, 5); sm27 = bis(f27, -1.99, -1); r2(big27, 3.36); r2(sm27, -1.54); r2(0.5 * big27, 1.68)
+r2(bis(lambda x: log10(x + 2) - 0.5 * x, -1.5, 2), 0.94); r2(exp(2) - 2, 5.39); assert abs(f27(5.39)) > 0.5
+assert f27(-1.99) < 0 and f27(10) < 0 and f27(0) > 0
+tw27 = bis(lambda x: log(x + 1) - x / 3, 1, 10); r2(tw27, 5.71)
+add(P3, True, 'Calculator: graph and intersect with ln',
+    'Use your calculator. The equation ' + m(r'\ln(x+2)=0.5x') + ' has two solutions. What is the LARGER one?',
+    [m(r'x\approx3.36'), m(r'x\approx-1.54'), m(r'x\approx1.68'), m(r'x\approx0.94'), m(r'x\approx5.39')],
+    '',
+    'A slow climber (ln) and a steady ramp (a straight line). They cross twice. The question wants the crossing farther to the right.',
+    dict(type='graph', x=[-1, 8], y=[-1, 4], gx=1, gy=1, fns=[dict(f='log(x+1)', c='--force', l='ln(x + 1)', lx=1.5), dict(f='x/3', c='--ke', l='x/3', lx=7)], trace=dict(v=3, l='move x', s=0.01),
+         read="'x = '+nf(x,2)+': ln(x + 1) = '+nf(v[0],3)+', x/3 = '+nf(v[1],3)+(abs(v[0]-v[1])<0.01?" + YES + "they meet</b>':'')",
+         tip='The two graphs meet at x = 0 and once more on the right. Slide x to find the right one.'),
+    'Solve ' + m(r'\ln(x+1)=\frac x3') + ': find the larger solution.',
+    [('Y1 = ln(X + 1), Y2 = X/3.', ''),
+     ('Graph. They meet at x = 0 and again on the right.', ''),
+     ('2nd TRACE, intersect, move the cursor near the right crossing.', ''),
+     ('Read x.', m(r'x\approx5.71'))],
+    m(r'x\approx5.71'),
+    [('Y1 = ln(X + 2), Y2 = 0.5X. They cross near −1.54 and near 3.36.', 'Use ln (the LN key), not LOG.'),
+     ('Larger: ' + m(r'x\approx3.36'), '−1.54 is the smaller crossing. 1.68 is the y-value. 0.94 used LOG (base 10) instead of LN. 5.39 is e² − 2, from setting ln(x + 2) = 2.')],
+    K_INT, E_INT)
+
+c28 = acos(0.4)
+r2(c28, 1.16); r2(2 * pi - c28, 5.12); r2(pi - c28, 1.98); r2(pi + c28, 4.30)
+for x in [c28, 2 * pi - c28]: ok(5 * cos(x) - 2, 0)
+for x in [pi - c28, pi + c28]: ok(5 * cos(x) + 2, 0)
+s28 = asin(0.25); r2(s28, 0.25); r2(pi - s28, 2.89); ok(4 * sin(pi - s28) - 1, 0)
+add(P3, True, 'Trig equation on [0, 2π) with a calculator',
+    'Solve ' + m(r'5\cos x-2=0') + ' for ' + m(r'0\le x\lt2\pi') + '. Round to two decimals.',
+    [m(r'x\approx1.16') + ' and ' + m(r'x\approx5.12'), m(r'x\approx1.16') + ' only', m(r'x\approx1.16') + ' and ' + m(r'x\approx1.98'), m(r'x\approx1.16') + ' and ' + m(r'x\approx4.30'), m(r'x\approx1.98') + ' and ' + m(r'x\approx4.30')],
+    '',
+    'The calculator hands you one angle. The unit circle always has a twin angle with the same cos (mirror over the x-axis). Find both.',
+    dict(type='graph', x=[0, 6.3], y=[-6, 4], gx=0.785398, gy=1, fns=[dict(f='4*sin(x)-1', c='--force')], trace=dict(v=1, l='angle x', s=0.005),
+         read="'x = '+nf(x,3)+': 4 sin x − 1 = '+nf(v[0],3)+(abs(v[0])<0.03?" + YES + "a solution</b>':'')",
+         tip='Find both places from 0 to 2π where the curve crosses 0.'),
+    'Solve ' + m(r'4\sin x-1=0') + ' for ' + m(r'0\le x\lt2\pi') + '.',
+    [('Get sin alone.', m(r'\sin x=0.25')),
+     ('Calculator, RADIAN mode.', m(r'\sin^{-1}(0.25)\approx0.25')),
+     ('sin is also positive in quadrant II: π minus the angle.', m(r'\pi-0.25\approx2.89')),
+     ('Both answers.', m(r'x\approx0.25,\ 2.89'))],
+    m(r'x\approx0.25') + ' and ' + m(r'x\approx2.89'),
+    [(m(r'\cos x=0.4') + ', ' + m(r'\cos^{-1}(0.4)\approx1.16'), 'cos is positive in quadrants I and IV.'),
+     (m(r'2\pi-1.16\approx5.12') + '. Answers: 1.16 and 5.12', '"1.16 only" missed quadrant IV. 1.98 is π − 1.16, the sine twin, not the cosine twin. 4.30 is π + 1.16. 1.98 and 4.30 solve cos x = −0.4.')],
+    K_TEQ, E_TEQ)
+
+f29 = lambda x: (x * x - 5 * x + 6) / (x * x - x - 6)
+ok(9 - 15 + 6, 0); ok(9 - 3 - 6, 0); ok(Fr(3 - 2, 3 + 2), Fr(1, 5)); r2(f29(3.000001), 0.2); assert 4 + 2 - 6 == 0 and 4 - 10 + 6 == 0 and f29(1e7) > 0.99
+ok(Fr(2 + 1, 2 + 2), Fr(3, 4))
+add(P3, False, 'Where is the hole?',
+    'The graph of ' + m(r'f(x)=\frac{x^2-5x+6}{x^2-x-6}') + ' has a hole. Where is it?',
+    [m(r'\left(3,\ \frac15\right)'), m('(3,\\ 0)'), m(r'\left(-2,\ \frac15\right)'), m('(2,\\ 0)'), m('(3,\\ 1)')],
+    '',
+    'A hole is a single missing point, like one missing tile in a floor. To find how high the missing tile is, cancel first, then plug in.',
+    dict(type='graph', x=[-1, 5], y=[-3, 4], gx=1, gy=1, fns=[dict(f='(x*x-x-2)/(x*x-4)', c='--force')], pts=[dict(x=2, y=0.75, l='hole (2, 3/4)', c='--force', hole=True)], trace=dict(v=1, l='move x', s=0.01),
+         read="'x = '+nf(x,2)+': y = '+nf(v[0],3)+(abs(x-2)<0.006?' <b style=\"color:var(--neg)\">0 ÷ 0: the hole</b>':'')",
+         tip='Slide x close to 2. y gets close to 0.75, but at exactly x = 2 there is no point.'),
+    'Find the hole in ' + m(r'g(x)=\frac{x^2-x-2}{x^2-4}') + '.',
+    [('Factor.', m(r'\frac{(x-2)(x+1)}{(x-2)(x+2)}')),
+     ('(x − 2) cancels: hole at x = 2.', m(r'\frac{x+1}{x+2}')),
+     ('Plug x = 2 into what is LEFT.', m(r'\frac{2+1}{2+2}=\frac34')),
+     ('The hole is at', m(r'\left(2,\ \frac34\right)'))],
+    m(r'\left(2,\ \frac34\right)'),
+    [(m(r'\frac{(x-2)(x-3)}{(x-3)(x+2)}=\frac{x-2}{x+2}') + ', hole at x = 3', '(x − 3) cancels.'),
+     ('y: ' + m(r'\frac{3-2}{3+2}=\frac15') + '. Hole ' + m(r'\left(3,\ \frac15\right)'), '(3, 0) did not find the y. x = −2 is the vertical asymptote. (2, 0) is the x-intercept. y = 1 is the horizontal asymptote.')],
+    K_RAT, E_RAT)
+
+L30 = lambda f: f(1e7)
+r2(L30(lambda x: (3 - 8 * x ** 3) / (4 * x ** 3 + x)), -2.0); r2(L30(lambda x: (5 * x * x - 1) / (3 - x * x)), -5.0)
+assert Fr(-8, 4) == -2 and Fr(3, 1) == 3
+add(P3, False, 'Horizontal asymptote',
+    'What is the horizontal asymptote of ' + m(r'f(x)=\frac{3-8x^3}{4x^3+x}') + '?',
+    [m('y=-2'), m('y=2'), m('y=3'), m('y=0'), 'no horizontal asymptote'],
+    '',
+    'When x is a billion, the small terms are like pennies next to a fortune. Only the biggest-power terms matter.',
+    dict(type='graph', x=[-20, 20], y=[-10, 4], gx=5, gy=1, fns=[dict(f='(5*x*x-1)/(3-x*x)', c='--force')], hl=[dict(y='-5', l='y = −5', c='--ke')], trace=dict(v=10, l='move x', s=0.05),
+         read="'x = '+nf(x,2)+': y = '+nf(v[0],4)",
+         tip='Slide x far left or far right: y settles near −5.'),
+    'Horizontal asymptote of ' + m(r'\frac{5x^2-1}{3-x^2}') + '?',
+    [('Find the biggest power on top and bottom (they may not be written first).', m('5x^2') + ' and ' + m('-x^2')),
+     ('Same power.', ''),
+     ('Divide the numbers in front, signs included.', m(r'\frac{5}{-1}=-5')),
+     ('Asymptote', m('y=-5'))],
+    m('y=-5'),
+    [('Biggest powers: ' + m('-8x^3') + ' on top, ' + m('4x^3') + ' on the bottom.', 'The leading term is the biggest power, even when it is written second.'),
+     (m(r'\frac{-8}{4}=-2') + ', so ' + m('y=-2'), 'y = 2 lost the minus. y = 3 used the first number written (3). y = 0 is for a bigger bottom power. The powers are equal, so there IS a horizontal asymptote.')],
+    K_RAT, E_RAT)
+
+def dom31(x): return x * x - 3 * x - 10 > 0
+for x in [-5, -2.01, 5.01, 9]: assert dom31(x)
+for x in [-2, 0, 3, 5]: assert not dom31(x)
+assert all((x * x + x - 12 > 0) == (x < -4 or x > 3) for x in [i / 7 for i in range(-100, 100)])
+assert all(dom31(x) == (x < -2 or x > 5) for x in [i / 7 for i in range(-100, 100)])
+add(P3, False, 'Domain of a log of a quadratic',
+    'What is the domain of ' + m(r'f(x)=\log(x^2-3x-10)') + '?',
+    [m(r'x\lt-2') + ' or ' + m(r'x\gt5'), m(r'-2\lt x\lt5'), m(r'x\gt5'), m(r'x\le-2') + ' or ' + m(r'x\ge5'), 'all x except ' + m('-2') + ' and ' + m('5')],
+    '',
+    'log is a picky eater: only positive inputs. Find where the quadratic is above 0. A smile-shaped parabola is above 0 OUTSIDE its zeros.',
+    dict(type='graph', x=[-5, 6], y=[-14, 10], gx=1, gy=2, fns=[dict(f='x*x+x-12', c='--ke', dash='5 4', l='x² + x − 12', lx=4.5)], shade=dict(f='x*x+x-12>0', c='--pos'), trace=dict(v=0, l='move x', s=0.01),
+         read="'x = '+nf(x,2)+': x² + x − 12 = '+nf(v[0],2)+(v[0]>0?" + YES + "positive: log works</b>':' <b style=\"color:var(--neg)\">not positive: log undefined</b>')",
+         tip='Green on the x-axis marks where the dashed curve is above 0. That is the domain.'),
+    'Domain of ' + m(r'\log(x^2+x-12)') + '?',
+    [('Need the inside positive.', m(r'x^2+x-12\gt0')),
+     ('Factor.', m(r'(x+4)(x-3)\gt0')),
+     ('Zeros at −4 and 3. It opens up, so it is positive OUTSIDE them.', ''),
+     ('Domain', m(r'x\lt-4') + ' or ' + m(r'x\gt3'))],
+    m(r'x\lt-4') + ' or ' + m(r'x\gt3'),
+    [(m(r'x^2-3x-10=(x-5)(x+2)\gt0'), 'Zeros at 5 and −2. Opens up: positive outside the zeros.'),
+     (m(r'x\lt-2') + ' or ' + m(r'x\gt5'), 'Between −2 and 5 the inside is negative. x > 5 forgot the left part. ≤ and ≥ allow log 0. "All x except −2 and 5" treats it like a fraction, not a log.')],
+    K_DOM, E_DOM)
+
+ok(log(2) + log(2 + 3), log(10)); ok(4 + 6 - 10, 0); ok(25 - 15 - 10, 0); assert -5 < 0
+assert abs(log(3.5) + log(6.5) - log(10)) > 0.1 and abs(log(7) + log(10) - log(10)) > 0.1
+ok(log(2) + log(3), log(6))
+add(P3, False, 'Log equation that becomes a quadratic',
+    'Solve ' + m(r'\ln x+\ln(x+3)=\ln10') + '.',
+    [m('x=2') + ' only', m('x=2') + ' or ' + m('x=-5'), m('x=-5') + ' only', m('x=3.5'), m('x=7')],
+    '',
+    'Two logs added are one log of a product. When ln(A) = ln(B), the insides are equal. Then check: ln only takes positive inputs.',
+    dict(type='graph', x=[0, 5], y=[-3, 4], gx=1, gy=1, fns=[dict(f='log(x)+log(x+1)', c='--force')], hl=[dict(y=str(1.791759), l='ln 6', c='--neg')], trace=dict(v=1, l='move x', s=0.01),
+         read="'x = '+nf(x,2)+': ln x + ln(x + 1) = '+nf(v[0],3)+(abs(v[0]-log(6))<0.01?" + YES + "equals ln 6</b>':'')",
+         tip='Slide x until the curve meets the red line (ln 6).'),
+    'Solve ' + m(r'\ln x+\ln(x+1)=\ln6') + '.',
+    [('Combine.', m(r'\ln\big(x(x+1)\big)=\ln6')),
+     ('Insides are equal.', m('x^2+x=6')),
+     ('Factor.', m('(x+3)(x-2)=0')),
+     ('x = −3 makes ln(−3): not allowed.', m('x=2') + ' only')],
+    m('x=2'),
+    [(m('x(x+3)=10') + ', so ' + m('x^2+3x-10=0') + ', ' + m('(x+5)(x-2)=0'), 'ln A + ln B = ln(AB), and ln(AB) = ln 10 means AB = 10.'),
+     ('x = −5 gives ' + m(r'\ln(-5)') + ': thrown out. So x = 2 only.', '2 or −5 forgot to check. 3.5 added the insides (x + x + 3 = 10). 7 set only x + 3 = 10.')],
+    K_LOGQ, E_LOGQ)
+
+s33 = [pi / 3, 2 * pi / 3, 4 * pi / 3, 5 * pi / 3]
+for x in s33: ok(tan(x) ** 2, 3)
+for x in [pi / 6, 5 * pi / 6, 7 * pi / 6, 11 * pi / 6]: ok(tan(x) ** 2, 1 / 3)
+for x in [pi / 4, 3 * pi / 4, 5 * pi / 4, 7 * pi / 4]: ok(tan(x) ** 2, 1)
+add(P3, False, 'Trig equation with a square',
+    'Solve ' + m(r'\tan^2x=3') + ' for ' + m(r'0\le x\lt2\pi') + '.',
+    [m(r'x=\frac{\pi}{3},\ \frac{2\pi}{3},\ \frac{4\pi}{3},\ \frac{5\pi}{3}'), m(r'x=\frac{\pi}{3},\ \frac{4\pi}{3}'), m(r'x=\frac{\pi}{3}') + ' only', m(r'x=\frac{\pi}{6},\ \frac{5\pi}{6},\ \frac{7\pi}{6},\ \frac{11\pi}{6}'), m(r'x=\frac{\pi}{3},\ \frac{2\pi}{3}')],
+    '',
+    'Undoing a square gives TWO answers, a plus one and a minus one, like √9 being 3 or −3. Then each of those has angles all around the circle.',
+    dict(type='graph', x=[0, 6.3], y=[-1, 3], gx=0.785398, gy=0.5, fns=[dict(f='tan(x)**2', c='--force')], hl=[dict(y='1', l='y = 1', c='--neg')], trace=dict(v=0.5, l='angle x', s=0.005),
+         read="'x = '+nf(x,3)+' (= '+nf(x*180/PI,1)+'°): tan²x = '+nf(v[0],3)+(abs(v[0]-1)<0.02?" + YES + "a solution</b>':'')",
+         tip='Grid lines are every π/4 (45°). Count every place the curve meets the red line.'),
+    'Solve ' + m(r'\tan^2x=1') + ' for ' + m(r'0\le x\lt2\pi') + '.',
+    [('Square root both sides: plus AND minus.', m(r'\tan x=1') + ' or ' + m(r'\tan x=-1')),
+     ('tan x = 1 in quadrants I and III.', m(r'\frac{\pi}{4},\ \frac{5\pi}{4}')),
+     ('tan x = −1 in quadrants II and IV.', m(r'\frac{3\pi}{4},\ \frac{7\pi}{4}')),
+     ('All four.', m(r'\frac{\pi}{4},\ \frac{3\pi}{4},\ \frac{5\pi}{4},\ \frac{7\pi}{4}'))],
+    'four answers: ' + m(r'\frac{\pi}{4},\ \frac{3\pi}{4},\ \frac{5\pi}{4},\ \frac{7\pi}{4}'),
+    [(m(r'\tan x=\pm\sqrt3'), 'A square root gives plus and minus.'),
+     (m(r'\tan x=\sqrt3') + ': ' + m(r'\frac{\pi}{3},\ \frac{4\pi}{3}') + '. ' + m(r'\tan x=-\sqrt3') + ': ' + m(r'\frac{2\pi}{3},\ \frac{5\pi}{3}'), 'π/3 and 4π/3 forgot the minus. π/3 only forgot the minus and quadrant III. π/6 and friends solve tan x = ±1/√3. π/3 and 2π/3 stopped at π.')],
+    K_TEQ, E_TEQ)
+
+for t in [0.3, 1.1, 2.0, 4.4]:
+    ok((sin(t) + cos(t)) ** 2 + (sin(t) - cos(t)) ** 2, 2)
+    ok((sin(t) + cos(t)) ** 2 - (sin(t) - cos(t)) ** 2, 2 * sin(2 * t))
+for t in [0.3, 1.1]:
+    for wrong in [1, 2 + 2 * sin(2 * t), 2 * sin(2 * t), 0]: assert abs(wrong - 2) > 0.05
+add(P3, False, 'Identity: add the two squares',
+    'Simplify ' + m(r'(\sin x+\cos x)^2+(\sin x-\cos x)^2') + '.',
+    ['2', '1', m(r'2+2\sin2x'), m(r'2\sin2x'), '0'],
+    '',
+    'Two packages, each unpacks into three pieces. The middle pieces are opposites, like +5 and −5, so they cancel.',
+    dict(type='graph', x=[0, 6.3], y=[-2.5, 2.5], gx=0.785398, gy=0.5, fns=[dict(f='(sin(x)+cos(x))**2-(sin(x)-cos(x))**2', c='--force', w=5, o=0.45), dict(f='2*sin(2*x)', c='--ke', dash='6 4')], trace=dict(v=1, l='angle x', s=0.01),
+         read="'x = '+nf(x,2)+': difference of squares = '+nf(v[0],4)+', 2 sin 2x = '+nf(v[1],4)",
+         tip='The thick curve and the dashed curve are the same curve at every x.'),
+    'Simplify ' + m(r'(\sin x+\cos x)^2-(\sin x-\cos x)^2') + '.',
+    [('First square.', m(r'1+2\sin x\cos x')),
+     ('Second square.', m(r'1-2\sin x\cos x')),
+     ('Subtract: the 1s cancel, the middles add.', m(r'4\sin x\cos x')),
+     ('2 sin x cos x = sin 2x.', m(r'2\sin2x'))],
+    m(r'2\sin2x'),
+    [(m(r'(1+\sin2x)+(1-\sin2x)'), 'Each square is 1 ± sin 2x.'),
+     ('The sin 2x parts cancel: ' + m('=2'), '1 counted the 1 only once. 2 + 2 sin 2x added the middles instead of canceling. 2 sin 2x is the answer for the DIFFERENCE. 0 canceled everything.')],
+    K_ID, E_ID)
+
+ok(abs(3 - (-2)), 5); ok(abs(-2), 2); ok(abs(1), 1)
+ok(abs(2 - (-1)), 3)
+add(P3, False, 'Circle tangent to a line',
+    'A circle has center ' + m('(1,\\ -2)') + ' and is tangent to the line ' + m('y=3') + '. What is its equation?',
+    [m('(x-1)^2+(y+2)^2=25'), m('(x-1)^2+(y+2)^2=5'), m('(x+1)^2+(y-2)^2=25'), m('(x-1)^2+(y+2)^2=4'), m('(x-1)^2+(y+2)^2=1')],
+    '',
+    'A balloon tied so it just touches a ceiling. The radius is the straight-up distance from the center to the ceiling.',
+    dict(type='graph', x=[-7, 3], y=[-2, 6], gx=1, gy=1, fns=[dict(f='2+sqrt(9-(x+3)**2)', c='--force'), dict(f='2-sqrt(9-(x+3)**2)', c='--force')], hl=[dict(y='-1', l='line y = −1', c='--ke')], pts=[dict(x=-3, y=2, l='center (−3, 2)', c='--neg'), dict(x=-3, y=-1, l='touch', c='--ke')],
+         read="'From the center (−3, 2) straight down to y = −1 is 3. Radius 3, so r² = 9.'",
+         tip='The circle just touches the line at one point, straight below the center.'),
+    'Center ' + m('(-3,\\ 2)') + ', tangent to ' + m('y=-1') + '. Equation?',
+    [('Distance from the center to the line: compare y-values.', m('|2-(-1)|=3')),
+     ('That is the radius.', m('r=3') + ', ' + m('r^2=9')),
+     ('Center in, signs flip.', m('(x+3)^2+(y-2)^2')),
+     ('Equation', m('(x+3)^2+(y-2)^2=9'))],
+    m('(x+3)^2+(y-2)^2=9'),
+    [('Radius = distance from y = −2 up to y = 3: ' + m('|3-(-2)|=5') + '.', 'For a horizontal line, only the y-values matter.'),
+     (m('(x-1)^2+(y+2)^2=25'), '5 forgot to square. Flipped signs use center (−1, 2). 4 is the distance to the x-axis squared. 1 is the distance to the y-axis squared.')],
+    K_CIR, E_CIR)
+
+f36 = lambda x: x * (3 - x) ** 3; assert f36(1000) < -1e10 and f36(-1000) < -1e10
+w36 = lambda x: x * x * (1 - x); assert w36(1000) < 0 and w36(-1000) > 0
+add(P3, False, 'End behavior from factored form',
+    'Which describes the end behavior of ' + m('f(x)=x(3-x)^3') + '?',
+    ['As ' + m(r'x\to\pm\infty') + ', ' + m(r'f(x)\to-\infty'),
+     'As ' + m(r'x\to\pm\infty') + ', ' + m(r'f(x)\to\infty'),
+     'As ' + m(r'x\to\infty') + ', ' + m(r'f(x)\to-\infty') + '; as ' + m(r'x\to-\infty') + ', ' + m(r'f(x)\to\infty'),
+     'As ' + m(r'x\to\infty') + ', ' + m(r'f(x)\to\infty') + '; as ' + m(r'x\to-\infty') + ', ' + m(r'f(x)\to-\infty'),
+     'As ' + m(r'x\to\pm\infty') + ', ' + m(r'f(x)\to0')],
+    '',
+    'You do not need to multiply everything out. Just multiply the biggest piece of each factor to find the leading term.',
+    dict(type='graph', x=[-2, 2.5], y=[-8, 4], gx=0.5, gy=2, fns=[dict(f='x*x*(1-x)', c='--force')], trace=dict(v=1.5, l='move x', s=0.01),
+         read="'x = '+nf(x,2)+': f(x) = '+nf(v[0],2)",
+         tip='Slide x far right: the curve dives. Far left: it climbs.'),
+    'End behavior of ' + m('g(x)=x^2(1-x)') + '?',
+    [('Biggest piece of each factor.', m('x^2') + ' and ' + m('-x')),
+     ('Multiply them: the leading term.', m('-x^3')),
+     ('Odd power, negative number.', ''),
+     ('Right end down, left end up.', m(r'x\to\infty:\ g\to-\infty') + ', ' + m(r'x\to-\infty:\ g\to\infty'))],
+    'right end down, left end up',
+    [('Leading term: ' + m('x\\cdot(-x)^3=-x^4'), '(3 − x)³ has biggest piece (−x)³ = −x³.'),
+     ('Even power, negative: both ends go DOWN.', 'Both up ignored the minus inside (3 − x). Opposite ends are for odd powers. 0 is wrong: polynomials never level off.')],
+    K_END, E_END)
+
+assert len(QS) == 36
+assert [q['part'] for q in QS] == [1] * 12 + [2] * 12 + [3] * 12
